@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none}
 .intro .w{position:relative;width:fit-content;max-width:94vw;margin:0 auto;color:#98e2a7;font:clamp(40px,13vw,84px)/1.05 "Sacramento","Pinyon Script",cursive;transform:rotate(-4deg);text-shadow:0 0 18px rgba(120,210,140,.18)}
 .intro .w span{display:block;white-space:nowrap}
 .intro .heart{position:absolute;left:50%;top:50%;width:min(146%,98vw);height:auto;transform:translate(-50%,-47%) rotate(-2deg);overflow:visible;pointer-events:none;filter:url(#pencil) drop-shadow(0 0 10px rgba(120,210,140,.22))}
-.intro .heart path{fill:none;stroke:#98e2a7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.intro .heart path{fill:none;stroke:#98e2a7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
 .intro .w span+span{padding-left:1.9em;margin-top:-.08em}
 .intro .w i{display:inline-block;font-style:normal;padding:0 .04em;filter:url(#pencil);clip-path:inset(-30% 100% -30% 0)}
 .intro .open{position:absolute;inset:auto 0 calc(34% - 40px);text-align:center;color:#fff;transition:opacity .6s}
@@ -63,7 +63,7 @@ a{color:inherit;text-decoration:none}
 .intro.out{opacity:0;visibility:hidden}
 html.intro-on,html.intro-on body{overflow:hidden}
 html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.intro .w i{clip-path:none!important}.intro .heart path{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.intro .w i{clip-path:none!important}.intro .heart path{stroke-dashoffset:0;opacity:1}}
 </style>
 <script>document.documentElement.classList.add('intro-on')</script>
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="화면을 눌러 청첩장 열기">
@@ -149,28 +149,43 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .pcard .cap{position:absolute;top:14px;right:14px;color:#fff;font:14px/1.35 "Nanum Gothic";text-align:right;text-shadow:0 1px 4px rgba(0,0,0,.35)}
 .pcard .cap.l{left:14px;right:auto;text-align:left}
 .pframe{position:relative}
-.kid{position:absolute;bottom:-90px;height:auto;z-index:2;transform:rotate(-4deg);pointer-events:none}
-.kid.b{left:-5%;width:40%}
-/* 어린 시절 스티커: 아래를 축으로 좌우로 까딱까딱 */
-.kid{transform-origin:50% 92%}
-.kid.in{animation:sway 2.6s ease-in-out 1.8s infinite}
-.kid.g.in{animation-delay:2.4s}
-@keyframes sway{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}.kid.g{right:-5%;width:40%;transform:rotate(4deg)}
-.note{position:relative;margin:18px 0 0 auto;z-index:3;width:68%;min-height:110px;text-align:left;font-size:22px;line-height:1.5}
+/* 어린 시절 스티커 + 손그림 낙서: 스티커와 낙서가 한 덩어리(kw)로 까딱까딱 흔들려요 */
+.kw{position:absolute;bottom:-90px;width:40%;z-index:2;pointer-events:none;transform-origin:50% 92%}
+.kw.b{left:-2%;transform:rotate(-4deg)}
+.kw.g{right:13%;transform:rotate(4deg)}
+.kw.on{animation:sway 2.6s ease-in-out .6s infinite}
+.kw.g.on{animation-delay:1.2s}
+@keyframes sway{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
+.kid{position:relative;display:block;width:100%;height:auto}
+.doo{position:absolute;display:block;overflow:visible}
+.doo svg{display:block;width:100%;height:auto;overflow:visible;filter:url(#crayon)}
+/* 영우: 파란 날개, 노란 별 */
+.doo.st{right:-18%;top:-2%;width:40%}
+/* 수영: 노란 왕관, 꽃, 반짝이 */
+.doo.sk{right:-16%;top:-2%;width:36%}
+.doo.in.st svg{animation:twinkle 1.6s ease-in-out infinite}
+.doo.in.sk svg{animation:twinkle 1.3s ease-in-out infinite}
+@keyframes flapL{50%{rotate:14deg}}
+@keyframes flapR{50%{rotate:-14deg}}
+@keyframes twinkle{0%,100%{opacity:1;scale:1}50%{opacity:.35;scale:.82}}
+@keyframes bob{50%{translate:0 -6px;rotate:-4deg}}
+@keyframes spin{to{rotate:360deg}}
+.note{position:relative;margin:112px auto 0;z-index:3;width:90%;min-height:0;text-align:left;font-size:22px;line-height:1.5}
 .note span{background:#fff;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
-.note.l{margin:18px auto 0 0;width:58%}
+.note.l{margin:112px auto 0;width:90%}
+.note:not(.l){margin:22px 0 0 auto;width:48%;min-height:96px}
 .blank{color:rgba(24,39,31,.45)}
 </style>
 <section class="parents">
   <h3 class="fade">Groom's Parents</h3>
   <div class="pcard">
-    <div class="pframe"><img class="ph pic" src="img/p19.jpg" width="1116" height="1400" alt="신랑 김영우" loading="lazy" style="object-position:50% 35%"><img class="kid b" src="img/kid_boy.webp" width="590" height="900" alt="신랑의 어린 시절"></div>
+    <div class="pframe"><img class="ph pic" src="img/p19.jpg" width="1116" height="1400" alt="신랑 김영우" loading="lazy" style="object-position:50% 35%"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="crayon" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="c"/><feDisplacementMap in="SourceAlpha" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="a"/><feMorphology in="a" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="wb"/><feDropShadow in="wb" dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity=".18" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="c"/></feMerge></filter></svg><div class="kw b"><img class="kid" src="img/kid_boy.webp" width="590" height="900" alt="신랑의 어린 시절"><span class="doo st" aria-hidden="true"><svg viewBox="0 0 60 70"><g fill="none" stroke="#f2bf2e" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 4L42 14L53 15L45 22L48 33L38 27L29 33L31 22L23 15L34 14Z"/><path d="M27 32L30 39L37 39L32 44L34 51L27 47L20 51L22 44L17 39L24 39Z"/><path d="M14 30L4 52"/><path d="M19 44L12 58"/></g></svg></span></div></div>
     <p class="cap">김창수 &amp; 김은자의<br>막내 영우</p>
     <p class="note hand"><span class="blank">신랑 부모님이 아들에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
   </div>
   <h3 class="fade">Bride's Parents</h3>
   <div class="pcard">
-    <div class="pframe"><img class="ph pic" src="img/p20.jpg" width="1033" height="1400" alt="신부 박수영" loading="lazy" style="object-position:50% 30%"><img class="kid g" src="img/kid_girl.webp" width="580" height="900" alt="신부의 어린 시절"></div>
+    <div class="pframe"><img class="ph pic" src="img/p20.jpg" width="1033" height="1400" alt="신부 박수영" loading="lazy" style="object-position:50% 30%"><div class="kw g"><img class="kid" src="img/kid_girl.webp" width="580" height="900" alt="신부의 어린 시절"><span class="doo sk" aria-hidden="true"><svg viewBox="0 0 70 80"><g fill="none" stroke="#f2bf2e" stroke-width="4.8" stroke-linejoin="round"><path d="M42 6C44 22 50 28 64 30C50 32 44 38 42 54C40 38 34 32 20 30C34 28 40 22 42 6Z"/><path d="M18 50C19 59 22 62 30 63C22 64 19 67 18 76C17 67 14 64 6 63C14 62 17 59 18 50Z"/></g></svg></span></div></div>
     <p class="cap l" style="color:#333;text-shadow:none">박기현 &amp; 서헌숙의<br>장녀 수영</p>
     <p class="note hand l"><span class="blank">신부 부모님이 딸에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
   </div>
@@ -181,6 +196,10 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .love{padding:0 8px}
 .love .msg{background:#fff;padding:34px 20px 20px;font-size:23px;line-height:1.45;text-align:center}
 .love .ph{aspect-ratio:3/4}
+/* 수영이의 손편지: 사진 위 하얀 부분에 비스듬히, 스크롤하면 왼쪽부터 써지듯 나타나요 */
+.lv{position:relative;overflow:hidden}
+.lv .ink{position:absolute;left:6%;top:7%;width:88%;height:auto;rotate:-7deg;mix-blend-mode:multiply;pointer-events:none;clip-path:inset(-20% 100% -20% -5%);transition:clip-path 3.4s cubic-bezier(.45,.1,.4,1)}
+.lv .ink.in{clip-path:inset(-20% -5% -20% -5%)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:40px 8px 0}
 .gal button{aspect-ratio:2/3;display:block}
 .gal .pic{border:1px solid rgba(255,255,255,.5)}
@@ -194,8 +213,10 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;color:#fff;font-size:28px}
 </style>
 <section class="love">
-  <p class="msg hand fade">늘 다정한 말투와 눈빛으로 나를 대해주는 너에게 ♡<br>먼저 생각해 줘서 고마워!<br>앞으로도 지금처럼 따뜻하게 사랑하자 ♡</p>
-  <img class="ph pic fade" src="img/p14.jpg" width="1126" height="1400" alt="편안한 옷차림의 두 사람과 강아지" loading="lazy" style="object-position:50% 75%">
+  <div class="lv">
+    <img class="ph pic fade" src="img/p14.jpg" width="1126" height="1400" alt="편안한 옷차림의 두 사람과 강아지" loading="lazy" style="object-position:50% 78%">
+    <img class="ink" src="img/letter_suyoung2.webp" width="1400" height="686" alt="수영이 영우에게 쓴 손편지: 항상 나를 먼저 생각해주는 든든하고 멋진 우리 오빠에게 ♡ 평생 나의 버팀목이 되어줄 믿음가는 사람이 오빠라서 너무나 감사해 앞으로도 영원히 사랑하자 ♡">
+  </div>
 </section>
 <section class="gal" id="gal" aria-label="갤러리"></section>
 <div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기">
@@ -577,7 +598,7 @@ if (CONFIG.bgm) {
     words.forEach((w, k) => w.animate([{ clipPath: 'inset(-30% 100% -30% 0)' }, { clipPath: 'inset(-30% -2% -30% 0)' }],
       { duration: L[k][1] * 1000, delay: L[k][0] * 1000, easing: EASES[k], fill: 'forwards' }));
     /* 글씨를 다 쓰면 둘레에 하트를 한 번에 이어 그려요 */
-    intro.querySelector('.heart path').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+    intro.querySelector('.heart path').animate([{ strokeDashoffset: 1, opacity: 0 }, { opacity: 1, offset: .01 }, { strokeDashoffset: 0, opacity: 1 }],
       { duration: HEART * 1000, delay: (wrote() + GAP) * 1000, easing: 'cubic-bezier(.4,.1,.45,1)', fill: 'forwards' });
   };
   const start = () => {
@@ -618,13 +639,17 @@ const ready = el => Promise.all((el.tagName === 'IMG' ? [el] : [...el.querySelec
   : new Promise(r => { im.addEventListener('load', r, {once:true}); im.addEventListener('error', r, {once:true}); })));
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; io.unobserve(e.target);
-  ready(e.target).then(() => requestAnimationFrame(() => { e.target.classList.add('in'); e.target.querySelectorAll('.rv').forEach(c => c.classList.add('in')); }));
+  ready(e.target).then(() => requestAnimationFrame(() => { e.target.classList.add('in'); e.target.querySelectorAll('.rv').forEach(c => c.classList.add('in'));
+    const lv = e.target.closest && e.target.closest('.lv'); if (lv) setTimeout(() => lv.querySelector('.ink').classList.add('in'), 700); }));
 }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
 const targets = [...document.querySelectorAll('.fade, .black .shot, .pframe, .love .pic, .gal button, .snap .pic, .end .pic')];
 targets.forEach(el => { el.classList.remove('fade', 'on'); el.classList.add('rv'); io.observe(el); });
 document.querySelectorAll('.gal button').forEach((el, i) => el.style.transitionDelay = (i % 3) * 180 + 'ms');
 /* 어린 시절 스티커는 부모님 사진과 같이 시작하고 0.25초만 늦게 따라와요 */
-document.querySelectorAll('.pframe').forEach(f => { f.classList.remove('rv'); f.querySelectorAll('.pic, .kid').forEach(el => el.classList.add('rv')); });
+document.querySelectorAll('.pframe').forEach(f => { f.classList.remove('rv'); f.querySelectorAll('.pic, .kid, .doo').forEach(el => el.classList.add('rv')); });
+document.querySelectorAll('.doo').forEach((el, i) => el.style.transitionDelay = (500 + i % 3 * 160) + 'ms');
+/* 스티커가 다 나타나면 낙서와 함께 까딱까딱 시작 */
+document.querySelectorAll('.kw').forEach(k => new MutationObserver((_, o) => { if (k.querySelector('.kid.in')) { k.classList.add('on'); o.disconnect(); } }).observe(k, {subtree:true, attributes:true, attributeFilter:['class']}));
 document.querySelectorAll('.kid').forEach(el => el.style.transitionDelay = '250ms');
 }
 </script>
