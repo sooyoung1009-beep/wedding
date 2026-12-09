@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>방명록 관리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--bg:#ddf4e2;--ink:#18271f;--mute:rgba(24,39,31,.62);--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 16px 60px}
+h1{font-size:24px;margin-bottom:4px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:22px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:18px}
+button{font:inherit;border:0;cursor:pointer;border-radius:22px;min-height:44px;padding:0 18px}
+.pri{background:#18271f;color:#fff}.ghost{background:#eef6f0;color:var(--ink)}
+.del{background:#fde8e6;color:#b3261e;min-height:38px;padding:0 14px;font-size:14px}
+.yes{background:#b3261e;color:#fff;min-height:38px;padding:0 14px;font-size:14px}
+.no{background:#eee;min-height:38px;padding:0 14px;font-size:14px}
+.item{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.item header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item b{font-size:15px}.item time{font-size:12px;color:var(--mute);flex:none}
+.item p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px}
+.acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.acts span{font-size:13px;color:#b3261e}
+.msg{font-size:14px;color:var(--mute)}.err{color:#b3261e}
+:focus-visible{outline:2px solid #1e6b33;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>방명록 관리</h1>
+  <p class="sub">관리자로 등록된 구글 계정으로 로그인하면 메시지를 지울 수 있어요.</p>
+  <div class="bar">
+    <span class="msg" id="who">로그인이 필요해요</span>
+    <span><button class="pri" id="login">구글로 로그인</button><button class="ghost" id="logout" hidden>로그아웃</button></span>
+  </div>
+  <p class="msg" id="count"></p>
+  <div id="list"></div>
+</main>
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+const V = '10.12.2';
+const $ = s => document.querySelector(s);
+const status = (t, bad) => { $('#count').textContent = t; $('#count').className = bad ? 'msg err' : 'msg'; };
+if (!firebaseConfig.apiKey) { status('firebase-config.js에 설정값을 먼저 넣어 주세요.', true); }
+else {
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } =
+    await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const { getFirestore, collection, query, orderBy, onSnapshot, deleteDoc, doc } =
+    await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  $('#login').onclick = async () => {
+    try { await signInWithPopup(auth, provider); }
+    catch (e) { if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') signInWithRedirect(auth, provider); else status('로그인하지 못했어요: ' + e.code, true); }
+  };
+  $('#logout').onclick = () => signOut(auth);
+  onAuthStateChanged(auth, u => {
+    $('#who').textContent = u ? `${u.email} 로그인됨` : '로그인이 필요해요';
+    $('#login').hidden = !!u; $('#logout').hidden = !u;
+    render();
+  });
+
+  let rows = [];
+  const fmt = ts => ts ? ts.toDate().toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }) : '방금';
+  const render = () => {
+    const box = $('#list'); box.replaceChildren();
+    rows.forEach(r => {
+      const it = document.createElement('article'); it.className = 'item';
+      const h = document.createElement('header'); const b = document.createElement('b'); b.textContent = r.name;
+      const t = document.createElement('time'); t.textContent = fmt(r.createdAt); h.append(b, t);
+      const p = document.createElement('p'); p.textContent = r.message;
+      const acts = document.createElement('div'); acts.className = 'acts';
+      if (auth.currentUser) {
+        const del = document.createElement('button'); del.className = 'del'; del.textContent = '삭제';
+        del.onclick = () => {
+          const q = document.createElement('span'); q.textContent = '정말 지울까요? 되돌릴 수 없어요.';
+          const yes = document.createElement('button'); yes.className = 'yes'; yes.textContent = '지우기';
+          const no = document.createElement('button'); no.className = 'no'; no.textContent = '취소';
+          no.onclick = render;
+          yes.onclick = async () => {
+            yes.disabled = true;
+            try { await deleteDoc(doc(db, 'guestbook', r.id)); status('삭제했어요.'); }
+            catch (e) { status('삭제할 수 없어요. 관리자 이메일로 등록된 계정인지 확인해 주세요.', true); render(); }
+          };
+          acts.replaceChildren(q, yes, no);
+        };
+        acts.append(del);
+      }
+      it.append(h, p, acts); box.append(it);
+    });
+  };
+  onSnapshot(query(collection(db, 'guestbook'), orderBy('createdAt', 'desc')), snap => {
+    rows = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
+    status(`메시지 ${rows.length}개`); render();
+  }, () => status('방명록을 불러오지 못했어요. 보안 규칙을 게시했는지 확인해 주세요.', true));
+}
+</script>
+</body>
+</html>

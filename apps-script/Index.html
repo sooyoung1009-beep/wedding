@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Nanum+Gothic:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--bg:#ddf4e2;--ink:#18271f;--mute:rgba(24,39,31,.62);--card:#fff;--soft:#e9f8ec;--line:#cfe6d5;--accent:#2f8a47;--pill:#c9ead1}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.6 "Pretendard",system-ui,sans-serif;-webkit-text-size-adjust:100%;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:40px 18px 56px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hd{text-align:center;margin-bottom:26px}
+.hd h1{font:800 28px/1.2 "Nanum Gothic",sans-serif;letter-spacing:-.01em}
+.hd p{color:var(--mute);margin-top:8px;font-size:16px}
+.see{display:block;width:100%;text-align:center;background:var(--pill);border:1px solid #b5dcc0;border-radius:22px;padding:20px 16px;margin-bottom:18px;font:700 16px "Nanum Gothic";color:#1e6b33;text-decoration:underline;text-underline-offset:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center}
+.card h2{font:800 20px "Nanum Gothic";margin-bottom:6px}
+.card .m{color:var(--mute);font-size:15px}
+.cd{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.cd div{background:var(--soft);border-radius:14px;min-width:62px;padding:10px 6px}
+.cd b{display:block;font:700 22px "Pretendard";font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--mute)}
+form{text-align:left}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+input[type=text],input[type=tel]{width:100%;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.note{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.5}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink);margin:14px 0 4px;cursor:pointer}
+.agree input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--accent)}
+.drop{display:block;margin-top:16px;border:2px dashed #9fd0ab;border-radius:18px;background:var(--soft);padding:26px 14px;text-align:center;cursor:pointer}
+.drop b{display:block;font:700 16px "Nanum Gothic";margin:6px 0 2px}
+.drop span{font-size:13px;color:var(--mute)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop.on{border-color:var(--accent);background:#d4f0dc}
+.files{list-style:none;margin-top:14px;display:grid;gap:8px}
+.files li{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.files .r{display:flex;justify-content:space-between;gap:8px}
+.files .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .s{flex:none;color:var(--mute)}
+.bar{height:6px;background:#cfe6d5;border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.files li.ok .s{color:var(--accent);font-weight:700}.files li.bad .s{color:#b3261e}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:18px;border-radius:27px;background:#18271f;color:#fff;font-size:16px}
+.go:disabled{opacity:.45;cursor:default}
+.err{color:#b3261e;font-size:13.5px;min-height:20px;margin-top:8px;text-align:center}
+.done{margin-top:16px;font-size:15px;color:var(--accent);font-weight:700;text-align:center}
+.gal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.gal-hd button{min-height:44px;padding:0 4px;color:var(--mute);font-size:15px}
+.gal-hd span{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.grid button{position:relative;aspect-ratio:1;overflow:hidden;background:#c6ddcb;border-radius:6px}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid .v{position:absolute;inset:auto auto 6px 6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:10px;padding:1px 7px}
+.grid .by{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:11px;color:#fff;text-align:right;background:linear-gradient(transparent,rgba(0,0,0,.45));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;color:var(--mute);padding:40px 0;font-size:15px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:56px 12px 24px;flex-direction:column}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:82vh;object-fit:contain}
+.lb p{color:#ddd;font-size:13px;margin-top:10px}
+.lb button{position:absolute;top:10px;right:12px;width:44px;height:44px;color:#fff;font-size:28px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hd">
+    <h1><?= title ?></h1>
+    <p>소중한 순간을 공유해주세요</p>
+  </header>
+
+  <!-- 업로드 화면 -->
+  <section id="home">
+    <button class="see" id="openGal">다른 하객들이 올린 사진 보기 →</button>
+
+    <div class="card" id="loading"><p class="m">잠시만 기다려 주세요…</p></div>
+
+    <div class="card" id="before" hidden>
+      <h2>2월 14일 낮 12시 30분부터<br>올릴 수 있어요</h2>
+      <p class="m">예식이 시작되면 이곳에서 사진과 영상을 올려 주세요.</p>
+      <div class="cd" aria-live="off"><div><b id="cdD">-</b><span>일</span></div><div><b id="cdH">-</b><span>시간</span></div><div><b id="cdM">-</b><span>분</span></div><div><b id="cdS">-</b><span>초</span></div></div>
+    </div>
+
+    <div class="card" id="after" hidden>
+      <h2>업로드 기간이 끝났어요</h2>
+      <p class="m">함께해주셔서 감사합니다.</p>
+    </div>
+
+    <div class="card" id="open" hidden>
+      <h2>사진·영상 올리기</h2>
+      <p class="m">가장 멋진 컷을 남겨주신 분께 감사의 선물을 드려요 🎁</p>
+      <form id="f" novalidate>
+        <label for="nm">이름 또는 별명 <small>(사진 아래에 보여요)</small></label>
+        <input type="text" id="nm" maxlength="20" autocomplete="nickname" placeholder="예) 영우 대학 동기 민수">
+        <label for="ph">전화번호 <small>(경품 연락용)</small></label>
+        <input type="tel" id="ph" maxlength="13" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678">
+        <p class="note">전화번호는 다른 하객에게 보이지 않고, 신랑·신부만 볼 수 있는 기록에 저장돼요.</p>
+        <label class="agree"><input type="checkbox" id="ok"> <span>경품 연락을 위해 전화번호를 남기는 데 동의해요. 선물 전달이 끝나면 삭제돼요.</span></label>
+        <label class="drop" id="drop" for="fi">
+          <input type="file" id="fi" accept="image/*,video/*" multiple>
+          <span>📷</span><b>사진·영상 선택하기</b><span>여러 개를 한 번에 고를 수 있어요 · 파일당 최대 2GB</span>
+        </label>
+        <ul class="files" id="list"></ul>
+        <p class="err" id="err" role="alert"></p>
+        <button class="go" id="go" type="submit" disabled>올리기</button>
+        <p class="done" id="done" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 갤러리 화면 -->
+  <section id="gal" hidden>
+    <div class="gal-hd"><button id="back">← 돌아가기</button><span id="gcount"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="gempty" hidden>아직 올라온 사진이 없어요.<br>첫 번째 사진을 남겨 주세요 📸</p>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button id="lbx" aria-label="닫기">×</button><img id="lbi" alt=""><p id="lbp"></p></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const run = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e))[fn](...a));
+const CHUNK = 8 * 1024 * 1024;              // 8MB (256KB의 배수여야 해요)
+const msg = e => (e && e.message ? e.message : String(e)).replace(/^Exception:\s*/, '');
+let state = null, files = [], busy = false;
+
+/* ---- 화면 상태 ---- */
+const show = phase => ['loading', 'before', 'after', 'open'].forEach(id => $('#' + id).hidden = id !== phase);
+let skew = 0, timer;
+const tick = () => {
+  const left = state.start - (Date.now() + skew);
+  if (left <= 0) { clearInterval(timer); load(); return; }
+  const s = Math.floor(left / 1000);
+  $('#cdD').textContent = Math.floor(s / 86400);
+  $('#cdH').textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+  $('#cdM').textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+  $('#cdS').textContent = String(s % 60).padStart(2, '0');
+};
+async function load() {
+  try {
+    state = await run('getState'); skew = state.now - Date.now();
+    show(state.phase);
+    if (state.phase === 'before') { tick(); clearInterval(timer); timer = setInterval(tick, 1000); }
+  } catch (e) { $('#loading').innerHTML = '<p class="m">페이지를 불러오지 못했어요. 새로고침해 주세요.</p>'; }
+}
+load();
+
+/* ---- 입력값 기억 (이 기기에만) ---- */
+try { $('#nm').value = localStorage.getItem('snap-nm') || ''; $('#ph').value = localStorage.getItem('snap-ph') || ''; } catch (e) {}
+$('#ph').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+});
+
+/* ---- 파일 고르기 ---- */
+const size = b => b >= 1073741824 ? (b / 1073741824).toFixed(1) + 'GB' : b >= 1048576 ? (b / 1048576).toFixed(1) + 'MB' : Math.ceil(b / 1024) + 'KB';
+function pick(list) {
+  if (busy) return;
+  files = [...list].filter(f => /^(image|video)\//.test(f.type));
+  const skipped = list.length - files.length;
+  $('#list').replaceChildren(...files.map(f => {
+    const li = document.createElement('li');
+    li.innerHTML = '<div class="r"><span class="n"></span><span class="s"></span></div><div class="bar"><i></i></div>';
+    li.querySelector('.n').textContent = (f.type.startsWith('video') ? '🎬 ' : '🖼 ') + f.name;
+    li.querySelector('.s').textContent = f.size > state.maxBytes ? '너무 커요' : size(f.size);
+    if (f.size > state.maxBytes) li.classList.add('bad');
+    f._li = li; return li;
+  }));
+  $('#err').textContent = skipped ? `사진·영상이 아닌 파일 ${skipped}개는 뺐어요.` : '';
+  $('#done').hidden = true;
+  $('#go').disabled = !files.some(f => f.size <= state.maxBytes);
+  $('#go').textContent = files.length ? `${files.length}개 올리기` : '올리기';
+}
+$('#fi').addEventListener('change', e => pick(e.target.files));
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('on'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('on'); }));
+drop.addEventListener('drop', e => pick(e.dataTransfer.files));
+
+/* ---- 올리기 ---- */
+const readB64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
+async function sendFile(f, who) {
+  const li = f._li, bar = li.querySelector('.bar i'), st = li.querySelector('.s');
+  const { uploadId } = await run('startUpload', { name: who.name, phone: who.phone, fileName: f.name, mimeType: f.type, size: f.size });
+  let pos = 0;
+  while (pos < f.size) {
+    const b64 = await readB64(f.slice(pos, Math.min(pos + CHUNK, f.size)));
+    let r, tries = 0;
+    for (;;) {
+      try { r = await run('uploadChunk', uploadId, b64, pos); break; }
+      catch (e) { if (++tries >= 3) throw e; await new Promise(w => setTimeout(w, 1500 * tries)); }
+    }
+    pos = r.done ? f.size : r.next;
+    const pct = Math.round(pos / f.size * 100);
+    bar.style.width = pct + '%'; st.textContent = pct + '%';
+  }
+  li.classList.add('ok'); st.textContent = '완료 ✓';
+}
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault(); if (busy) return;
+  const name = $('#nm').value.trim(), phone = $('#ph').value.replace(/\D/g, ''), err = $('#err');
+  if (!name) { err.textContent = '이름 또는 별명을 적어 주세요.'; $('#nm').focus(); return; }
+  if (!/^01[016789]\d{7,8}$/.test(phone)) { err.textContent = '전화번호를 확인해 주세요. 예) 010-1234-5678'; $('#ph').focus(); return; }
+  if (!$('#ok').checked) { err.textContent = '전화번호 수집에 동의해 주세요.'; return; }
+  try { localStorage.setItem('snap-nm', name); localStorage.setItem('snap-ph', $('#ph').value); } catch (x) {}
+  busy = true; err.textContent = ''; $('#go').disabled = true; $('#fi').disabled = true;
+  let ok = 0, fail = 0;
+  for (const f of files) {
+    if (f.size > state.maxBytes) { fail++; continue; }
+    $('#go').textContent = `올리는 중… (${ok + fail + 1}/${files.length})`;
+    try { await sendFile(f, { name, phone }); ok++; }
+    catch (x) { fail++; f._li.classList.add('bad'); f._li.querySelector('.s').textContent = '실패'; err.textContent = msg(x); }
+  }
+  busy = false; $('#fi').disabled = false; $('#fi').value = ''; files = [];
+  $('#go').textContent = '올리기'; $('#go').disabled = true;
+  $('#done').hidden = false;
+  $('#done').textContent = ok ? `${ok}개 올렸어요! 고마워요 💚` + (fail ? ` (${fail}개는 실패했어요. 다시 골라서 올려 주세요)` : '') : '올리지 못했어요. 잠시 후 다시 시도해 주세요.';
+});
+window.addEventListener('beforeunload', e => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---- 갤러리 ---- */
+const thumb = id => `https://lh3.googleusercontent.com/d/${id}=w600`;
+const big = id => `https://lh3.googleusercontent.com/d/${id}=w1600`;
+async function openGallery() {
+  $('#home').hidden = true; $('#gal').hidden = false; window.scrollTo(0, 0);
+  $('#grid').replaceChildren(); $('#gempty').hidden = true; $('#gcount').textContent = '불러오는 중…';
+  try {
+    const items = await run('getGallery');
+    $('#gcount').textContent = items.length ? `${items.length}개` : '';
+    $('#gempty').hidden = items.length > 0;
+    $('#grid').replaceChildren(...items.map(it => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', (it.video ? '영상' : '사진') + (it.by ? ', ' + it.by : '') + ' 크게 보기');
+      const img = document.createElement('img'); img.loading = 'lazy'; img.alt = ''; img.src = thumb(it.id);
+      img.onerror = () => { img.onerror = null; img.src = `https://drive.google.com/thumbnail?id=${it.id}&sz=w600`; };
+      b.append(img);
+      if (it.video) { const v = document.createElement('span'); v.className = 'v'; v.textContent = '▶ 영상'; b.append(v); }
+      if (it.by) { const c = document.createElement('span'); c.className = 'by'; c.textContent = it.by; b.append(c); }
+      b.onclick = () => {
+        if (it.video) { window.open(`https://drive.google.com/file/d/${it.id}/view`, '_blank', 'noopener'); return; }
+        $('#lbi').src = big(it.id); $('#lbp').textContent = it.by ? 'by ' + it.by : ''; $('#lb').classList.add('on');
+      };
+      return b;
+    }));
+  } catch (e) { $('#gcount').textContent = ''; $('#gempty').hidden = false; $('#gempty').textContent = '사진을 불러오지 못했어요.'; }
+}
+$('#openGal').onclick = openGallery;
+$('#back').onclick = () => { $('#gal').hidden = true; $('#home').hidden = false; };
+const closeLb = () => { $('#lb').classList.remove('on'); $('#lbi').src = ''; };
+$('#lbx').onclick = closeLb; $('#lb').onclick = e => { if (e.target.id === 'lb') closeLb(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+}
+</script>
+</body>
+</html>

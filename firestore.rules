@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// 방명록 보안 규칙
+// - 누구나 읽기 가능
+// - 누구나 쓰기 가능 (이름 1~20자, 메시지 1~300자, 서버 시간만 허용)
+// - 수정은 아무도 못 함
+// - 삭제는 아래 관리자 이메일로 구글 로그인한 사람만 가능
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'duddn2104@gmail.com'
+          // 신부도 관리자로 넣으려면: , 'bride@gmail.com'
+        ];
+    }
+
+    match /guestbook/{entryId} {
+      allow read: if true;
+
+      allow create: if request.resource.data.keys().hasOnly(['name', 'message', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 20
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 300
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}

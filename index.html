@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<title>김영우 ♥ 박수영 결혼합니다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Sacramento&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Pen+Script&family=Gowun+Batang&family=Work+Sans:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* VOICE tender, airy, playful-elegant — 참고 청첩장과 같은 결
+   IDEA a letter in an envelope, opened section by section
+   PICTURE full-bleed couple photo with a script "Our Wedding"
+   COLOUR mint field #ddf4e2, black title bands, leaf green #5aa96a calendar
+   TYPE Pinyon Script / Nanum Gothic / Nanum Pen Script / Pretendard */
+:root{color-scheme:light;--bg:#ddf4e2;--ink:#18271f;--mute:rgba(24,39,31,.62);--card:#e9f8ec;--green:#5aa96a;--pill:#86c995;--black:#000}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Work Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:480px;margin:0 auto;background:var(--bg);position:relative;overflow-x:clip}
+/* 태블릿·PC: 가운데 휴대폰 크기 카드로 보여요 */
+@media (min-width:600px){
+  body{background:radial-gradient(1200px 700px at 50% 0,#eefaf1,#cfe9d6 70%) fixed}
+  .wrap{margin:28px auto;border-radius:28px;overflow:clip;box-shadow:0 0 0 1px rgba(24,39,31,.06),0 30px 80px rgba(24,70,40,.18)}
+  .hero{height:calc(100vh - 56px)!important;height:calc(100svh - 56px)!important}
+  .bgm{top:46px!important;right:calc(50% - 226px)!important}
+}
+.ph{background:linear-gradient(160deg,#a9c9b0,#6f8f78 55%,#3d5244);display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:13px;text-align:center;letter-spacing:.02em}
+img.pic{display:block;width:100%;height:100%;object-fit:cover;background:#cfd8d1}
+.hand{font-family:"Nanum Pen Script",cursive}
+.oval{display:inline-block;padding:10px 26px;border:2px solid #1e6b33;border-radius:50%;font:20px "Gowun Batang",serif;color:#1e6b33}
+.pill{display:inline-block;padding:12px 30px;border-radius:50%;background:var(--pill);box-shadow:0 0 0 6px rgba(134,201,149,.35);font:18px "Nanum Gothic",sans-serif}
+.fade{opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s}.fade.on{opacity:1;transform:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #1e6b33;outline-offset:3px}
+.rv{opacity:0;translate:0 34px;filter:blur(8px);transition:opacity 1.6s ease,translate 1.6s cubic-bezier(.2,.7,.2,1),filter 1.6s ease,scale 1.6s ease}
+.rv.pic,.rv.shot,.gal .rv{scale:1.04}
+.rv.in{opacity:1;translate:0 0;filter:none;scale:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}.rv{opacity:1;translate:none;scale:none;filter:none}}
+</style>
+</head>
+<body>
+<!-- ===== INTRO: We're getting married ===== -->
+<style>
+.intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#1b211d;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity 1.1s ease,visibility 1.1s}
+.intro img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(18px) brightness(.42) saturate(.85);transform:scale(1.04)}
+.intro .w{position:relative;width:fit-content;max-width:94vw;margin:0 auto;color:#98e2a7;font:clamp(40px,13vw,84px)/1.05 "Sacramento","Pinyon Script",cursive;transform:rotate(-4deg);text-shadow:0 0 18px rgba(120,210,140,.18)}
+.intro .w span{display:block;white-space:nowrap}
+.intro .heart{position:absolute;left:50%;top:50%;width:min(146%,98vw);height:auto;transform:translate(-50%,-47%) rotate(-2deg);overflow:visible;pointer-events:none;filter:url(#pencil) drop-shadow(0 0 10px rgba(120,210,140,.22))}
+.intro .heart path{fill:none;stroke:#98e2a7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.intro .w span+span{padding-left:1.9em;margin-top:-.08em}
+.intro .w i{display:inline-block;font-style:normal;padding:0 .04em;filter:url(#pencil);clip-path:inset(-30% 100% -30% 0)}
+.intro .open{position:absolute;inset:auto 0 calc(34% - 40px);text-align:center;color:#fff;transition:opacity .6s}
+.intro .open b{display:block;font:400 20px "Gowun Batang",serif;letter-spacing:.06em;margin-bottom:14px}
+.intro .open span{display:inline-block;font-size:14px;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:10px 20px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.intro.go .open{opacity:0;pointer-events:none}
+.intro .tap{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:rgba(255,255,255,.5);opacity:0;transition:opacity .8s 1.5s}
+.intro.go .tap{opacity:1}
+.intro.out{opacity:0;visibility:hidden}
+html.intro-on,html.intro-on body{overflow:hidden}
+html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.intro .w i{clip-path:none!important}.intro .heart path{stroke-dashoffset:0}}
+</style>
+<script>document.documentElement.classList.add('intro-on')</script>
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="화면을 눌러 청첩장 열기">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="pencil" x="-5%" y="-20%" width="110%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="grain"/>
+    <feComposite in="SourceGraphic" in2="grain" operator="in" result="g"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="w"/>
+    <feDisplacementMap in="g" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></svg>
+  <img src="img/p04.jpg" alt="" aria-hidden="true" fetchpriority="high">
+  <p class="w" aria-label="We're getting married"><span><i>We're getting</i></span><span><i>married</i></span><svg class="heart" viewBox="0 0 240 170" aria-hidden="true"><path pathLength="1" d="M121 150C84 133 28 110 18 72C10 41 34 15 65 16C93 17 112 32 120 53C130 30 155 11 187 15C219 20 233 50 223 81C211 115 165 136 123 152C99 161 61 163 16 156"/></svg></p>
+  <div class="open"><b>영우 ♥ 수영</b><span>화면을 눌러 청첩장 열기</span></div>
+  <p class="tap">한 번 더 누르면 바로 넘어가요</p>
+</div>
+<div class="wrap">
+
+<!-- ===== HERO ===== -->
+<style>
+.hero{position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:560px;max-height:940px;overflow:hidden;background:#000}
+.hero .photo{position:relative;flex:1 1 auto;min-height:220px}
+.hero .photo::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#000)}
+.hero .info{position:relative;z-index:2;margin-top:-56px;padding:0 6% calc(clamp(22px,5svh,44px) + env(safe-area-inset-bottom))}
+.hero .names{display:flex;justify-content:space-between;margin-bottom:clamp(10px,3.5svh,34px)}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-position:50% 40%;animation:unblur 2.4s ease-out both}
+
+@keyframes unblur{from{filter:blur(18px) brightness(.5)}to{filter:none}}
+
+.side{color:#fff;font:12px/1.3 "Nanum Gothic";text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.side b{display:block;font-size:15px;font-weight:400}
+.hero .txt{text-align:center;color:#fff;animation:up 1.4s 1.6s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .inv{font:15px "Gowun Batang",serif;letter-spacing:.06em}
+.hero .script{font:clamp(44px,16vw,78px)/1.05 "Pinyon Script",cursive;margin:4px 0 6px;white-space:nowrap}
+.hero .when{font:300 clamp(16px,5vw,19px) "Work Sans",sans-serif;letter-spacing:.04em;white-space:nowrap}
+.hero .at{font:14px "Gowun Batang",serif;opacity:.9;margin-top:2px}
+.bgm{position:fixed;top:calc(14px + env(safe-area-inset-top));right:max(18px,calc(50% - 222px));z-index:55;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.72);box-shadow:0 2px 10px rgba(0,0,0,.12);display:none;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bgm .mute{display:none}.bgm.off .mute{display:inline}.bgm.off .wave{display:none}
+.bgm:not(.off) .wave{animation:wv 1.6s ease-in-out infinite}@keyframes wv{50%{opacity:.35}}
+</style>
+<section class="hero" aria-label="메인">
+  <div class="photo"><img class="ph pic" src="img/p04.jpg" width="1400" height="936" alt="김영우, 박수영 웨딩 사진" fetchpriority="high"></div>
+  <div class="info">
+  <div class="names"><div class="side">신부<b>박수영</b></div><div class="side">신랑<b>김영우</b></div></div>
+  <div class="txt">
+    <p class="inv">YOU'RE INVITED TO</p>
+    <p class="script">Our Wedding</p>
+    <p class="when">2027.02.14. SUN 12:30 PM</p>
+    <p class="at">at. Noviagala Dongchon, Daegu</p>
+  </div>
+  </div>
+</section>
+<button class="bgm" id="bgm" aria-label="배경음악 켜기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+
+<!-- ===== SAVE THE DATE (black) ===== -->
+<style>
+.black{background:#000;color:#fff;text-align:center;padding:72px 0 0}
+.black .oval{border-color:#1e6b33;color:#2f8a47}
+.black .info{margin:34px 0 70px;font:16px/1.75 "Pretendard";letter-spacing:.02em}
+.env{margin:0 28px;aspect-ratio:3/2;border-radius:3px;position:relative;overflow:hidden;background:linear-gradient(170deg,#f3f2ee,#e2e0da);color:#222;box-shadow:0 10px 30px rgba(255,255,255,.06)}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(33deg,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 50.4%),linear-gradient(-33deg,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 50.4%)}
+.env .s{position:absolute;inset:0;display:grid;place-items:center;font:clamp(44px,13vw,60px) "Pinyon Script",cursive}
+.env .t{position:absolute;top:9%;width:100%;font:10px "Gowun Batang",serif;letter-spacing:.08em}
+.env .bl,.env .br{position:absolute;bottom:8%;font:11px/1.3 "Gowun Batang",serif;text-align:left}
+.env .bl{left:7%}.env .br{right:7%}
+.letter{padding:70px 22px 80px;font-size:25px;line-height:1.55;color:#eee}
+.black .shot{width:100%;height:auto;display:block}
+</style>
+<section class="black">
+  <span class="oval fade">SAVE THE DATE</span>
+  <p class="info fade">2027년 2월 14일 일요일 오후 12시 30분<br>노비아갈라 동촌 시그니아홀<br>대구 동구 동촌로 87</p>
+  <div class="env fade"><p class="t">YOU'RE INVITED TO</p><p class="s">Our Wedding</p><p class="bl">2027.02.14. SUN<br>12:30PM</p><p class="br">Noviagala, Dongchon</p></div>
+  <p class="letter hand fade">서로 다른 길을 걸어온 두 사람이<br>이제 같은 곳을 바라보며 한 길을 걸으려 합니다.<br>사랑이 열매를 맺는 날,<br>귀한 걸음으로 오셔서 함께 축복해 주세요.</p>
+  <img class="shot fade" src="img/p10.jpg" width="1400" height="952" alt="베일 아래 두 사람" loading="lazy">
+</section>
+
+<!-- ===== PARENTS ===== -->
+<style>
+.parents{padding:80px 8px;text-align:center}
+.parents h3{font:800 15px "Nanum Gothic";margin-bottom:12px}
+.pcard{position:relative;margin:0 6% 90px}
+.pcard .ph{aspect-ratio:4/4.4;border-radius:2px}
+.pcard .cap{position:absolute;top:14px;right:14px;color:#fff;font:14px/1.35 "Nanum Gothic";text-align:right;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pcard .cap.l{left:14px;right:auto;text-align:left}
+.pframe{position:relative}
+.kid{position:absolute;bottom:-90px;height:auto;z-index:2;transform:rotate(-4deg);pointer-events:none}
+.kid.b{left:-5%;width:40%}
+/* 어린 시절 스티커: 아래를 축으로 좌우로 까딱까딱 */
+.kid{transform-origin:50% 92%}
+.kid.in{animation:sway 2.6s ease-in-out 1.8s infinite}
+.kid.g.in{animation-delay:2.4s}
+@keyframes sway{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}.kid.g{right:-5%;width:40%;transform:rotate(4deg)}
+.note{position:relative;margin:18px 0 0 auto;z-index:3;width:68%;min-height:110px;text-align:left;font-size:22px;line-height:1.5}
+.note span{background:#fff;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
+.note.l{margin:18px auto 0 0;width:58%}
+.blank{color:rgba(24,39,31,.45)}
+</style>
+<section class="parents">
+  <h3 class="fade">Groom's Parents</h3>
+  <div class="pcard">
+    <div class="pframe"><img class="ph pic" src="img/p19.jpg" width="1116" height="1400" alt="신랑 김영우" loading="lazy" style="object-position:50% 35%"><img class="kid b" src="img/kid_boy.webp" width="590" height="900" alt="신랑의 어린 시절"></div>
+    <p class="cap">김창수 &amp; 김은자의<br>막내 영우</p>
+    <p class="note hand"><span class="blank">신랑 부모님이 아들에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
+  </div>
+  <h3 class="fade">Bride's Parents</h3>
+  <div class="pcard">
+    <div class="pframe"><img class="ph pic" src="img/p20.jpg" width="1033" height="1400" alt="신부 박수영" loading="lazy" style="object-position:50% 30%"><img class="kid g" src="img/kid_girl.webp" width="580" height="900" alt="신부의 어린 시절"></div>
+    <p class="cap l" style="color:#333;text-shadow:none">박기현 &amp; 서헌숙의<br>장녀 수영</p>
+    <p class="note hand l"><span class="blank">신부 부모님이 딸에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
+  </div>
+</section>
+
+<!-- ===== LOVE LETTER + GALLERY ===== -->
+<style>
+.love{padding:0 8px}
+.love .msg{background:#fff;padding:34px 20px 20px;font-size:23px;line-height:1.45;text-align:center}
+.love .ph{aspect-ratio:3/4}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:40px 8px 0}
+.gal button{aspect-ratio:2/3;display:block}
+.gal .pic{border:1px solid rgba(255,255,255,.5)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .track>div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:60px 20px}
+.lb .track img{width:100%;max-width:440px;max-height:78vh;object-fit:contain}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px calc(26px + env(safe-area-inset-bottom));color:#fff}
+.lb .bar button{width:44px;height:44px;font-size:24px;color:#fff}
+.lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;color:#fff;font-size:28px}
+</style>
+<section class="love">
+  <p class="msg hand fade">늘 다정한 말투와 눈빛으로 나를 대해주는 너에게 ♡<br>먼저 생각해 줘서 고마워!<br>앞으로도 지금처럼 따뜻하게 사랑하자 ♡</p>
+  <img class="ph pic fade" src="img/p14.jpg" width="1126" height="1400" alt="편안한 옷차림의 두 사람과 강아지" loading="lazy" style="object-position:50% 75%">
+</section>
+<section class="gal" id="gal" aria-label="갤러리"></section>
+<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기">
+  <button class="x" id="lbx" aria-label="닫기">×</button>
+  <div class="track" id="track"></div>
+  <div class="bar"><button id="prev" aria-label="이전 사진">‹</button><span id="cnt">1 / 12</span><button id="next" aria-label="다음 사진">›</button></div>
+</div>
+
+<!-- ===== DATE ===== -->
+<style>
+.date{padding:80px 16px 60px;text-align:center}
+.cal{margin:34px 8px 0;background:var(--green);color:#fff;padding:32px clamp(10px,5vw,20px) 26px}
+@media (max-width:340px){.hero .inv{font-size:13px}.pill{padding:10px 22px;font-size:16px}.row{padding:14px 12px}.gb,.date{padding-left:10px;padding-right:10px}}
+.cal h2{font:300 26px "Gowun Batang",serif;letter-spacing:.08em}
+.cal .tm{font:italic 300 15px "Work Sans";opacity:.85;margin:4px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:14px;font:15px "Work Sans"}
+.grid .h{font-size:12px;opacity:.85}
+.grid .d{width:min(34px,100%);aspect-ratio:1;margin:auto;display:grid;place-items:center;opacity:.92}
+.grid .d.on{background:#111;border-radius:50%;opacity:1;font-weight:500}
+.grid .sun{color:#ffe4e4}
+.cal .dd{border-top:1px solid rgba(255,255,255,.3);margin-top:22px;padding-top:18px;font-size:15px}
+.cal .dd b{font-weight:600}
+</style>
+<section class="date">
+  <span class="oval fade">Our Wedding Day</span>
+  <div class="cal fade">
+    <h2>2027.02.14. SUN</h2>
+    <p class="tm">12:30 PM</p>
+    <div class="grid" id="grid"></div>
+    <p class="dd" id="dd"></p>
+  </div>
+</section>
+
+<!-- ===== MAP ===== -->
+<style>
+.map{padding:40px 8px 50px;text-align:center}
+.mcard{margin-top:30px;background:#fff;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 2px 14px rgba(30,80,40,.06)}
+.mart{height:230px;display:block;width:100%}
+.mbody{padding:22px 20px 24px}
+.mbody h4{font:18px "Nanum Gothic"}
+.mbody .ad{font-size:13px;color:var(--mute);margin-bottom:16px}
+.mbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:20px;border-bottom:1px dashed #cfe3d4}
+.mbtn a{min-height:46px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:8px;font:15px "Gowun Batang",serif}
+.nv{background:linear-gradient(90deg,#1ec28b,#4fd88a);color:#fff}.kk{background:linear-gradient(90deg,#fbd920,#f7e56f);color:#222}
+.way p{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.6}
+.way b{display:block;color:var(--ink);font-size:14px}
+.copy-ad{margin-left:6px;font-size:12px;text-decoration:underline;color:var(--mute)}
+</style>
+<section class="map">
+  <span class="pill fade">오시는 길</span>
+  <div class="mcard fade">
+    <svg class="mart" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="400" height="230" fill="#eef3ec"/>
+      <g fill="#dfe9dc"><rect x="20" y="20" width="110" height="70" rx="6"/><rect x="150" y="20" width="90" height="70" rx="6"/><rect x="260" y="20" width="120" height="70" rx="6"/><rect x="20" y="140" width="110" height="70" rx="6"/><rect x="260" y="140" width="120" height="70" rx="6"/></g>
+      <path d="M0 112h400" stroke="#fff" stroke-width="22"/><path d="M200 0v230" stroke="#fff" stroke-width="16"/>
+      <path d="M0 112h400" stroke="#f6d36b" stroke-width="2" stroke-dasharray="10 8"/>
+      <g transform="translate(200 104)"><ellipse cy="38" rx="16" ry="5" fill="rgba(0,0,0,.12)"/><path d="M0 36C-14 18-20 8-20 -2a20 20 0 0 1 40 0c0 10-6 20-20 38z" fill="#3b8cff"/><circle cy="-2" r="7" fill="#fff"/></g>
+      <rect x="140" y="160" width="120" height="30" rx="15" fill="#fff"/><text x="200" y="180" text-anchor="middle" font-size="13" fill="#333" font-family="Pretendard,sans-serif">노비아갈라 동촌</text>
+    </svg>
+    <div class="mbody">
+      <h4>노비아갈라 동촌 시그니아홀 (2층)</h4>
+      <p class="ad">대구광역시 동구 동촌로 87<button class="copy-ad" data-copy="대구광역시 동구 동촌로 87">주소 복사</button></p>
+      <div class="mbtn">
+        <a class="nv" href="https://map.naver.com/p/search/%EB%85%B8%EB%B9%84%EC%95%84%EA%B0%88%EB%9D%BC%20%EB%8F%99%EC%B4%8C" target="_blank" rel="noopener">네이버 맵</a>
+        <a class="kk" href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EB%8F%99%EA%B5%AC%20%EB%8F%99%EC%B4%8C%EB%A1%9C%2087" target="_blank" rel="noopener">카카오 맵</a>
+      </div>
+      <div class="way">
+        <p><b>🚇 지하철</b>대구 1호선 동촌역 1번 · 4번 출구, 도보 약 5분</p>
+        <p><b>🚌 버스</b>동촌역 정류장 하차<br>719, 805, 808, 836, 980, 동구1, 동구1-1, 동구3</p>
+        <p><b>🚗 자차 이용 시</b>네비게이션에 ‘노비아갈라 동촌’ 또는 ‘동촌로 87’ 검색<br>동대구IC · 팔공IC에서 약 10분</p>
+        <p><b>🅿️ 주차 안내</b><span class="blank">주차 안내 문구를 입력해 주세요</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCOUNTS ===== -->
+<style>
+.acc{padding:30px 8px 50px;text-align:center}
+.acc h3{text-align:left;font:18px "Nanum Gothic";letter-spacing:-.01em;padding:28px 6px 10px;border-bottom:1px solid #cbe6d1;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:16px;padding:16px 16px;margin-bottom:12px;text-align:left}
+.row p{font-size:14px}.row .who{color:var(--mute)}
+.row button{flex:none;width:40px;height:40px;border-radius:50%;background:#97b8a0;color:#fff;display:grid;place-items:center}
+.contact{margin-top:20px;min-height:48px;padding:0 26px;border-radius:24px;background:#fff;font-size:15px;box-shadow:0 2px 10px rgba(30,80,40,.08)}
+</style>
+<section class="acc">
+  <span class="pill fade" style="background:#c9ead1;box-shadow:0 0 0 6px rgba(201,234,209,.6)">마음 전하실 곳</span>
+  <div id="accounts"></div>
+  <button class="contact" id="callbtn">📢 혼주에게 연락하기</button>
+</section>
+
+<!-- ===== GUESTBOOK / RSVP / SNAP ===== -->
+<style>
+.gb{padding:50px 16px 60px;text-align:center}
+.gb .lead{font-size:14px;color:var(--mute);margin:24px 0 22px;line-height:1.7}
+.big{display:flex;align-items:center;justify-content:center;width:100%;max-width:320px;min-height:52px;margin:10px auto 0;border-radius:26px;background:#18271f;color:#fff;font-size:15px}
+.big.soft{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(30,80,40,.08)}
+.gbl{display:grid;gap:12px;margin:6px 0 14px;text-align:left}
+.gbc{background:var(--card);border-radius:18px;padding:16px 18px}
+.gbc header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.gbc b{font:700 15px "Nanum Gothic"}.gbc time{font-size:12px;color:var(--mute);flex:none}
+.gbc p{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.gbe{text-align:center;font-size:14px;color:var(--mute);padding:18px 0}
+.more{font-size:14px;color:var(--mute);text-decoration:underline;min-height:40px;margin-bottom:8px}
+.gform{text-align:left;margin-top:6px}
+.gform label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
+.gform input,.gform textarea{width:100%;font:16px "Pretendard",sans-serif;color:var(--ink);background:#fff;border:1px solid #cfe6d5;border-radius:14px;padding:12px 14px}
+.gform textarea{min-height:130px;resize:vertical}
+.gform .cnt{text-align:right;font-size:12px;color:var(--mute);margin-top:4px}
+.gform .err{color:#b3261e;font-size:13px;min-height:20px;margin-top:6px}
+.allbox{max-height:80vh;overflow:auto}
+.snap{padding:40px 8px 70px;text-align:center}
+.snap h3{font:20px "Nanum Gothic";margin:26px 0 20px}
+.snap .ph{aspect-ratio:4/3;border-radius:22px;margin-bottom:22px}
+.snap p{font-size:14px;color:var(--mute);line-height:1.8}
+.snap .gift{color:var(--ink);font-size:15px;margin:14px 0}
+</style>
+<section class="gb">
+  <span class="pill fade">방명록</span>
+  <p class="lead fade">두 사람에게 따뜻한 축하의 말을 남겨 주세요.<br>이름 대신 별명을 써도 괜찮아요.</p>
+  <div class="gbl" id="gbList" aria-live="polite"><p class="gbe">방명록을 불러오는 중이에요…</p></div>
+  <button class="more" id="gbMore" hidden>전체 보기</button>
+  <button class="big" id="gbWrite">메세지 남기기</button>
+  <button class="big soft" data-open="rsvp">참석 의사 전달하기</button>
+</section>
+<section class="snap">
+  <span class="pill fade" style="background:#c9ead1;box-shadow:0 0 0 6px rgba(201,234,209,.6)">📸 게스트 스냅</span>
+  <h3 class="fade">저희의 스냅 작가님이 되어주세요 ❤️</h3>
+  <img class="ph pic fade" src="img/p03.jpg" width="1400" height="938" alt="강아지를 안은 신부" loading="lazy">
+  <p class="fade">2027년 2월 14일 낮 12시 30분부터<br>사진 및 영상 업로드가 가능합니다.</p>
+  <p class="gift fade">가장 멋진 컷을 남겨주신 분께<br>🎁 감사의 선물을 드리겠습니다! 🎁</p>
+  <p class="fade">아래 버튼을 눌러 로그인 없이 바로 올릴 수 있어요. 많은 참여 부탁드려요! ❤️</p>
+  <button class="big" data-link="snap">사진 및 영상 업로드</button>
+</section>
+
+<!-- ===== ENDING ===== -->
+<style>
+.end{position:relative;aspect-ratio:3202/4500;overflow:hidden}
+.end .ph{position:absolute;inset:0}
+.end .top{position:relative;z-index:2;text-align:center;padding-top:60px}
+.end .ty{font:30px "Pinyon Script",cursive;color:#666}
+.end h2{font:400 24px "Pretendard";margin:6px 0 14px}
+.end .nm{font-size:16px;color:#444}.end .dt{font-size:13px;color:#666}
+.end .btns{position:absolute;left:18px;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:2}
+.end .btns button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;padding:0 22px;border-radius:30px;margin-top:12px;font-size:15px;color:#222}
+.kakao{background:#f9e36c}.url{background:#cdf24a}
+</style>
+<section class="end">
+  <img class="ph pic" src="img/p11.jpg" width="996" height="1400" alt="소파에 앉아 마주 보는 두 사람" loading="lazy">
+  <div class="top">
+    <p class="ty">Thank you</p>
+    <h2>함께해 주셔서 감사합니다</h2>
+    <p class="nm">신랑 김영우 ෆ 신부 박수영</p>
+    <p class="dt">2027년 2월 14일 일요일 오후 12시 30분</p>
+  </div>
+  <div class="btns">
+    <button class="kakao" id="kakao">카카오톡으로 청첩장 전하기 <span>💬</span></button>
+    <button class="url" id="urlbtn">청첩장 주소 복사하기 <span>📋</span></button>
+  </div>
+</section>
+
+<!-- ===== MODALS / TOAST ===== -->
+<style>
+.mod{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.box{max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain}
+.mod.on{display:flex}
+.box{width:100%;max-width:360px;background:#dff7e5;border-radius:26px;padding:30px 22px 24px;text-align:center;position:relative;animation:up .35s both}
+.box h3{font:24px "Nanum Gothic";letter-spacing:-.01em;margin-bottom:14px}
+.box .x{position:absolute;top:10px;right:12px;width:44px;height:44px;font-size:22px;color:rgba(0,0,0,.35)}
+.box .p{font-size:14px;color:rgba(24,39,31,.72);line-height:1.7}
+.box .in{background:#cdeed6;border-radius:16px;padding:16px;margin:20px 0}
+.box .in b{font:16px "Nanum Gothic";display:block;margin-bottom:6px}
+.box .in span{font-size:12px;color:rgba(24,39,31,.65)}
+.box .skip{margin-top:10px;font-size:13px;text-decoration:underline;color:var(--mute);min-height:40px}
+.clist{text-align:left;margin-top:8px}
+.clist h4{font:15px "Nanum Gothic";margin:16px 0 8px}
+.clist div{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+.clist a{font-size:13px;color:#1e6b33;min-height:32px;display:flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:70;background:rgba(20,30,24,.92);color:#fff;font-size:14px;padding:12px 20px;border-radius:22px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="mod" id="rsvp" role="dialog" aria-label="참석 의사 체크">
+  <div class="box">
+    <button class="x" data-close aria-label="닫기">×</button>
+    <h3>참석 의사 체크</h3>
+    <p class="p">소중한 시간을 내어 결혼식에 참석해 주시는<br>모든 분들께 감사드립니다.<br>잠시 시간을 내시어 참석 의사를<br>알려주시면 감사하겠습니다.</p>
+    <div class="in"><b>신랑 김영우 · 신부 박수영</b><span>2027년 2월 14일 일요일 오후 12시 30분,<br>노비아갈라 동촌 · 2층 시그니아홀</span></div>
+    <button class="big" data-link="rsvp">참석 의사 체크</button>
+    <button class="skip" id="skip">오늘 하루 보지 않기</button>
+  </div>
+</div>
+<div class="mod" id="call" role="dialog" aria-label="혼주에게 연락하기">
+  <div class="box">
+    <button class="x" data-close aria-label="닫기">×</button>
+    <h3>혼주에게 연락하기</h3>
+    <div class="clist" id="clist"></div>
+  </div>
+</div>
+<div class="mod" id="gbAll" role="dialog" aria-label="방명록 전체 보기">
+  <div class="box allbox">
+    <button class="x" data-close aria-label="닫기">×</button>
+    <h3>방명록</h3>
+    <div class="gbl" id="gbAllList"></div>
+  </div>
+</div>
+<div class="mod" id="gbForm" role="dialog" aria-label="방명록 남기기">
+  <div class="box">
+    <button class="x" data-close aria-label="닫기">×</button>
+    <h3>축하 메시지 남기기</h3>
+    <form class="gform" id="gbF" novalidate>
+      <label for="gbName">이름 또는 별명</label>
+      <input id="gbName" maxlength="20" autocomplete="nickname" placeholder="예) 영우 대학 동기 민수">
+      <label for="gbMsg">메시지</label>
+      <textarea id="gbMsg" maxlength="300" placeholder="두 사람에게 전하고 싶은 말을 적어 주세요"></textarea>
+      <p class="cnt"><span id="gbCnt">0</span> / 300</p>
+      <p class="err" id="gbErr" role="alert"></p>
+      <button class="big" type="submit" id="gbSend">남기기</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+</div>
+<script>
+{
+/* ====== 여기만 고치면 돼요 ====== */
+const CONFIG = {
+  url: "",          // 청첩장 링크 (공유·복사용). 비워두면 현재 주소를 사용
+  rsvp: "https://docs.google.com/forms/d/e/1FAIpQLSem0mb_99QgUjWzaeu6-nMh5lzQlQKbDLij1tQ6eqjKifHzdA/viewform", // 참석 의사 체크 구글폼
+  snap: "https://drive.google.com/drive/folders/1wi6krgqF5Ag2TskHvuMFlQld4F7tfC_R?usp=sharing", // 앱스 스크립트 배포 후 웹 앱 주소(https://script.google.com/macros/s/.../exec)로 바꿔 주세요
+  bgm: "audio/bgm.mp3" // 배경음악 (비워두면 버튼 숨김)
+};
+const ACCOUNTS = {
+  "🤵🏻 신랑 측 계좌번호": [
+    {who:"김영우", bank:"", num:""},
+    {who:"아버지 김창수", bank:"", num:""},
+    {who:"어머니 김은자", bank:"", num:""}],
+  "👰🏻 신부 측 계좌번호": [
+    {who:"박수영", bank:"", num:""},
+    {who:"아버지 박기현", bank:"", num:""},
+    {who:"어머니 서헌숙", bank:"", num:""}]
+};
+const CONTACTS = {
+  "신랑 측": [{who:"신랑 김영우",tel:""},{who:"아버지 김창수",tel:""},{who:"어머니 김은자",tel:""}],
+  "신부 측": [{who:"신부 박수영",tel:""},{who:"아버지 박기현",tel:""},{who:"어머니 서헌숙",tel:""}]
+};
+/* ================================ */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); };
+const copy = async (txt, ok) => {
+  try { await navigator.clipboard.writeText(txt); toast(ok); }
+  catch (e) { toast('복사가 안 되면 길게 눌러 복사해 주세요: ' + txt); }
+};
+
+/* gallery */
+const PICS = [5,7,1,6,4,9,13,2,8,12,15,16].map(n => String(n).padStart(2,'0'));
+const N = PICS.length;
+$('#gal').innerHTML = Array.from({length:N}, (_, i) => `<button data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img class="pic" src="img/t${PICS[i]}.jpg" alt="웨딩 사진 ${i+1}" loading="lazy"></button>`).join('');
+$('#track').innerHTML = Array.from({length:N}, (_, i) => `<div><img src="img/p${PICS[i]}.jpg" alt="웨딩 사진 ${i+1} 크게 보기" loading="lazy"></div>`).join('');
+const track = $('#track'); let cur = 0;
+const go = i => { cur = (i + N) % N; track.children[cur].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); $('#cnt').textContent = `${cur+1} / ${N}`; };
+$('#gal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#lb').classList.add('on'); requestAnimationFrame(() => { track.children[+b.dataset.i].scrollIntoView({inline:'center', block:'nearest'}); cur = +b.dataset.i; $('#cnt').textContent = `${cur+1} / ${N}`; }); });
+track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur && i >= 0 && i < N) { cur = i; $('#cnt').textContent = `${cur+1} / ${N}`; } });
+$('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
+$('#lbx').onclick = () => $('#lb').classList.remove('on');
+document.addEventListener('keydown', e => {
+  if (!$('#lb').classList.contains('on')) { if (e.key === 'Escape') document.querySelectorAll('.mod.on').forEach(m => m.classList.remove('on')); return; }
+  if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'Escape') $('#lb').classList.remove('on');
+});
+
+/* calendar: 2027년 2월 (1일 월요일) */
+const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const first = new Date(2027, 1, 1).getDay(), last = 28;
+let g = days.map(d => `<span class="h">${d}</span>`).join('');
+for (let i = 0; i < first; i++) g += '<span></span>';
+for (let d = 1; d <= last; d++) g += `<span class="d${d === 14 ? ' on' : ''}${(first + d - 1) % 7 === 0 && d !== 14 ? ' sun' : ''}">${d}</span>`;
+$('#grid').innerHTML = g;
+const wedding = new Date(2027, 1, 14, 12, 30);
+const today = new Date(); today.setHours(0,0,0,0);
+const diff = Math.round((new Date(2027,1,14) - today) / 864e5);
+$('#dd').innerHTML = diff > 0 ? `영우 ♥ 수영의 결혼식이 <b>${diff}일</b> 남았습니다`
+  : diff === 0 ? '오늘, 두 사람이 결혼합니다 💐' : '결혼식이 거행되었습니다 🎉';
+
+/* accounts */
+$('#accounts').innerHTML = Object.entries(ACCOUNTS).map(([h, list]) =>
+  `<h3>${esc(h)}</h3>` + list.map(a => {
+    const has = a.bank && a.num;
+    return `<div class="row"><div><p class="who">${esc(a.who)}</p><p>${has ? esc(a.bank) + ' · ' + esc(a.num) : '<span class="blank">은행 · 계좌번호를 입력해 주세요</span>'}</p></div>
+    <button aria-label="${esc(a.who)} 계좌번호 복사" data-acc="${has ? esc(a.bank + ' ' + a.num) : ''}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>`;
+  }).join('')).join('');
+$('#accounts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.dataset.acc ? copy(b.dataset.acc, '계좌번호를 복사했어요') : toast('계좌번호가 아직 등록되지 않았어요'); });
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy, '주소를 복사했어요'));
+
+/* contacts */
+$('#clist').innerHTML = Object.entries(CONTACTS).map(([h, list]) => `<h4>${esc(h)}</h4>` + list.map(c =>
+  `<div><span>${esc(c.who)}${c.tel ? ' · ' + esc(c.tel) : ''}</span>${c.tel ? `<a href="tel:${esc(c.tel.replace(/[^0-9+]/g,''))}">📞 전화</a>` : '<span class="blank" style="font-size:12px">번호 미등록</span>'}</div>`).join('')).join('');
+
+/* modals */
+const open = id => $('#' + id).classList.add('on');
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => open(b.dataset.open));
+$('#callbtn').onclick = () => open('call');
+document.querySelectorAll('.mod').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) m.classList.remove('on'); }));
+const KEY = 'rsvp-hide-' + new Date().toDateString();
+let hidden = false; try { hidden = localStorage.getItem(KEY) === '1'; } catch (e) {}
+const showRsvp = () => { if (!hidden && diff >= 0) open('rsvp'); };
+
+/* ===== 소리: 연필 사각사각(직접 합성) + 배경음악 ===== */
+const AC = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+const ctx = () => { if (!actx && AC) { try { actx = new AC(); } catch (e) {} } if (actx && actx.state === 'suspended') actx.resume(); return actx; };
+/* lines: [[시작초, 길이초], ...] 글씨가 써지는 구간에 맞춰 사각사각 소리를 예약해요 */
+const pencilSound = lines => {
+  const c = ctx(); if (!c) return;
+  const sr = c.sampleRate, buf = c.createBuffer(1, sr * 2, sr), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1300;
+  const out = c.createGain(); out.gain.value = 0.85; hp.connect(out); out.connect(c.destination);
+  const now = c.currentTime;
+  lines.forEach(([s, len]) => {
+    let t = s;
+    while (t < s + len) {
+      const dur = 0.045 + Math.random() * 0.12, at = now + t, peak = 0.14 + Math.random() * 0.24;
+      const src = c.createBufferSource(); src.buffer = buf;
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400 + Math.random() * 3000; bp.Q.value = 0.6 + Math.random() * 0.9;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(peak, at + 0.012);
+      g.gain.exponentialRampToValueAtTime(peak * 0.45, at + dur * 0.65);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      src.connect(bp); bp.connect(g); g.connect(hp);
+      src.start(at, Math.random() * 1.6, dur + 0.03);
+      t += dur + 0.012 + Math.random() * 0.055;
+    }
+  });
+};
+const bgm = { prime() {}, fadeIn() {} };
+if (CONFIG.bgm) {
+  const au = new Audio(CONFIG.bgm); au.loop = true; au.preload = 'auto';
+  const btn = $('#bgm'); btn.style.display = 'grid';
+  let userOff = false, hold = true, gain = null;
+  const ui = () => { const on = !au.paused; btn.classList.toggle('off', !on); btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기'); };
+  const route = () => { if (gain || !ctx()) return; try { const src = actx.createMediaElementSource(au); gain = actx.createGain(); gain.gain.value = 0; src.connect(gain); gain.connect(actx.destination); } catch (e) { gain = null; } };
+  const vol = (v, ms) => { if (gain) { const t = actx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(v, t + ms / 1000); } else { try { au.volume = v; } catch (e) {} } };
+  const start = () => au.play().then(ui).catch(ui);
+  au.addEventListener('play', ui); au.addEventListener('pause', ui); ui();
+  /* 청첩장을 여는 터치 때 소리 없이 재생을 시작해 두고(휴대폰 자동재생 제한), 인트로가 끝나면 서서히 키워요 */
+  bgm.prime = () => { route(); vol(0, 0); if (gain) start(); };
+  bgm.fadeIn = () => { hold = false; if (userOff) return; try { au.currentTime = 0; } catch (e) {} if (au.paused) start(); vol(0.6, 2500); };
+  const kick = e => { if (hold || userOff || !au.paused || (e.target.closest && e.target.closest('#bgm'))) return; start(); vol(0.6, 600); };
+  ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, kick, {passive:true}));
+  btn.onclick = () => { if (au.paused) { userOff = false; hold = false; start(); vol(0.6, 400); } else { userOff = true; au.pause(); } };
+}
+
+/* intro: 누르면 연필로 글씨가 써지고(소리와 함께), 다 써지면 화면이 걷히고 참석 의사 창이 떠요 */
+{
+  const intro = $('#intro'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 한 줄로 이어 쓰듯: 첫 줄은 천천히 시작해서 속도를 유지한 채 끝나고, 둘째 줄은 그 속도 그대로 이어서 시작해 마지막에만 천천히 멈춰요 */
+  const EASES = ['cubic-bezier(.42,0,1,1)', 'cubic-bezier(0,0,.58,1)'];
+  const TOTAL = 4.4, START = 0.3;                    // 전체 쓰는 시간(초), 누른 뒤 시작까지(초)
+  const HEART = 1.9, GAP = 0.2;                      // 하트 그리는 시간(초), 글씨 끝나고 하트 시작까지(초)
+  const wrote = () => L[L.length - 1][0] + L[L.length - 1][1];
+  let L = [];                                        // [시작초, 쓰는 시간초] — 글자 길이에 맞춰 나눠요
+  const timing = () => {
+    const ws = [...intro.querySelectorAll('.w i')].map(w => w.offsetWidth || 1), sum = ws.reduce((a, b) => a + b, 0);
+    let t = START; L = ws.map(w => { const d = TOTAL * w / sum, r = [t, d]; t += d; return r; });
+  };
+  let started = false, ended = false;
+  const endIntro = () => {
+    if (ended) return; ended = true;
+    intro.classList.add('out'); document.documentElement.classList.remove('intro-on');
+    bgm.fadeIn();
+    setTimeout(() => { intro.remove(); setTimeout(showRsvp, 700); }, reduce ? 300 : 1100);
+  };
+  const write = () => {
+    const words = [...intro.querySelectorAll('.w i')];
+    words.forEach((w, k) => w.animate([{ clipPath: 'inset(-30% 100% -30% 0)' }, { clipPath: 'inset(-30% -2% -30% 0)' }],
+      { duration: L[k][1] * 1000, delay: L[k][0] * 1000, easing: EASES[k], fill: 'forwards' }));
+    /* 글씨를 다 쓰면 둘레에 하트를 한 번에 이어 그려요 */
+    intro.querySelector('.heart path').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+      { duration: HEART * 1000, delay: (wrote() + GAP) * 1000, easing: 'cubic-bezier(.4,.1,.45,1)', fill: 'forwards' });
+  };
+  const start = () => {
+    if (started) { endIntro(); return; }
+    started = true; intro.classList.add('go'); intro.setAttribute('aria-label', "We're getting married");
+    bgm.prime();
+    if (reduce) { setTimeout(endIntro, 1800); return; }
+    timing();
+    pencilSound([[L[0][0] + 0.05, wrote() - L[0][0] - 0.25], [wrote() + GAP + 0.05, HEART - 0.2]]);
+    write();
+    setTimeout(endIntro, (wrote() + GAP + HEART + 0.8) * 1000);
+  };
+  intro.addEventListener('click', start);
+  intro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } });
+}
+$('#skip').onclick = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} $('#rsvp').classList.remove('on'); };
+
+/* external links */
+/* 링크가 있으면 진짜 <a> 링크로 바꿔요 (스크립트로 여는 창은 막히는 경우가 많아서) */
+document.querySelectorAll('[data-link]').forEach(b => {
+  const u = CONFIG[b.dataset.link];
+  if (u && /^https:\/\//.test(u)) {
+    const a = document.createElement('a');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.className = b.className; a.textContent = b.textContent;
+    b.replaceWith(a);
+  } else b.onclick = () => toast('준비 중이에요. 조금만 기다려 주세요!');
+});
+
+/* share */
+const link = () => CONFIG.url || location.href;
+$('#urlbtn').onclick = () => copy(link(), '청첩장 주소를 복사했어요');
+$('#kakao').onclick = () => copy(`김영우 ♥ 박수영 결혼합니다\n2027.02.14(일) 12:30 노비아갈라 동촌 시그니아홀\n${link()}`, '복사했어요! 카카오톡 대화방에 붙여넣어 주세요');
+
+/* reveal on scroll: 글·사진 모두 천천히 나타나요. 사진은 다 불러온 뒤에 시작해요 */
+const ready = el => Promise.all((el.tagName === 'IMG' ? [el] : [...el.querySelectorAll('img')]).map(im =>
+  im.complete && im.naturalWidth ? (im.decode ? im.decode().catch(() => {}) : 0)
+  : new Promise(r => { im.addEventListener('load', r, {once:true}); im.addEventListener('error', r, {once:true}); })));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; io.unobserve(e.target);
+  ready(e.target).then(() => requestAnimationFrame(() => { e.target.classList.add('in'); e.target.querySelectorAll('.rv').forEach(c => c.classList.add('in')); }));
+}), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+const targets = [...document.querySelectorAll('.fade, .black .shot, .pframe, .love .pic, .gal button, .snap .pic, .end .pic')];
+targets.forEach(el => { el.classList.remove('fade', 'on'); el.classList.add('rv'); io.observe(el); });
+document.querySelectorAll('.gal button').forEach((el, i) => el.style.transitionDelay = (i % 3) * 180 + 'ms');
+/* 어린 시절 스티커는 부모님 사진과 같이 시작하고 0.25초만 늦게 따라와요 */
+document.querySelectorAll('.pframe').forEach(f => { f.classList.remove('rv'); f.querySelectorAll('.pic, .kid').forEach(el => el.classList.add('rv')); });
+document.querySelectorAll('.kid').forEach(el => el.style.transitionDelay = '250ms');
+}
+</script>
+<script type="module">
+/* ===== 방명록 (Firebase Firestore) ===== */
+import { firebaseConfig } from './firebase-config.js';
+const V = '10.12.2';
+const $ = s => document.querySelector(s);
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); };
+const list = $('#gbList'), allList = $('#gbAllList'), more = $('#gbMore');
+const SHOW = 3;
+const fmt = ts => { if (!ts) return '방금'; const d = ts.toDate(); return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`; };
+const card = d => {
+  const a = document.createElement('article'); a.className = 'gbc';
+  const h = document.createElement('header'); const b = document.createElement('b'); b.textContent = d.name;
+  const t = document.createElement('time'); t.textContent = fmt(d.createdAt);
+  const p = document.createElement('p'); p.textContent = d.message;
+  h.append(b, t); a.append(h, p); return a;
+};
+const empty = msg => { const p = document.createElement('p'); p.className = 'gbe'; p.textContent = msg; return p; };
+const open = id => $('#' + id).classList.add('on');
+const close = id => $('#' + id).classList.remove('on');
+
+if (!firebaseConfig.apiKey) {
+  list.replaceChildren(empty('방명록 준비 중이에요.'));
+  $('#gbWrite').onclick = () => toast('방명록 준비 중이에요. 조금만 기다려 주세요!');
+} else {
+  try {
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, limit, onSnapshot } =
+      await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    const db = getFirestore(initializeApp(firebaseConfig));
+    const col = collection(db, 'guestbook');
+
+    onSnapshot(query(col, orderBy('createdAt', 'desc'), limit(150)), snap => {
+      const rows = snap.docs.map(d => d.data({ serverTimestamps: 'estimate' }));
+      if (!rows.length) { list.replaceChildren(empty('첫 번째 축하 메시지를 남겨 주세요 💌')); more.hidden = true; return; }
+      list.replaceChildren(...rows.slice(0, SHOW).map(card));
+      allList.replaceChildren(...rows.map(card));
+      more.hidden = rows.length <= SHOW;
+      more.textContent = `전체 보기 (${rows.length})`;
+    }, () => list.replaceChildren(empty('방명록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.')));
+
+    more.onclick = () => open('gbAll');
+    $('#gbWrite').onclick = () => { open('gbForm'); setTimeout(() => $('#gbName').focus(), 50); };
+    const msg = $('#gbMsg'); msg.oninput = () => $('#gbCnt').textContent = msg.value.length;
+
+    $('#gbF').onsubmit = async e => {
+      e.preventDefault();
+      const name = $('#gbName').value.trim(), message = msg.value.trim(), err = $('#gbErr');
+      if (!name) { err.textContent = '이름 또는 별명을 적어 주세요.'; return; }
+      if (!message) { err.textContent = '메시지를 적어 주세요.'; return; }
+      let last = 0; try { last = +localStorage.getItem('gb-last') || 0; } catch (x) {}
+      if (Date.now() - last < 30000) { err.textContent = '잠시 후에 다시 남겨 주세요.'; return; }
+      err.textContent = ''; const btn = $('#gbSend'); btn.disabled = true; btn.textContent = '남기는 중…';
+      try {
+        await addDoc(col, { name: name.slice(0, 20), message: message.slice(0, 300), createdAt: serverTimestamp() });
+        try { localStorage.setItem('gb-last', String(Date.now())); } catch (x) {}
+        e.target.reset(); $('#gbCnt').textContent = '0'; close('gbForm'); toast('축하 메시지가 등록됐어요. 고마워요! 💚');
+      } catch (x) { err.textContent = '등록하지 못했어요. 잠시 후 다시 시도해 주세요.'; }
+      finally { btn.disabled = false; btn.textContent = '남기기'; }
+    };
+  } catch (x) {
+    list.replaceChildren(empty('방명록을 불러오지 못했어요.'));
+  }
+}
+</script>
+</body>
+</html>
