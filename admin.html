@@ -49,6 +49,7 @@ import { firebaseConfig } from './firebase-config.js';
 const V = '10.12.2';
 const $ = s => document.querySelector(s);
 const status = (t, bad) => { $('#count').textContent = t; $('#count').className = bad ? 'msg err' : 'msg'; };
+if (/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\//i.test(navigator.userAgent)) status('앱 안의 브라우저에서는 구글 로그인이 막혀요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"(크롬·사파리)를 눌러 주세요.', true);
 if (!firebaseConfig.apiKey) { status('firebase-config.js에 설정값을 먼저 넣어 주세요.', true); }
 else {
   const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
@@ -61,7 +62,19 @@ else {
 
   $('#login').onclick = async () => {
     try { await signInWithPopup(auth, provider); }
-    catch (e) { if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') signInWithRedirect(auth, provider); else status('로그인하지 못했어요: ' + e.code, true); }
+    catch (e) {
+      if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return signInWithRedirect(auth, provider);
+      const why = {
+        'auth/unauthorized-domain': `이 주소(${location.hostname})가 Firebase에 등록되지 않았어요. Firebase 콘솔 → Authentication → 설정 → 승인된 도메인에 ${location.hostname} 을 추가해 주세요.`,
+        'auth/operation-not-allowed': 'Firebase에서 구글 로그인이 꺼져 있어요. Firebase 콘솔 → Authentication → 로그인 방법 → Google 을 "사용 설정"해 주세요.',
+        'auth/configuration-not-found': 'Firebase에서 로그인(Authentication)을 아직 시작하지 않았어요. Firebase 콘솔 → Authentication → 시작하기 → 로그인 방법 → Google 을 켜 주세요.',
+        'auth/popup-closed-by-user': '로그인 창이 닫혔어요. 다시 눌러 주세요.',
+        'auth/cancelled-popup-request': '로그인 창이 이미 열려 있어요.',
+        'auth/network-request-failed': '인터넷 연결을 확인해 주세요.',
+        'auth/internal-error': '카카오톡 같은 앱 안의 브라우저에서는 구글 로그인이 막혀요. 크롬이나 사파리에서 이 주소를 직접 열어 주세요.'
+      }[e.code];
+      status((why || '로그인하지 못했어요') + ' (' + e.code + ')', true);
+    }
   };
   $('#logout').onclick = () => signOut(auth);
   onAuthStateChanged(auth, u => {
