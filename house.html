@@ -195,12 +195,6 @@ textarea{min-height:92px;resize:vertical}
     <p class="sub" style="margin:0" id="mGift"></p>
     <label for="fName">이름</label>
     <input id="fName" maxlength="12" autocomplete="name" placeholder="예: 김민수">
-    <label>어느 쪽 하객이세요? <span style="font-family:'Gowun Dodum';font-size:13px;color:var(--soft)">(선택)</span></label>
-    <div class="chips" id="sideChips">
-      <button type="button" class="clay" data-side="groom" aria-pressed="false">신랑 측</button>
-      <button type="button" class="clay" data-side="bride" aria-pressed="false">신부 측</button>
-      <button type="button" class="clay" data-side="" aria-pressed="true">선택 안 함</button>
-    </div>
     <label for="fMsg">축하 한마디</label>
     <textarea id="fMsg" maxlength="80" placeholder="두 사람의 새 출발을 축하해요!"></textarea>
     <div class="count" id="fCount">0 / 80</div>
@@ -343,9 +337,68 @@ const M={
    pts.filter(p=>p[0]+p[1]<2*c-.2).forEach((p,i)=>b.ball(p[0],p[1],.05,.34,i%2?pk:"#f6cfd1",.85));
    b.ball(c,c,.1,.5,"#fbf6ee",.42).ball(c-.12,c-.1,.25,.2,"#fffdf9",.4);
    pts.filter(p=>p[0]+p[1]>=2*c-.2).forEach((p,i)=>b.ball(p[0],p[1],.05,.34,i%2?"#f6cfd1":pk,.85))}},
+ couple:{n:"신혼부부",fixed:1,fw:2.6,fd:1.3,h:5.2,draw:b=>b.face(1.3,.65,0,(x,y,k)=>coupleSVG(x,y,k))},
  bone:{n:"뼈다귀 인형",small:1,old:1,fw:1,fd:.6,h:.5,dog:1,draw:b=>b.ball(.15,.2,0,.13,"#f3ece1").ball(.15,.4,0,.13,"#f3ece1").box(.15,.22,.05,.7,.16,.14,"#f3ece1").ball(.85,.2,0,.13,"#f3ece1").ball(.85,.4,0,.13,"#f3ece1")}
 };
 
+
+/* 잠옷 입고 손잡은 신혼부부 (방 가운데, 고정) */
+function coupleSVG(x,y,k){const f=v=>(+v).toFixed(1);const T=`translate(${f(x)},${f(y)}) scale(${(k*.62).toFixed(3)})`;
+  const D=`<defs>
+<radialGradient id="cSkin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe6d2"/><stop offset=".7" stop-color="#f7cdb0"/><stop offset="1" stop-color="#e9b08e"/></radialGradient>
+<linearGradient id="cSage" x1="0" x2="1"><stop offset="0" stop-color="#7ea58b"/><stop offset=".45" stop-color="#a9cdb3"/><stop offset="1" stop-color="#6e967c"/></linearGradient>
+<linearGradient id="cPink" x1="0" x2="1"><stop offset="0" stop-color="#e99db0"/><stop offset=".45" stop-color="#fbd0dc"/><stop offset="1" stop-color="#df8fa4"/></linearGradient>
+<linearGradient id="cHairB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5634"/><stop offset="1" stop-color="#4e2e1c"/></linearGradient>
+<linearGradient id="cHairS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a52"/><stop offset="1" stop-color="#7a4a30"/></linearGradient>
+<linearGradient id="cHairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4029"/><stop offset="1" stop-color="#3b2216"/></linearGradient>
+<radialGradient id="cIris" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#8a5a3a"/><stop offset="1" stop-color="#2a1810"/></radialGradient>
+</defs>`;
+  const eye=(cx,cy,lash)=>`<ellipse cx="${cx}" cy="${cy}" rx="3.9" ry="4.6" fill="#fff"/><ellipse cx="${cx+.3}" cy="${cy+.4}" rx="3.1" ry="3.8" fill="url(#cIris)"/><circle cx="${cx+.3}" cy="${cy+.7}" r="1.5" fill="#1a0f0a"/><circle cx="${cx+1.4}" cy="${cy-1}" r="1.15" fill="#fff"/><circle cx="${cx-.8}" cy="${cy+1.8}" r=".5" fill="#fff"/><path d="M${cx-4.2},${cy-2.6} Q${cx},${cy-6.4} ${cx+4.2},${cy-2.6}" fill="none" stroke="#2a1810" stroke-width="${lash?1.4:1}" stroke-linecap="round"/>`+(lash?`<path d="M${cx+3.8},${cy-3} l1.8,-1.4 M${cx+2.6},${cy-4.2} l1.2,-1.8" stroke="#2a1810" stroke-width=".8" stroke-linecap="round"/>`:"");
+  const leg=(x0,w,fill,pip)=>`<path d="M${x0},-40 h${w} v34 q0,3 -3,3 h-${w-6} q-3,0 -3,-3z" fill="${fill}"/><path d="M${x0+1.2},-38 v33" stroke="${pip}" stroke-width="1" opacity=".9"/>`;
+  let s=D+`<ellipse cx="0" cy="0" rx="34" ry="5" fill="#2b1a0a" opacity=".16"/>`;
+  /* 신랑 (세이지 잠옷) */
+  s+=`<ellipse cx="-22" cy="-2" rx="7" ry="3.6" fill="#e9dccb"/><ellipse cx="-8.6" cy="-2" rx="7" ry="3.6" fill="#e9dccb"/><ellipse cx="-22" cy="-3.4" rx="5" ry="1.6" fill="#fff" opacity=".5"/>`;
+  s+=leg(-28,11,"url(#cSage)","#eef6ef")+leg(-15.4,11,"url(#cSage)","#eef6ef");
+  s+=`<path d="M-33,-70 Q-29,-76 -15,-76 Q-1,-76 2,-70 L3,-38 Q-15,-34 -33,-38Z" fill="url(#cSage)"/>`;
+  s+=`<path d="M-21,-76 L-15,-64 L-9,-76" fill="#f7cdb0"/><path d="M-22,-76 L-15,-62 L-8,-76" fill="none" stroke="#eef6ef" stroke-width="1.6" stroke-linejoin="round"/><path d="M-15,-62 V-38" stroke="#eef6ef" stroke-width="1.2"/>`;
+  s+=[-56,-49,-42].map(v=>`<circle cx="-13.3" cy="${v}" r="1.1" fill="#eef6ef"/>`).join("")+`<path d="M-29,-60 h7 v5 h-7z" fill="none" stroke="#eef6ef" stroke-width="1"/>`;
+  s+=`<path d="M-33,-69 Q-40,-56 -37,-40" fill="none" stroke="url(#cSage)" stroke-width="8.5" stroke-linecap="round"/><circle cx="-37" cy="-37" r="4" fill="url(#cSkin)"/>`;
+  s+=``;
+  let GB=s;s="";
+  s+=``;
+  s+=`<ellipse cx="-31" cy="-97" rx="3.2" ry="4.2" fill="url(#cSkin)"/><ellipse cx="1" cy="-97" rx="3.2" ry="4.2" fill="url(#cSkin)"/><ellipse cx="-15" cy="-98" rx="16.5" ry="17.5" fill="url(#cSkin)"/>`;
+  s+=`<path d="M-32,-100 C-34,-122 -6,-126 1,-110 C3,-106 2,-102 1,-99 C-2,-107 -8,-110 -14,-110 C-20,-108 -26,-106 -32,-100Z" fill="url(#cHairG)"/><path d="M-26,-115 C-20,-121 -10,-121 -4,-116" fill="none" stroke="#8a5634" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+  s+=`<path d="M-25,-104 q4,-2.6 7.5,-.6 M-11.5,-104.6 q3.5,-2 7.5,.6" fill="none" stroke="#3b2216" stroke-width="1.9" stroke-linecap="round"/>`;
+  s+=eye(-21.3,-97,0)+eye(-8.5,-97,0);
+  s+=`<path d="M-15.5,-92 q1.2,1.4 2.4,0" fill="none" stroke="#d99a7a" stroke-width="1" stroke-linecap="round"/><path d="M-20.5,-88 Q-14.8,-82 -9,-88 Q-14.8,-86 -20.5,-88Z" fill="#a8423e"/><path d="M-19.3,-87.6 Q-14.8,-86.4 -10.2,-87.6 L-10.6,-86.8 Q-14.8,-85.9 -18.9,-86.8Z" fill="#fff"/>`;
+  s+=`<ellipse cx="-26.5" cy="-90.5" rx="3.4" ry="2" fill="#f5a0a0" opacity=".5"/><ellipse cx="-3.5" cy="-90.5" rx="3.4" ry="2" fill="#f5a0a0" opacity=".5"/>`;
+  let GH=s;s="";
+  /* 신부 (분홍 잠옷) */
+  s+=`<ellipse cx="9" cy="-2" rx="7.4" ry="3.8" fill="#f6b9c8"/><ellipse cx="22.4" cy="-2" rx="7.4" ry="3.8" fill="#f6b9c8"/><ellipse cx="9" cy="-3.6" rx="5.6" ry="2" fill="#fde2ea"/><ellipse cx="22.4" cy="-3.6" rx="5.6" ry="2" fill="#fde2ea"/>`;
+  s+=leg(3,11,"url(#cPink)","#fff6f8")+leg(15.6,11,"url(#cPink)","#fff6f8");
+  s+=`<path d="M1,-68 Q4,-73 16,-73 Q28,-73 31,-68 L32,-38 Q16,-34 0,-38Z" fill="url(#cPink)"/>`;
+  s+=`<path d="M10,-73 L16,-63 L22,-73" fill="#f7cdb0"/><path d="M9,-73 L16,-61 L23,-73" fill="none" stroke="#fff6f8" stroke-width="1.6" stroke-linejoin="round"/><path d="M16,-61 V-38" stroke="#fff6f8" stroke-width="1.2"/>`;
+  s+=[-54,-47,-41].map(v=>`<circle cx="17.6" cy="${v}" r="1.1" fill="#fff6f8"/>`).join("");
+  s+=`<path d="M31,-67 Q37,-55 34,-40" fill="none" stroke="url(#cPink)" stroke-width="8" stroke-linecap="round"/><circle cx="34" cy="-37" r="3.8" fill="url(#cSkin)"/>`;
+  s+=``;
+  s+=``;
+  s+=`<rect x="12" y="-79" width="8" height="8" rx="3" fill="#e9b08e"/>`;
+  let BB=s;s="";
+  s+=``;
+  s+=`<path d="M16,-79.5 C7,-79.5 2.5,-87 2.5,-95.5 C2.5,-105 8.5,-111 16,-111 C23.5,-111 29.5,-105 29.5,-95.5 C29.5,-87 25,-79.5 16,-79.5Z" fill="url(#cSkin)"/>`;
+  s+=`<circle cx="16" cy="-119" r="5.6" fill="url(#cHairS)"/><path d="M12.4,-120.6 q3.6,-3 7.2,0" fill="none" stroke="#c48a5e" stroke-width="1.2" stroke-linecap="round"/><circle cx="21" cy="-115.6" r="1.6" fill="#ffd1dc"/><circle cx="21" cy="-115.6" r=".7" fill="#fff"/>`;
+  s+=`<path d="M1.6,-96 C0,-110 10,-116 17,-115 C25,-114 32,-108 30.4,-96 C28,-102 24,-105.5 19,-105 C15,-101 9,-99.5 1.6,-96Z" fill="url(#cHairS)"/><path d="M8,-108.5 C12,-112 20,-112.5 25,-109" fill="none" stroke="#c48a5e" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`;
+  s+=`<path d="M7.4,-100.8 q3,-1.6 6,-.6 M18.6,-101.4 q3,-1 6,.6" fill="none" stroke="#6b4029" stroke-width="1" stroke-linecap="round"/>`;
+  s+=eye(10.4,-93.6,1)+eye(21.6,-93.6,1);
+  s+=`<path d="M15.2,-88.6 q.8,1 1.6,0" fill="none" stroke="#e0a585" stroke-width=".8" stroke-linecap="round"/><path d="M13.4,-85.4 Q16,-83 18.6,-85.4" fill="none" stroke="#d9536a" stroke-width="1.3" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="6.6" cy="-87.6" rx="3.4" ry="2" fill="#ff8fa6" opacity=".6"/><ellipse cx="25.4" cy="-87.6" rx="3.4" ry="2" fill="#ff8fa6" opacity=".6"/>`;
+  s+=`<circle cx="3" cy="-89.4" r="1" fill="#fff4d6"/><circle cx="29" cy="-89.4" r="1" fill="#fff4d6"/>`;
+  const BH=s,BS=.74,HS=1.25,GX=-19,BX=19,HY=(-79*BS).toFixed(1);
+  const SH=`<ellipse cx="0" cy="0" rx="36" ry="5.5" fill="#2b1a0a" opacity=".16"/>`;
+  const NECK=`<rect x="${GX-4.5}" y="-62" width="9" height="12" rx="3.5" fill="#efbb98"/><rect x="${BX-4}" y="-61" width="8" height="12" rx="3.5" fill="#efbb98"/>`;
+  const ARMS=`<path d="M${GX+11.2},-50 Q${GX+16},-42 -2,-32" fill="none" stroke="url(#cSage)" stroke-width="6.3" stroke-linecap="round"/><path d="M${BX-10.6},-49 Q${BX-15},-41 2,-32" fill="none" stroke="url(#cPink)" stroke-width="6" stroke-linecap="round"/><ellipse cx="0" cy="-31" rx="3.8" ry="3.1" fill="url(#cSkin)"/><path d="M-2.2,-32 q2.2,-1 4.4,0" fill="none" stroke="#e0a585" stroke-width=".6"/>`;
+  const gb=GB.replace(D,"").replace('<ellipse cx="0" cy="0" rx="34" ry="5" fill="#2b1a0a" opacity=".16"/>',"");
+  return `<g transform="${T}">${D}${SH}${NECK}<g transform="translate(${GX},0) scale(${BS}) translate(15,0)">${gb}</g><g transform="translate(${BX},0) scale(${BS}) translate(-16,0)">${BB}</g>${ARMS}<g transform="translate(${GX},${HY}) scale(1.13) translate(15,79)">${GH}</g><g transform="translate(${BX},${HY}) scale(${HS}) translate(-16,79)">${BH}</g></g>`}
 /* 방: 건축 요소와 고정 구조물(놓을 수 없는 자리) */
 const ROOMS=[
  {k:"living",n:"거실",items:["sofa","armsofa","chair","table","lamp","plant","rug","frame","desk","sconce","linelamp","doghouse","dogbowl","ball"],fixed:[],wallBlock:[["x",5.7,12.7],["y",3.3,8.7]]},
@@ -417,6 +470,7 @@ const clean0=(id,d)=>{if(!d||!M[d.type])return null;const n=v=>Math.max(0,Math.m
   return{id:String(id),room:RK.includes(d.room)?d.room:"living",type:d.type,x:n(d.x),y:n(d.y),rot:[0,1,2,3].includes(+d.rot)?+d.rot:(d.flip?1:0),z:Math.max(0,Math.min(5,+d.z||0)),name:String(d.name||"").slice(0,12),side:d.side==="groom"||d.side==="bride"?d.side:"",msg:String(d.msg||"").slice(0,80),t:+d.t||0}};
 const dims=p=>{const m=M[p.type];return(p.rot||0)%2?[m.fd,m.fw]:[m.fw,m.fd]};
 const inRoom=k=>pieces.filter(p=>p.room===k);
+const CPL=["couple",ROOM/2-1.3,ROOM/2-.65];ROOMS.forEach(r=>r.fixed=r.fixed.concat([CPL]));
 const FIX={};ROOMS.forEach(r=>FIX[r.k]=r.fixed.map(([type,x,y])=>({id:"fix-"+type,room:r.k,type,x,y,rot:0,z:0,fixed:1})));
 const roomAll=k=>inRoom(k).concat(FIX[k]);
 function surfRect(p){const m=M[p.type],[sx,sy,sw,sd,sz]=m.surf,T=tfP(p.rot||0,m.fw,m.fd),[a1,b1]=T(sx,sy),[a2,b2]=T(sx+sw,sy+sd);return[p.x+Math.min(a1,a2),p.y+Math.min(b1,b2),Math.abs(a2-a1),Math.abs(b2-b1),(p.z||0)+sz]}
@@ -474,12 +528,17 @@ function render(){
     b.poly([[0,0,.01],[w,0,.01],[w,d,.01],[0,d,.01]],ok?"#9fd38a":"#f09a86");html+=`<g opacity=".55">${b.svg}</g>`}
   html+=order(all).map(p=>p===ghost?pieceSVG(ghost,"ghost").replace('class="it"','class="it gh"'):pieceSVG(p,p.id===dropId?"drop":"")).join("");
   itemsG.innerHTML=html;itemsG.appendChild(dog.g);placeDog(true);
+  if(!ghost){const sig=roomAll(k).map(p=>p.id+p.x+p.y+p.rot).join("|");if(sig!==dog.sig){dog.sig=sig;dog.path=[];dog.wait=Math.min(dog.wait>0?dog.wait:.4,.6)}}
   const list=inRoom(k);
-  if(dropId&&list.some(p=>p.id===dropId)){const p=list.find(q=>q.id===dropId);setTimeout(()=>sparkle(p),330);dropId=null}
+  if(dropId&&list.some(p=>p.id===dropId)){const p=list.find(q=>q.id===dropId);setTimeout(()=>{sparkle(p);coupleHearts()},330);dropId=null}
   progress();
 }
 function goRoom(i,anim){if(i===cur)return;cur=i;hideBubble();const w=$("world");if(anim){w.classList.remove("swap");void w.getBBox();w.classList.add("swap")}
   [dog.x,dog.y]=freeSpot();dog.tx=dog.x;dog.ty=dog.y;dog.wait=1;render()}
+function coupleHearts(){const [x,y]=brush(OX,OY,S,0,0,false).P(ROOM/2,ROOM/2,5.3);
+  [0,260,520].forEach((dl,i)=>setTimeout(()=>{const g=document.createElementNS(NS,"g");const dx=(i-1)*9,k=(1.3-i*.15).toFixed(2);
+    g.innerHTML=`<g transform="translate(${(x+dx).toFixed(1)},${y.toFixed(1)})"><g class="floaty"><path d="M0,3 C-6,-2 -3,-7.5 0,-3.6 C3,-7.5 6,-2 0,3Z" fill="#e0313f" transform="scale(${k})"/></g></g>`;
+    fxG.appendChild(g);setTimeout(()=>g.remove(),2700)},dl))}
 function sparkle(p){const [w,d]=dims(p);const [x,y]=brush(OX,OY,S,0,0,false).P(p.x+w/2,p.y+d/2,M[p.type].h*.6+effZ(p));
   const cols=["#e0313f","#2f2a26","#e0313f","#ffffff","#e8c07a"];let s="";
   for(let i=0;i<10;i++){const a=i/10*Math.PI*2,r=34+Math.random()*16;s+=`<circle class="spark" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+Math.random()*2.5).toFixed(1)}" fill="${cols[i%5]}" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r*.7).toFixed(0)}px"/>`}
@@ -502,24 +561,44 @@ $("rooms").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(!unlocked(i)){toast(`${ROOMS[i-1].n}에 가구가 ${MAX}개 모이면 열려요`);return}goRoom(i,true)});
 
 /* 강아지 */
-const dog={x:9,y:10,tx:9,ty:10,wait:1.5,face:1,t:0,g:document.createElementNS(NS,"g")};
+const dog={x:9,y:10,tx:9,ty:10,wait:1.5,face:1,t:0,path:[],g:document.createElementNS(NS,"g")};
 dog.g.id="dog";
-(function(){const F="#bd7d4e",D="#9c623a",L="#d9a072",MZ="#f0d2ae";
-  const c=(x,y,r,f,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`+(s?`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#ballG)"/>`:"");
-  const e=(x,y,rx,ry,f,s,o)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${o?` opacity="${o}"`:""}/>`+(s?`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#ballG)"/>`:"");
-  const leg=(x,f)=>`<rect x="${x-3.2}" y="-12" width="6.4" height="12" rx="3.2" fill="${f}"/>`+c(x,-1.5,3.8,f,1);
-  let s=`<ellipse cx="0" cy="0" rx="18" ry="6" fill="#2b1a0a" opacity=".16"/>`;
-  s+=leg(-10,D)+leg(-1,D)+c(-19,-23,5.5,L,1)+c(-17,-19,3.5,F);
-  s+=e(-3,-16,15,10,F,1)+c(-14,-15,5,F)+c(-8,-8,5,F)+c(2,-8,5,F)+c(-12,-22,4.5,L);
-  s+=leg(-6,F)+leg(4,F)+c(9,-34,13.5,F,1);
-  s+=c(9,-48,6.5,L,1)+c(3,-45,5.5,L,1)+c(15,-45,5.5,L,1);
-  s+=e(-3,-30,5.5,9,D,1)+c(-4,-22,4.5,D,1)+e(21,-30,5.5,9,D,1)+c(22,-22,4.5,D,1);
-  s+=e(9,-27.5,7,5.2,MZ,1)+e(9,-30.2,2.8,2.1,"#3a2618")+c(8.2,-30.8,.7,"#fff");
-  s+=`<path d="M6,-26.6 q1.5,1.8 3,0 q1.5,1.8 3,0" fill="none" stroke="#5b3a26" stroke-width="1.2" stroke-linecap="round"/>`;
-  s+=c(3.6,-35,3,"#2b1d14")+c(4.6,-36.1,1.1,"#fff")+c(14.4,-35,3,"#2b1d14")+c(15.4,-36.1,1.1,"#fff");
-  s+=e(1.5,-29.5,2.8,1.7,"#f4a0a6",0,.75)+e(16.5,-29.5,2.8,1.7,"#f4a0a6",0,.75);
+(function(){const F="#c98a56",L="#dba26c",H="#e8bb86",D="#a86a3c";
+  const cl=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#ballG)"/>`;
+  const fluff=(cx,cy,rx,ry,n,r,c)=>{let o="";for(let i=0;i<n;i++){const a=i/n*Math.PI*2;o+=cl((cx+Math.cos(a)*rx).toFixed(1),(cy+Math.sin(a)*ry).toFixed(1),r,c)}return o+cl(cx,cy,Math.min(rx,ry)+r*.6,c)};
+  let s=`<ellipse cx="0" cy="0" rx="17" ry="5.5" fill="#2b1a0a" opacity=".16"/>`;
+  s+=cl(-10,-3,3.6,D)+cl(-1,-3,3.6,D);
+  s+=fluff(-18,-24,3,3,6,2.6,L);
+  s+=fluff(-3,-15,10,6.5,11,4.2,F);
+  s+=cl(-6,-3,3.8,F)+cl(4,-3,3.8,F)+cl(-6,-7,3.4,F)+cl(4,-7,3.4,F);
+  s+=fluff(9,-34,10.5,10,12,4.6,F);
+  s+=fluff(9,-46,6,3.6,7,3.4,H);
+  s+=fluff(-2,-30,3,6,6,3.2,D)+fluff(20,-30,3,6,6,3.2,D);
+  s+=`<ellipse cx="10" cy="-26.5" rx="7.5" ry="5.6" fill="${H}"/><ellipse cx="10" cy="-26.5" rx="7.5" ry="5.6" fill="url(#ballG)"/>`;
+  s+=`<ellipse cx="10" cy="-29.6" rx="2.8" ry="2.1" fill="#2a1810"/><circle cx="9.1" cy="-30.3" r=".7" fill="#fff"/>`;
+  s+=`<path d="M7.2,-25.6 q1.4,1.6 2.8,0 q1.4,1.6 2.8,0" fill="none" stroke="#5b3a26" stroke-width="1.1" stroke-linecap="round"/><path d="M8.6,-24.6 q1.4,3 2.8,0z" fill="#f2808e"/>`;
+  s+=`<ellipse cx="4.4" cy="-35" rx="3.2" ry="3.6" fill="#1a0f0a"/><circle cx="5.4" cy="-36.4" r="1.2" fill="#fff"/><circle cx="3.6" cy="-33.8" r=".5" fill="#fff"/>`;
+  s+=`<ellipse cx="15.6" cy="-35" rx="3.2" ry="3.6" fill="#1a0f0a"/><circle cx="16.6" cy="-36.4" r="1.2" fill="#fff"/><circle cx="14.8" cy="-33.8" r=".5" fill="#fff"/>`;
+  s+=`<ellipse cx="1" cy="-28.6" rx="2.6" ry="1.5" fill="#f4a0a6" opacity=".7"/><ellipse cx="19" cy="-28.6" rx="2.6" ry="1.5" fill="#f4a0a6" opacity=".7"/>`;
   dog.g.innerHTML=`<g class="hop">${s}</g>`})();
-function freeSpot(){const k=RK[cur];for(let i=0;i<20;i++){const x=1+Math.random()*(ROOM-2),y=1+Math.random()*(ROOM-2);if(!hits(x-.5,y-.5,1,1,"ball",k))return[x,y]}return[ROOM-3,ROOM-3]}
+/* 봄이 길찾기: 러그처럼 납작한 건 밟고 지나가고, 나머지 가구는 돌아가요 */
+const GS=.5,GN=Math.round(ROOM/GS);
+function blockGrid(){const g=new Uint8Array(GN*GN);
+  for(const p of roomAll(RK[cur])){const m=M[p.type];if(m.flat||m.wall)continue;const [w,d]=dims(p),pad=.35;
+    const i0=Math.max(0,Math.floor((p.x-pad)/GS)),i1=Math.min(GN-1,Math.ceil((p.x+w+pad)/GS)-1),j0=Math.max(0,Math.floor((p.y-pad)/GS)),j1=Math.min(GN-1,Math.ceil((p.y+d+pad)/GS)-1);
+    for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)g[j*GN+i]=1}
+  for(let i=0;i<GN;i++){g[i]=1;g[i*GN]=1}return g}
+const cellOf=(x,y)=>[Math.max(0,Math.min(GN-1,Math.floor(x/GS))),Math.max(0,Math.min(GN-1,Math.floor(y/GS)))];
+const ctr=(i,j)=>[(i+.5)*GS,(j+.5)*GS];
+function freeSpot(){const g=blockGrid(),c=[];for(let i=0;i<GN*GN;i++)if(!g[i])c.push(i);if(!c.length)return[ROOM-3,ROOM-3];const v=c[Math.floor(Math.random()*c.length)];return ctr(v%GN,Math.floor(v/GN))}
+function planDog(){const g=blockGrid(),[si,sj]=cellOf(dog.x,dog.y),s0=sj*GN+si,prev=new Int32Array(GN*GN).fill(-2),q=[s0];prev[s0]=-1;
+  const D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  for(let h=0;h<q.length;h++){const v=q[h],i=v%GN,j=(v-i)/GN;for(const [a,b] of D){const ni=i+a,nj=j+b;if(ni<0||nj<0||ni>=GN||nj>=GN)continue;const n=nj*GN+ni;
+      if(prev[n]!==-2||g[n])continue;if(a&&b&&(g[j*GN+ni]||g[nj*GN+i]))continue;prev[n]=v;q.push(n)}}
+  const far=q.filter(v=>{const i=v%GN,j=(v-i)/GN;return Math.hypot(i-si,j-sj)>=5});const pool=far.length?far:q.slice(1);
+  if(!pool.length){dog.path=[];return}
+  let v=pool[Math.floor(Math.random()*pool.length)];const path=[];while(v!==-1&&v!==s0){const i=v%GN;path.unshift(ctr(i,(v-i)/GN));v=prev[v]}
+  dog.path=path}
 function placeDog(force){const [sx,sy]=brush(OX,OY,S,0,0,false).P(dog.x,dog.y,0);
   const bob=dog.wait>0?0:Math.abs(Math.sin(dog.t*12))*-3;
   dog.g.setAttribute("transform",`translate(${sx.toFixed(1)},${(sy+bob).toFixed(1)}) scale(${(dog.face*.82).toFixed(2)},.82)`);
@@ -529,9 +608,10 @@ function placeDog(force){const [sx,sy]=brush(OX,OY,S,0,0,false).P(dog.x,dog.y,0)
   if(force||at!==dog.g.nextSibling)itemsG.insertBefore(dog.g,at)}
 let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;dog.t+=dt;
-  if(dog.wait>0){dog.wait-=dt;if(dog.wait<=0){[dog.tx,dog.ty]=freeSpot()}}
-  else{const dx=dog.tx-dog.x,dy=dog.ty-dog.y,dist=Math.hypot(dx,dy);
-    if(dist<.05){dog.wait=1+Math.random()*2.5}else{const sp=Math.min(dist,1.7*dt);dog.x+=dx/dist*sp;dog.y+=dy/dist*sp;const sxd=dx-dy;if(Math.abs(sxd)>.01)dog.face=sxd>0?1:-1}}
+  if(dog.wait>0){dog.wait-=dt;if(dog.wait<=0)planDog()}
+  else if(!dog.path.length){dog.wait=1+Math.random()*2.5}
+  else{const [tx,ty]=dog.path[0],dx=tx-dog.x,dy=ty-dog.y,dist=Math.hypot(dx,dy);
+    if(dist<.05){dog.path.shift()}else{const sp=Math.min(dist,1.7*dt);dog.x+=dx/dist*sp;dog.y+=dy/dist*sp;const sxd=dx-dy;if(Math.abs(sxd)>.01)dog.face=sxd>0?1:-1}}
   placeDog(false);requestAnimationFrame(tick)}
 dog.g.addEventListener("click",e=>{e.stopPropagation();if(ghost)return;const h=dog.g.querySelector(".hop");h.classList.remove("jump");void h.getBBox();h.classList.add("jump");
   const [sx,sy]=brush(OX,OY,S,0,0,false).P(dog.x,dog.y,3.3);const g=document.createElementNS(NS,"g");
@@ -590,7 +670,7 @@ $("placeBtn").onclick=()=>{const ok=fit(ghost);render();
 
 /* 메시지 입력 */
 let side="";
-$("sideChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;side=b.dataset.side;$("sideChips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+
 $("fMsg").addEventListener("input",()=>$("fCount").textContent=$("fMsg").value.length+" / 80");
 $("mBack").onclick=()=>$("msgModal").hidden=true;
 $("msgForm").addEventListener("submit",e=>{e.preventDefault();const name=$("fName").value.trim(),msg=$("fMsg").value.trim();
@@ -614,7 +694,7 @@ pieces=loadLocal().map(d=>clean(d.id,d)).filter(Boolean);
 async function connect(){try{const fb=await window.HOUSE_DB_READY;if(fb){col=fb}else{if(!window.claude||typeof window.claude.use!=="function")return;const db=await window.claude.use("db");if(!db)return;
   col=db.collection("pieces")};const timer=setTimeout(()=>{if(mode!=="db")setStatus()},10000);
   col.onSnapshot(snap=>{clearTimeout(timer);const was=mode;mode="db";const next=snap.docs.map(d=>clean(d.id,d.data())).filter(Boolean);
-      const sig=a=>JSON.stringify(a.slice().sort((x,y)=>x.id<y.id?-1:1));if(was==="db"&&sig(next)===sig(pieces))return;pieces=next;
+      const sig=a=>JSON.stringify(a.slice().sort((x,y)=>x.id<y.id?-1:1));if(was==="db"&&sig(next)===sig(pieces))return;const fresh=was==="db"&&next.some(p=>p.room===RK[cur]&&!pieces.some(q=>q.id===p.id));pieces=next;if(fresh&&!dropId)setTimeout(coupleHearts,300);
       if(bubbleFor&&!pieces.some(p=>p.id===bubbleFor))hideBubble();if(was!=="db"&&!ghost){const fi=fillIdx();cur=fi<0?2:fi}render();setStatus()},
     ()=>{clearTimeout(timer);setStatus()})}catch(e){}}
 
