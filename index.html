@@ -146,13 +146,13 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .parents h3{font:800 15px "Nanum Gothic";margin-bottom:12px}
 .pcard{position:relative;margin:0 6% 90px}
 .pcard .ph{aspect-ratio:4/4.4;border-radius:2px}
-.pcard .cap{position:absolute;top:14px;right:14px;color:#fff;font:14px/1.35 "Nanum Gothic";text-align:right;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pcard .cap{position:absolute;top:14px;right:14px;color:#fff;font:14px/1.35 "Nanum Gothic";text-align:right;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.35)}
 .pcard .cap.l{left:14px;right:auto;text-align:left}
 .pframe{position:relative}
 /* 어린 시절 스티커 + 손그림 낙서: 스티커와 낙서가 한 덩어리(kw)로 까딱까딱 흔들려요 */
 .kw{position:absolute;bottom:-90px;width:40%;z-index:2;pointer-events:none;transform-origin:50% 92%}
-.kw.b{left:-2%;transform:rotate(-4deg)}
-.kw.g{right:13%;transform:rotate(4deg)}
+.kw.b{right:-2%;transform:rotate(4deg)}
+.kw.g{right:0;width:56%;transform:rotate(3deg)}
 .kw.on{animation:sway 2.6s ease-in-out .6s infinite}
 .kw.g.on{animation-delay:1.2s}
 @keyframes sway{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
@@ -160,9 +160,10 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .doo{position:absolute;display:block;overflow:visible}
 .doo svg{display:block;width:100%;height:auto;overflow:visible;filter:url(#crayon)}
 /* 영우: 파란 날개, 노란 별 */
-.doo.st{right:-18%;top:-2%;width:40%}
+.doo.st{left:-18%;top:-2%;width:40%}
+.doo.st svg{transform:scaleX(-1)}
 /* 수영: 노란 왕관, 꽃, 반짝이 */
-.doo.sk{right:-16%;top:-2%;width:36%}
+.doo.sk{right:2%;top:-14%;width:20%}
 .doo.in.st svg{animation:twinkle 1.6s ease-in-out infinite}
 .doo.in.sk svg{animation:twinkle 1.3s ease-in-out infinite}
 @keyframes flapL{50%{rotate:14deg}}
@@ -173,19 +174,19 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .note{position:relative;margin:112px auto 0;z-index:3;width:90%;min-height:0;text-align:left;font-size:22px;line-height:1.5}
 .note span{background:#fff;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
 .note.l{margin:112px auto 0;width:90%}
-.note:not(.l){margin:22px 0 0 auto;width:48%;min-height:96px}
+.note:not(.l){margin:22px auto 0 0;width:52%;min-height:96px}
 .blank{color:rgba(24,39,31,.45)}
 </style>
 <section class="parents">
   <h3 class="fade">Groom's Parents</h3>
   <div class="pcard">
-    <div class="pframe"><img class="ph pic" src="img/p19.jpg" width="1116" height="1400" alt="신랑 김영우" loading="lazy" style="object-position:50% 35%"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="crayon" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="c"/><feDisplacementMap in="SourceAlpha" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="a"/><feMorphology in="a" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="wb"/><feDropShadow in="wb" dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity=".18" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="c"/></feMerge></filter></svg><div class="kw b"><img class="kid" src="img/kid_boy.webp" width="590" height="900" alt="신랑의 어린 시절"><span class="doo st" aria-hidden="true"><svg viewBox="0 0 60 70"><g fill="none" stroke="#f2bf2e" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 4L42 14L53 15L45 22L48 33L38 27L29 33L31 22L23 15L34 14Z"/><path d="M27 32L30 39L37 39L32 44L34 51L27 47L20 51L22 44L17 39L24 39Z"/><path d="M14 30L4 52"/><path d="M19 44L12 58"/></g></svg></span></div></div>
+    <div class="pframe"><img class="ph pic" src="img/parents_groom.jpg" width="1116" height="1400" alt="신랑 부모님 김창수, 김은자" loading="lazy" style="object-position:50% 50%"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="crayon" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="c"/><feDisplacementMap in="SourceAlpha" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="a"/><feMorphology in="a" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="wb"/><feDropShadow in="wb" dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity=".18" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="c"/></feMerge></filter></svg><div class="kw b"><img class="kid" src="img/kid_boy.webp" width="590" height="900" alt="신랑의 어린 시절"><span class="doo st" aria-hidden="true"><svg viewBox="0 0 60 70"><g fill="none" stroke="#f2bf2e" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 4L42 14L53 15L45 22L48 33L38 27L29 33L31 22L23 15L34 14Z"/><path d="M27 32L30 39L37 39L32 44L34 51L27 47L20 51L22 44L17 39L24 39Z"/><path d="M14 30L4 52"/><path d="M19 44L12 58"/></g></svg></span></div></div>
     <p class="cap">김창수 &amp; 김은자의<br>막내 영우</p>
     <p class="note hand"><span class="blank">신랑 부모님이 아들에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
   </div>
   <h3 class="fade">Bride's Parents</h3>
   <div class="pcard">
-    <div class="pframe"><img class="ph pic" src="img/p20.jpg" width="1033" height="1400" alt="신부 박수영" loading="lazy" style="object-position:50% 30%"><div class="kw g"><img class="kid" src="img/kid_girl.webp" width="580" height="900" alt="신부의 어린 시절"><span class="doo sk" aria-hidden="true"><svg viewBox="0 0 70 80"><g fill="none" stroke="#f2bf2e" stroke-width="4.8" stroke-linejoin="round"><path d="M42 6C44 22 50 28 64 30C50 32 44 38 42 54C40 38 34 32 20 30C34 28 40 22 42 6Z"/><path d="M18 50C19 59 22 62 30 63C22 64 19 67 18 76C17 67 14 64 6 63C14 62 17 59 18 50Z"/></g></svg></span></div></div>
+    <div class="pframe"><img class="ph pic" src="img/p20.jpg" width="1033" height="1400" alt="신부 박수영" loading="lazy" style="object-position:50% 30%"><div class="kw g"><img class="kid" src="img/kid_girl.webp" width="786" height="659" alt="신부의 어린 시절"><span class="doo sk" aria-hidden="true"><svg viewBox="0 0 70 80"><g fill="none" stroke="#f2bf2e" stroke-width="4.8" stroke-linejoin="round"><path d="M42 6C44 22 50 28 64 30C50 32 44 38 42 54C40 38 34 32 20 30C34 28 40 22 42 6Z"/><path d="M18 50C19 59 22 62 30 63C22 64 19 67 18 76C17 67 14 64 6 63C14 62 17 59 18 50Z"/></g></svg></span></div></div>
     <p class="cap l" style="color:#333;text-shadow:none">박기현 &amp; 서헌숙의<br>장녀 수영</p>
     <p class="note hand l"><span class="blank">신부 부모님이 딸에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
   </div>
@@ -197,9 +198,10 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .love .msg{background:#fff;padding:34px 20px 20px;font-size:23px;line-height:1.45;text-align:center}
 .love .ph{aspect-ratio:3/4}
 /* 수영이의 손편지: 사진 위 하얀 부분에 비스듬히, 스크롤하면 왼쪽부터 써지듯 나타나요 */
-.lv{position:relative;overflow:hidden}
-.lv .ink{position:absolute;left:6%;top:7%;width:88%;height:auto;rotate:-7deg;mix-blend-mode:multiply;pointer-events:none;clip-path:inset(-20% 100% -20% -5%);transition:clip-path 3.4s cubic-bezier(.45,.1,.4,1)}
-.lv .ink.in{clip-path:inset(-20% -5% -20% -5%)}
+.lv{position:relative}
+.lv .strips{position:absolute;left:0;right:0;top:4%;display:flex;flex-direction:column;pointer-events:none}
+.lv .strips img{display:block;height:auto;margin-top:-6px;filter:drop-shadow(1px 3px 4px rgba(0,0,0,.18));opacity:0;translate:0 14px;scale:.92;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.3,1.2),scale .7s cubic-bezier(.2,.8,.3,1.2)}
+.lv .strips img.in{opacity:1;translate:0 0;scale:1}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:40px 8px 0}
 .gal button{aspect-ratio:2/3;display:block}
 .gal .pic{border:1px solid rgba(255,255,255,.5)}
@@ -215,7 +217,7 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 <section class="love">
   <div class="lv">
     <img class="ph pic fade" src="img/p14.jpg" width="1126" height="1400" alt="편안한 옷차림의 두 사람과 강아지" loading="lazy" style="object-position:50% 78%">
-    <img class="ink" src="img/letter_suyoung2.webp" width="1400" height="686" alt="수영이 영우에게 쓴 손편지: 항상 나를 먼저 생각해주는 든든하고 멋진 우리 오빠에게 ♡ 평생 나의 버팀목이 되어줄 믿음가는 사람이 오빠라서 너무나 감사해 앞으로도 영원히 사랑하자 ♡">
+    <div class="strips" role="img" aria-label="수영이 영우에게 쓴 손편지: 항상 나를 먼저 생각해주는 든든하고 멋진 우리 오빠에게 ♡ 평생 나의 버팀목이 되어줄 사람이 오빠라서 너무 감사해 앞으로도 영원히 사랑하자"><img src="img/ls1.webp" width="456" height="75" alt="" style="width:74.2%;margin-left:2.0%"><img src="img/ls2.webp" width="535" height="69" alt="" style="width:87.0%;margin-left:9.6%"><img src="img/ls3.webp" width="570" height="75" alt="" style="width:92.6%;margin-left:2.0%"><img src="img/ls4.webp" width="372" height="70" alt="" style="width:60.6%;margin-left:15.0%"><img src="img/ls5.webp" width="493" height="72" alt="" style="width:80.2%;margin-left:5.0%"></div>
   </div>
 </section>
 <section class="gal" id="gal" aria-label="갤러리"></section>
@@ -342,6 +344,13 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
   <button class="big" id="gbWrite">메세지 남기기</button>
   <button class="big soft" data-open="rsvp">참석 의사 전달하기</button>
 </section>
+<style>
+.hs2{padding:10px 0 40px;text-align:center}
+.hs2 iframe{display:block;width:100%;height:860px;border:0;background:transparent}
+</style>
+<section class="hs2" id="house" aria-label="우리 신혼집 꾸미기">
+  <iframe id="houseFrame" src="house.html" title="우리 신혼집 꾸미기" loading="lazy"></iframe>
+</section>
 <section class="snap">
   <span class="pill fade" style="background:#c9ead1;box-shadow:0 0 0 6px rgba(201,234,209,.6)">📸 게스트 스냅</span>
   <h3 class="fade">저희의 스냅 작가님이 되어주세요 ❤️</h3>
@@ -354,26 +363,20 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 
 <!-- ===== ENDING ===== -->
 <style>
-.end{position:relative;aspect-ratio:3202/4500;overflow:hidden}
-.end .ph{position:absolute;inset:0}
-.end .top{position:relative;z-index:2;text-align:center;padding-top:60px}
+.end{text-align:center;padding:70px 20px calc(60px + env(safe-area-inset-bottom))}
 .end .ty{font:30px "Pinyon Script",cursive;color:#666}
 .end h2{font:400 24px "Pretendard";margin:6px 0 14px}
 .end .nm{font-size:16px;color:#444}.end .dt{font-size:13px;color:#666}
-.end .btns{position:absolute;left:18px;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:2}
-.end .btns button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;padding:0 22px;border-radius:30px;margin-top:12px;font-size:15px;color:#222}
-.kakao{background:#f9e36c}.url{background:#cdf24a}
+.end .btns{margin-top:34px}
+.end .btns button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;padding:0 22px;border-radius:30px;font-size:15px;color:#222}
+.url{background:#cdf24a}
 </style>
 <section class="end">
-  <img class="ph pic" src="img/p11.jpg" width="996" height="1400" alt="소파에 앉아 마주 보는 두 사람" loading="lazy">
-  <div class="top">
-    <p class="ty">Thank you</p>
-    <h2>함께해 주셔서 감사합니다</h2>
-    <p class="nm">신랑 김영우 ෆ 신부 박수영</p>
-    <p class="dt">2027년 2월 14일 일요일 오후 12시 30분</p>
-  </div>
-  <div class="btns">
-    <button class="kakao" id="kakao">카카오톡으로 청첩장 전하기 <span>💬</span></button>
+  <p class="ty fade">Thank you</p>
+  <h2 class="fade">함께해 주셔서 감사합니다</h2>
+  <p class="nm fade">신랑 김영우 ෆ 신부 박수영</p>
+  <p class="dt fade">2027년 2월 14일 일요일 오후 12시 30분</p>
+  <div class="btns fade">
     <button class="url" id="urlbtn">청첩장 주소 복사하기 <span>📋</span></button>
   </div>
 </section>
@@ -451,13 +454,13 @@ const CONFIG = {
 };
 const ACCOUNTS = {
   "🤵🏻 신랑 측 계좌번호": [
-    {who:"김영우", bank:"", num:""},
-    {who:"아버지 김창수", bank:"", num:""},
-    {who:"어머니 김은자", bank:"", num:""}],
+    {who:"김영우", bank:"국민은행", num:"96372293744"},
+    {who:"아버지 김창수", bank:"농협은행", num:"837048-52-016371"},
+    {who:"강시현", bank:"농협은행", num:"889-12-226901"}],
   "👰🏻 신부 측 계좌번호": [
-    {who:"박수영", bank:"", num:""},
-    {who:"아버지 박기현", bank:"", num:""},
-    {who:"어머니 서헌숙", bank:"", num:""}]
+    {who:"박수영", bank:"국민은행", num:"839802-01-441079"},
+    {who:"아버지 박기현", bank:"대구은행", num:"230-08-056804-002"},
+    {who:"어머니 서헌숙", bank:"농협은행", num:"352-1644-3669-93"}]
 };
 const CONTACTS = {
   "신랑 측": [{who:"신랑 김영우",tel:""},{who:"아버지 김창수",tel:""},{who:"어머니 김은자",tel:""}],
@@ -475,7 +478,7 @@ const copy = async (txt, ok) => {
 };
 
 /* gallery */
-const PICS = [5,7,1,6,4,9,13,2,8,12,15,16].map(n => String(n).padStart(2,'0'));
+const PICS = [5,7,1,6,4,9,13,2,8,12,15,16,11].map(n => String(n).padStart(2,'0'));
 const N = PICS.length;
 $('#gal').innerHTML = Array.from({length:N}, (_, i) => `<button data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img class="pic" src="img/t${PICS[i]}.jpg" alt="웨딩 사진 ${i+1}" loading="lazy"></button>`).join('');
 $('#track').innerHTML = Array.from({length:N}, (_, i) => `<div><img src="img/p${PICS[i]}.jpg" alt="웨딩 사진 ${i+1} 크게 보기" loading="lazy"></div>`).join('');
@@ -631,7 +634,6 @@ document.querySelectorAll('[data-link]').forEach(b => {
 /* share */
 const link = () => CONFIG.url || location.href;
 $('#urlbtn').onclick = () => copy(link(), '청첩장 주소를 복사했어요');
-$('#kakao').onclick = () => copy(`김영우 ♥ 박수영 결혼합니다\n2027.02.14(일) 12:30 노비아갈라 동촌 시그니아홀\n${link()}`, '복사했어요! 카카오톡 대화방에 붙여넣어 주세요');
 
 /* reveal on scroll: 글·사진 모두 천천히 나타나요. 사진은 다 불러온 뒤에 시작해요 */
 const ready = el => Promise.all((el.tagName === 'IMG' ? [el] : [...el.querySelectorAll('img')]).map(im =>
@@ -640,7 +642,7 @@ const ready = el => Promise.all((el.tagName === 'IMG' ? [el] : [...el.querySelec
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; io.unobserve(e.target);
   ready(e.target).then(() => requestAnimationFrame(() => { e.target.classList.add('in'); e.target.querySelectorAll('.rv').forEach(c => c.classList.add('in'));
-    const lv = e.target.closest && e.target.closest('.lv'); if (lv) setTimeout(() => lv.querySelector('.ink').classList.add('in'), 700); }));
+    const lv = e.target.closest && e.target.closest('.lv'); if (lv) lv.querySelectorAll('.strips img').forEach((im, k) => setTimeout(() => im.classList.add('in'), 600 + k * 380)); }));
 }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
 const targets = [...document.querySelectorAll('.fade, .black .shot, .pframe, .love .pic, .gal button, .snap .pic, .end .pic')];
 targets.forEach(el => { el.classList.remove('fade', 'on'); el.classList.add('rv'); io.observe(el); });
@@ -678,10 +680,10 @@ if (!firebaseConfig.apiKey) {
   $('#gbWrite').onclick = () => toast('방명록 준비 중이에요. 조금만 기다려 주세요!');
 } else {
   try {
-    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const { initializeApp, getApps, getApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
     const { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, limit, onSnapshot } =
       await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
-    const db = getFirestore(initializeApp(firebaseConfig));
+    const db = getFirestore(getApps().length ? getApp() : initializeApp(firebaseConfig));
     const col = collection(db, 'guestbook');
 
     onSnapshot(query(col, orderBy('createdAt', 'desc'), limit(150)), snap => {
@@ -717,5 +719,6 @@ if (!firebaseConfig.apiKey) {
   }
 }
 </script>
+<script>addEventListener("message",e=>{const f=document.getElementById("houseFrame");if(f&&e.source===f.contentWindow&&e.data&&e.data.houseH)f.style.height=Math.ceil(e.data.houseH)+"px"});</script>
 </body>
 </html>
