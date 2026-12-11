@@ -26,6 +26,7 @@ h1,h2,button{font-family:Jua,"Gowun Dodum",system-ui,sans-serif;font-weight:400}
 .clay:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .clay.cream{background:light-dark(#fffdf9,#2d2620);color:var(--ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.07),inset 0 0 0 1.5px light-dark(#2f2a26,#5a4f44),0 8px 16px rgba(60,40,20,.1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{overflow-x:hidden}
 </style>
 <style>/* 청첩장 안에 넣을 때 */body{background:transparent!important;min-height:0!important}.wrap{padding:6px 8px 16px!important}</style>
 <script>window.HOUSE_DB_READY=new Promise(r=>window.__houseDbResolve=r);</script>
@@ -60,15 +61,10 @@ try{
 .rooms button[aria-selected=false]{background:light-dark(#ece4d8,#2c251f);color:var(--ink)}
 .rooms button.locked{color:var(--soft)!important;cursor:default}
 </style>
-<header class="top">
-  <span class="couple">영우 <span class="r">♥</span> 수영</span>
-  <h1>우리 신혼집 꾸미기<span class="r" style="font-size:.6em;vertical-align:.35em;margin-left:4px">♥</span></h1>
-  <p>축하 한마디와 함께 가구를 하나씩 놓아 주세요</p>
-</header>
 <nav class="rooms" id="rooms" role="tablist" aria-label="방 선택"></nav>
 
 <style>
-.stage{position:relative;margin:0 -10px;border-radius:28px;background:radial-gradient(90% 70% at 50% 45%,light-dark(rgba(255,236,205,.75),rgba(255,210,150,.07)),transparent 72%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage{position:relative;margin:0 -10px;border-radius:28px;background:transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .stage.placing{touch-action:none}
 #scene{display:block;width:100%;height:auto;overflow:visible}
 #world.swap{animation:swap .45s ease-out}
@@ -109,13 +105,15 @@ try{
       <radialGradient id="ballG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2b1a0a" stop-opacity=".22"/></radialGradient>
       <linearGradient id="cylG" x1="0" x2="1"><stop offset="0" stop-color="#2b1a0a" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2b1a0a" stop-opacity=".22"/></linearGradient>
       <radialGradient id="warmG"><stop offset="0" stop-color="#ffe3b0" stop-opacity=".85"/><stop offset=".45" stop-color="#ffd08a" stop-opacity=".3"/><stop offset="1" stop-color="#ffc878" stop-opacity="0"/></radialGradient>
-      <linearGradient id="coveG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffdcaa" stop-opacity=".3"/><stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="nicheG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a" stop-opacity=".85"/><stop offset=".45" stop-color="#ffdcaa" stop-opacity=".35"/><stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="coveG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a" stop-opacity="0"/><stop offset=".45" stop-color="#ffdcaa" stop-opacity="0"/><stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/></linearGradient>
       <linearGradient id="beamU" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd59a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/></linearGradient>
       <radialGradient id="moodG" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+      <filter id="blurT" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="3.5"/></filter>
       <filter id="blurC" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
       <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2b1a0a" flood-opacity=".2"/></filter>
     </defs>
-    <g id="world"><g id="room"></g><g id="items"></g><g id="top"></g><rect id="mood" x="0" y="0" width="400" height="330" fill="url(#moodG)"/></g><g id="fx"></g>
+    <g id="world"><g id="room"></g><g id="items"></g><g id="top"></g></g><g id="fx"></g>
   </svg>
   <div class="bubble" id="bubble" hidden></div>
   <div class="hint" id="hint" hidden>손가락으로 끌어서 자리를 잡아 주세요</div>
@@ -151,8 +149,8 @@ try{
 </div>
 
 <style>
-.veil{position:fixed;inset:0;background:rgba(30,20,10,.42);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:min(520px,100%);background:var(--card);border-radius:30px 30px 0 0;padding:18px 16px max(22px,env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(30,20,10,.25);animation:slide .3s ease-out;max-height:88vh;overflow:auto}
+.veil{position:fixed;left:0;right:0;top:var(--vt,0px);bottom:var(--vb,0px);background:rgba(30,20,10,.42);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(520px,100%);background:var(--card);border-radius:30px 30px 0 0;padding:18px 16px max(22px,env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(30,20,10,.25);animation:slide .3s ease-out;max-height:calc((100vh - var(--vt,0px) - var(--vb,0px))*.88);overflow:auto;overscroll-behavior:contain}
 @keyframes slide{from{transform:translateY(40%)}}
 .sheet h2{margin:0 0 4px;font-size:24px;text-align:center}
 .sub{text-align:center;margin:0 0 14px;color:var(--soft);font-size:15px}
@@ -164,7 +162,7 @@ try{
 .pick.dog{background:light-dark(#efe3d3,#352b22)}
 .closer{display:block;margin:14px auto 0;min-height:48px;padding:0 26px;font-size:17px}
 .center{align-items:center;padding:16px}
-.card{width:min(440px,100%);background:var(--card);border-radius:30px;padding:22px 18px 18px;box-shadow:0 14px 40px rgba(30,20,10,.3);animation:pop2 .25s ease-out}
+.card{width:min(440px,100%);max-height:calc(100vh - var(--vt,0px) - var(--vb,0px) - 24px);overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:30px;padding:22px 18px 18px;box-shadow:0 14px 40px rgba(30,20,10,.3);animation:pop2 .25s ease-out}
 @keyframes pop2{from{transform:scale(.92);opacity:0}}
 .card h2{margin:0 0 4px;font-size:24px;text-align:center}
 label{display:block;font-family:Jua;font-size:16px;margin:12px 0 6px}
@@ -176,9 +174,9 @@ textarea{min-height:92px;resize:vertical}
 .count{text-align:right;font-size:13px;color:var(--soft);margin-top:4px}
 .err{color:#c4433a;font-size:14px;min-height:20px;margin:6px 0 0}
 .acts{display:flex;gap:10px;margin-top:10px}.acts button{flex:1;min-height:52px;font-size:18px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:12px;background:#2f2a26;color:#fff;font-family:Jua;font-size:17px;padding:12px 22px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:pop2 .3s ease-out;width:max-content;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(var(--vb,0px) + 28px);transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:12px;background:#2f2a26;color:#fff;font-family:Jua;font-size:17px;padding:12px 22px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:pop2 .3s ease-out;width:max-content;max-width:92vw;text-align:center}
 .toast .undo{border:0;border-radius:999px;background:#fff;color:#2f2a26;font-family:Jua;font-size:15px;min-height:40px;padding:0 14px;cursor:pointer;flex:none}
-.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:4px;z-index:39;animation:fall linear forwards;pointer-events:none}
+.confetti{position:fixed;top:calc(var(--vt,0px) - 20px);width:10px;height:14px;border-radius:4px;z-index:39;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 </style>
 <div class="veil" id="drawer" hidden>
@@ -244,8 +242,8 @@ function brush(ox,oy,s,dx,dy,rot,fw,fd){
       emit(pg(a.map(p=>P(...p)),col,o),{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),d:Math.max(...ys)-Math.min(...ys),z,flat:false});return b},
     line(a,e,col,w=1){const p=P(...a),q=P(...e),t1=T(a[0],a[1]),t2=T(e[0],e[1]);
       emit(`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`,{x:Math.min(t1[0],t2[0]),y:Math.min(t1[1],t2[1]),w:Math.abs(t1[0]-t2[0]),d:Math.abs(t1[1]-t2[1]),z:Math.min(a[2],e[2]),flat:false});return b},
-    glow(x,y,z,r,cls="glow"){const [gx,gy]=P(x,y,z);emit(`<circle class="${cls}" cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="${(r*s).toFixed(1)}" fill="url(#warmG)"/>`,{...pbox(x,y,.01,z),z:99});return b},
-    pool(x,y,r){const [gx,gy]=P(x,y,0);emit(`<ellipse cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" rx="${(r*1.414*c).toFixed(1)}" ry="${(r*1.414*h).toFixed(1)}" fill="url(#warmG)" opacity=".7" filter="url(#blurC)"/>`,{...pbox(x,y,r,0),flat:true});return b},
+    glow(x,y,z,r,cls="glow"){return b;emit(`<circle class="${cls}" cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="${(r*s).toFixed(1)}" fill="url(#warmG)"/>`,{...pbox(x,y,.01,z),z:99});return b},
+    pool(x,y,r){return b;emit(`<ellipse cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" rx="${(r*1.414*c).toFixed(1)}" ry="${(r*1.414*h).toFixed(1)}" fill="url(#warmG)" opacity=".7" filter="url(#blurC)"/>`,{...pbox(x,y,r,0),flat:true});return b},
     heart(x,y,z,sz,col,fl=1){const [hx,hy]=P(x,y,z);const k=sz*s/7;emit(`<path d="M0,3 C-6,-2 -3,-7.5 0,-3.6 C3,-7.5 6,-2 0,3Z" fill="${col}" transform="translate(${hx.toFixed(1)},${hy.toFixed(1)}) scale(${k.toFixed(2)},${(k*fl).toFixed(2)})"/>`,pbox(x,y,.05,z));return b},
     shadow(w,d,o=1){const [cx,cy]=P(w/2,d/2,0);emit(`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${((w+d)*.42*c).toFixed(1)}" ry="${((w+d)*.42*h).toFixed(1)}" fill="#2b1a0a" opacity="${(.14*o).toFixed(2)}"/>`,{...pbox(w/2,d/2,.01,0),flat:true});return b},
     beam(a,fill){emit(`<polygon points="${pts(a.map(p=>P(...p)))}" fill="${fill}" filter="url(#blurC)"/>`,{...pbox(a[0][0],a[0][1],.01,-5)});return b},
@@ -411,13 +409,15 @@ function shell(b,floor,lineCol,wl,wr,cap,lines){const R=ROOM,W=WALL;
   b.box(-.4,0,0,.4,R,W,wl).box(-.4,-.4,0,R+.4,.4,W,wr);
   b.box(-.4,0,W,.4,R,.1,cap).box(-.4,-.4,W,R+.4,.4,.1,cap);
   b.box(0,0,0,.06,R,.28,sh(wl,-.1)).box(0,0,0,R,.06,.28,sh(wr,-.1))}
-function cove(b){const R=ROOM,W=WALL;b.raw('<g filter="url(#blurC)" opacity=".9">').poly([[0,.6,W],[0,R-.6,W],[0,R-.6,W-2.6],[0,.6,W-2.6]],"url(#coveG)").poly([[.6,0,W],[R-.6,0,W],[R-.6,0,W-2.6],[.6,0,W-2.6]],"url(#coveG)").raw("</g>")}
+function cove(b){const R=ROOM,W=WALL,H=1.3,N=16,st=(R-1.2)/N;/* 벽 위 테두리를 따라 도는 간접조명만 */b.raw('<g filter="url(#blurT)">');
+  for(let i=0;i<N;i++){const a=.6+i*st,e=a+st+.02;b.poly([[0,a,W],[0,e,W],[0,e,W-H],[0,a,W-H]],"url(#nicheG)").poly([[a,0,W],[e,0,W],[e,0,W-H],[a,0,W-H]],"url(#nicheG)")}
+  b.raw("</g>")}
 function drawRoom(k){
   const b=brush(OX,OY,S,0,0,false),t=brush(OX,OY,S,0,0,false),R=ROOM;
   if(k==="living"){
     shell(b,"#e5e0d8","#cfc7bb","#ddd6cc","#e6e0d7","#cfc6b9",b=>{for(let i=2.5;i<R;i+=2.5){b.line([0,i,0],[R,i,0],"#cfc7bb").line([i,0,0],[i,R,0],"#cfc7bb")}});
     for(let i=2.5;i<R;i+=2.5){b.line([0,i,.3],[0,i,WALL],"#cdc4b8",.8).line([i,0,.3],[i,0,WALL],"#d3cbc0",.8)}
-    b.poly([[0,3.5,1.4],[0,8.5,1.4],[0,8.5,4.0],[0,3.5,4.0]],"#bdb2a3").poly([[0,3.5,3.8],[0,8.5,3.8],[0,8.5,4.0],[0,3.5,4.0]],"#a99d8d").poly([[0,8.25,1.4],[0,8.5,1.4],[0,8.5,4.0],[0,8.25,4.0]],"#cfc6b9").raw('<g filter="url(#blurC)">').poly([[0,3.8,3.95],[0,8.2,3.95],[0,8.2,2.4],[0,3.8,2.4]],"url(#coveG)").raw("</g>").poly([[0,3.5,1.4],[0,8.5,1.4],[0,8.5,1.5],[0,3.5,1.5]],"#b5aa9b");
+    b.poly([[0,3.5,1.4],[0,8.5,1.4],[0,8.5,4.0],[0,3.5,4.0]],"#bdb2a3").poly([[0,3.5,3.8],[0,8.5,3.8],[0,8.5,4.0],[0,3.5,4.0]],"#a99d8d").poly([[0,8.25,1.4],[0,8.5,1.4],[0,8.5,4.0],[0,8.25,4.0]],"#cfc6b9").raw('<g filter="url(#blurC)">').poly([[0,3.8,3.95],[0,8.2,3.95],[0,8.2,2.4],[0,3.8,2.4]],"url(#nicheG)").raw("</g>").poly([[0,3.5,1.4],[0,8.5,1.4],[0,8.5,1.5],[0,3.5,1.5]],"#b5aa9b");
     b.box(0,3.5,1.4,.35,5,.1,"#e9e2d7");
     b.cyl(.2,4.2,1.5,.24,.42,"#efe7da").ball(.2,4.05,1.9,.2,LF2,1,"leaf").ball(.2,4.35,2.05,.22,LF1,1,"leaf").ball(.2,4.2,2.3,.18,LF2,1,"leaf");
     b.box(.05,5.0,1.5,.28,.75,.16,"#8d8478").box(.05,5.05,1.66,.28,.65,.14,"#e6dccd").box(.05,5.0,1.8,.28,.7,.12,TERRA).ball(.2,5.35,1.92,.12,"#efe7da");
@@ -462,6 +462,9 @@ function drawRoom(k){
 const LS="clayhome-pieces-v1",MINE="clayhome-mine-v1";
 let mine=new Set();try{mine=new Set(JSON.parse(localStorage.getItem(MINE)||"[]"))}catch(e){}
 const saveMine=()=>{try{localStorage.setItem(MINE,JSON.stringify([...mine]))}catch(e){}};
+/* 한 사람(한 기기)당 가구는 2개까지 */
+const LIMIT=2;const myCount=()=>pieces.filter(p=>mine.has(p.id)).length;const atLimit=()=>!admin&&myCount()>=LIMIT;
+const limitMsg=()=>toast(`가구는 한 사람당 ${LIMIT}개까지 놓을 수 있어요. 마음 전해 줘서 고마워요!`);
 let pieces=[],ghost=null,dropId=null,admin=false,mode="local",col=null,cur=0;
 const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return[]}};
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(pieces))}catch(e){}};
@@ -552,7 +555,7 @@ function progress(){const fi=fillIdx();
     $("progNote").textContent=`${MAX-n}개 더 모이면 `+(cur<2?`${ROOMS[cur+1].n}이 열려요`:"신혼집 완성이에요")}
   else{$("progLabel").textContent=`${rn} 완성 · ${n}개`;$("progBar").style.width="100%";
     $("progNote").textContent=fi<0?"신혼집 완성! 계속 더 꾸밀 수 있어요":"완성! 계속 더 꾸밀 수 있어요"}
-  const cta=$("openDrawer");cta.disabled=false;cta.innerHTML=`<span class="r">♥</span> ${rn}에 가구 놓고 축하하기`;
+  const cta=$("openDrawer");cta.disabled=false;cta.innerHTML=atLimit()?`<span class="r">♥</span> 가구 ${LIMIT}개를 모두 놓았어요`:`<span class="r">♥</span> ${rn}에 가구 놓고 축하하기`+(admin?"":` <span style="opacity:.75;font-size:.85em">(${LIMIT-myCount()}개 남음)</span>`);
   $("rooms").innerHTML=ROOMS.map((r,i)=>{const n=inRoom(r.k).length,u=unlocked(i);const s=!u?"잠겨 있어요":n>=MAX?`완성 ♥ ${n}개`:`${n} / ${MAX}`;
     return`<button class="clay${u?"":" locked"}" role="tab" aria-selected="${i===cur}" data-i="${i}">${r.n}<small>${s}</small></button>`}).join("");
   if(lastFill!==null&&fi!==lastFill&&lastFill>=0){if(fi>=0){toast(`${ROOMS[fi].n}이 열렸어요! ❤️`,{label:"구경 가기",fn:()=>goRoom(fi,true)},6000)}else toast("신혼집이 완성됐어요! 고마워요 ❤️");confetti()}
@@ -638,7 +641,7 @@ itemsG.addEventListener("click",e=>{if(ghost)return;const g=e.target.closest(".i
 document.addEventListener("click",e=>{if(!bubble.hidden&&!bubble.contains(e.target)&&!e.target.closest(".it"))hideBubble()});
 
 /* 가구 고르기 */
-function openDrawer(){hideBubble();document.querySelectorAll(".toast").forEach(n=>n.remove());const fi=cur;
+function openDrawer(){if(atLimit()){limitMsg();return}hideBubble();document.querySelectorAll(".toast").forEach(n=>n.remove());const fi=cur;
   $("dTitle").textContent=`${ROOMS[fi].n}에 어떤 가구를 선물할까요?`;$("drawer").hidden=false;const grid=$("picks");
   grid.innerHTML=ROOMS[fi].items.map(k=>`<button class="pick${M[k].dog?" dog":""}" data-k="${k}"><svg aria-hidden="true"><g></g></svg>${M[k].n}${M[k].small?'<span class="tag">위에 올릴 수 있어요</span>':M[k].wall?'<span class="tag">벽에 걸려요</span>':""}</button>`).join("");
   grid.querySelectorAll(".pick").forEach(bt=>{const m=M[bt.dataset.k],svg=bt.querySelector("svg"),g=svg.firstChild;const b=brush(0,0,12,0,0,false);m.draw(b);
@@ -676,13 +679,14 @@ $("mBack").onclick=()=>$("msgModal").hidden=true;
 $("msgForm").addEventListener("submit",e=>{e.preventDefault();const name=$("fName").value.trim(),msg=$("fMsg").value.trim();
   if(!name){$("fErr").textContent="이름을 적어 주세요";$("fName").focus();return}
   if(!msg){$("fErr").textContent="축하 한마디를 적어 주세요";$("fMsg").focus();return}
+  if(atLimit()){$("msgModal").hidden=true;stopPlacing();limitMsg();return}
   const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const p={id,room:ghost.room,type:ghost.type,x:ghost.x,y:ghost.y,rot:ghost.rot||0,z:ghost.z||0,name,side,msg,t:Date.now()};
   try{localStorage.setItem("clayhome-name",name)}catch(err){}
   $("msgModal").hidden=true;$("fMsg").value="";$("fCount").textContent="0 / 80";dropId=id;ghost=null;stopPlacing();mine.add(id);saveMine();addPiece(p);
   setTimeout(()=>{if(!document.querySelector(".toast")&&$("drawer").hidden&&!ghost)toast("축하 메시지가 담겼어요 ❤️",{label:"되돌리기",fn:()=>cancelMine(id)},6000)},700)});
 try{$("fName").value=localStorage.getItem("clayhome-name")||""}catch(e){}
-function cancelMine(id){removePiece(id);mine.delete(id);saveMine();toast("가구를 뺐어요. 다시 놓을 수 있어요")}
+function cancelMine(id){mine.delete(id);saveMine();removePiece(id);toast("가구를 뺐어요. 다시 놓을 수 있어요")}
 
 /* 저장: 함께 보기(db) 또는 이 기기(local) */
 function addPiece(p){pieces=pieces.filter(q=>q.id!==p.id).concat(p);render();
@@ -723,6 +727,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){["drawer","msgModal
 {const fi=fillIdx();cur=fi<0?2:fi}
 render();setStatus();requestAnimationFrame(tick);connect();
 /* 청첩장 안에서 높이 맞추기 */
+/* 청첩장 안에 넣었을 때: 화면에 실제로 보이는 부분에만 창과 안내가 뜨도록 */
+if(parent!==window)addEventListener("message",e=>{if(e.source!==parent||!e.data||!e.data.vis)return;const [t,b]=e.data.vis,R=document.documentElement.style;
+  R.setProperty("--vt",Math.max(0,t)+"px");R.setProperty("--vb",Math.max(0,innerHeight-b)+"px")});
 if(parent!==window){const post=()=>{const w=document.querySelector(".wrap");parent.postMessage({houseH:w.offsetHeight+8},"*")};new ResizeObserver(post).observe(document.body);addEventListener("load",post);post()}
 }
 </script>

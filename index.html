@@ -137,7 +137,7 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
   <p class="info fade">2027년 2월 14일 일요일 오후 12시 30분<br>노비아갈라 동촌 시그니아홀<br>대구 동구 동촌로 87</p>
   <div class="env fade"><p class="t">YOU'RE INVITED TO</p><p class="s">Our Wedding</p><p class="bl">2027.02.14. SUN<br>12:30PM</p><p class="br">Noviagala, Dongchon</p></div>
   <p class="letter hand fade">서로 다른 길을 걸어온 두 사람이<br>이제 같은 곳을 바라보며 한 길을 걸으려 합니다.<br>사랑이 열매를 맺는 날,<br>귀한 걸음으로 오셔서 함께 축복해 주세요.</p>
-  <img class="shot fade" src="img/p10.jpg" width="1400" height="952" alt="베일 아래 두 사람" loading="lazy">
+  <img class="shot fade" src="img/p10.jpg?v=2" width="1400" height="952" alt="베일 아래 두 사람" loading="lazy">
 </section>
 
 <!-- ===== PARENTS ===== -->
@@ -152,7 +152,6 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 /* 어린 시절 스티커 + 손그림 낙서: 스티커와 낙서가 한 덩어리(kw)로 까딱까딱 흔들려요 */
 .kw{position:absolute;bottom:-90px;width:40%;z-index:2;pointer-events:none;transform-origin:50% 92%}
 .kw.b{right:-2%;transform:rotate(4deg)}
-.kw.g{right:0;width:56%;transform:rotate(3deg)}
 .kw.on{animation:sway 2.6s ease-in-out .6s infinite}
 .kw.g.on{animation-delay:1.2s}
 @keyframes sway{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
@@ -163,7 +162,7 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .doo.st{left:-18%;top:-2%;width:40%}
 .doo.st svg{transform:scaleX(-1)}
 /* 수영: 노란 왕관, 꽃, 반짝이 */
-.doo.sk{right:2%;top:-14%;width:20%}
+.doo.sk{left:17%;top:-22%;width:12%;z-index:5}
 .doo.in.st svg{animation:twinkle 1.6s ease-in-out infinite}
 .doo.in.sk svg{animation:twinkle 1.3s ease-in-out infinite}
 @keyframes flapL{50%{rotate:14deg}}
@@ -174,21 +173,29 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .note{position:relative;margin:112px auto 0;z-index:3;width:90%;min-height:0;text-align:left;font-size:22px;line-height:1.5}
 .note span{background:#fff;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
 .note.l{margin:112px auto 0;width:90%}
+.pstrips{position:relative;z-index:3;margin:-46% -5% 0 auto;width:82%;rotate:1deg;display:flex;flex-direction:column;align-items:flex-end}
+.pstrips img{display:block;height:auto;margin-top:-6px;filter:drop-shadow(1px 3px 5px rgba(0,0,0,.18));opacity:0;translate:0 14px;scale:.92;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.3,1.2),scale .7s cubic-bezier(.2,.8,.3,1.2)}
+.pstrips img.in{opacity:1;translate:0 0;scale:1}
+@media (prefers-reduced-motion:reduce){.pstrips img{opacity:1;translate:none;scale:none}}
+.kidrow{margin-top:-38%;height:0;padding-bottom:30%}
+.kidrow .kw.g{bottom:auto;top:0;right:auto;left:-34%;width:64%;transform:rotate(-4deg);z-index:4}
+.pstrips img:nth-child(odd){rotate:-.6deg}.pstrips img:nth-child(even){rotate:.6deg}
 .note:not(.l){margin:22px auto 0 0;width:52%;min-height:96px}
 .blank{color:rgba(24,39,31,.45)}
 </style>
 <section class="parents">
   <h3 class="fade">Groom's Parents</h3>
   <div class="pcard">
-    <div class="pframe"><img class="ph pic" src="img/parents_groom.jpg" width="1116" height="1400" alt="신랑 부모님 김창수, 김은자" loading="lazy" style="object-position:50% 50%"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="crayon" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="c"/><feDisplacementMap in="SourceAlpha" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="a"/><feMorphology in="a" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="wb"/><feDropShadow in="wb" dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity=".18" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="c"/></feMerge></filter></svg><div class="kw b"><img class="kid" src="img/kid_boy.webp" width="590" height="900" alt="신랑의 어린 시절"><span class="doo st" aria-hidden="true"><svg viewBox="0 0 60 70"><g fill="none" stroke="#f2bf2e" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 4L42 14L53 15L45 22L48 33L38 27L29 33L31 22L23 15L34 14Z"/><path d="M27 32L30 39L37 39L32 44L34 51L27 47L20 51L22 44L17 39L24 39Z"/><path d="M14 30L4 52"/><path d="M19 44L12 58"/></g></svg></span></div></div>
-    <p class="cap">김창수 &amp; 김은자의<br>막내 영우</p>
+    <div class="pframe"><img class="ph pic" src="img/parents_groom.jpg" width="1116" height="1400" alt="신랑 부모님 김창수, 강시현" loading="lazy" style="object-position:50% 50%"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="crayon" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="c"/><feDisplacementMap in="SourceAlpha" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="a"/><feMorphology in="a" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="wb"/><feDropShadow in="wb" dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity=".18" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="c"/></feMerge></filter></svg><div class="kw b"><img class="kid" src="img/kid_boy.webp" width="590" height="900" alt="신랑의 어린 시절"><span class="doo st" aria-hidden="true"><svg viewBox="0 0 60 70"><g fill="none" stroke="#f2bf2e" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 4L42 14L53 15L45 22L48 33L38 27L29 33L31 22L23 15L34 14Z"/><path d="M27 32L30 39L37 39L32 44L34 51L27 47L20 51L22 44L17 39L24 39Z"/><path d="M14 30L4 52"/><path d="M19 44L12 58"/></g></svg></span></div></div>
+    <p class="cap">김창수 &amp; 강시현의<br>막내 영우</p>
     <p class="note hand"><span class="blank">신랑 부모님이 아들에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
   </div>
   <h3 class="fade">Bride's Parents</h3>
   <div class="pcard">
-    <div class="pframe"><img class="ph pic" src="img/p20.jpg" width="1033" height="1400" alt="신부 박수영" loading="lazy" style="object-position:50% 30%"><div class="kw g"><img class="kid" src="img/kid_girl.webp" width="786" height="659" alt="신부의 어린 시절"><span class="doo sk" aria-hidden="true"><svg viewBox="0 0 70 80"><g fill="none" stroke="#f2bf2e" stroke-width="4.8" stroke-linejoin="round"><path d="M42 6C44 22 50 28 64 30C50 32 44 38 42 54C40 38 34 32 20 30C34 28 40 22 42 6Z"/><path d="M18 50C19 59 22 62 30 63C22 64 19 67 18 76C17 67 14 64 6 63C14 62 17 59 18 50Z"/></g></svg></span></div></div>
-    <p class="cap l" style="color:#333;text-shadow:none">박기현 &amp; 서헌숙의<br>장녀 수영</p>
-    <p class="note hand l"><span class="blank">신부 부모님이 딸에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
+    <div class="pframe"><img class="ph pic" src="img/parents_bride.jpg" width="1116" height="1400" alt="신부 부모님 박기현, 서헌숙" loading="lazy" style="object-position:50% 50%"></div>
+    <p class="cap l">박기현 &amp; 서헌숙의<br>장녀 수영</p>
+    <div class="pstrips" role="img" aria-label="신부 부모님이 딸에게 쓴 손편지: 아장아장 걸음마 떼며 엄마 아빠 품에 안기던 엊그제 같은데, 벌써 눈부신 신부가 되었구나. 예쁘게 자라주어 고맙고, 이제 사랑하는 사람과 함께 더 행복한 날들만 만들어가렴. 진심으로 축하하고 사랑해."><img src="img/bp1.webp" width="670" height="97" alt="" style="width:88.1%;margin-right:0%"><img src="img/bp2.webp" width="494" height="88" alt="" style="width:65.0%;margin-right:7%"><img src="img/bp3.webp" width="488" height="96" alt="" style="width:64.3%;margin-right:2%"><img src="img/bp4.webp" width="716" height="98" alt="" style="width:94.3%;margin-right:0%"><img src="img/bp5.webp" width="741" height="99" alt="" style="width:94.4%;margin-right:4%"><img src="img/bp6.webp" width="504" height="93" alt="" style="width:66.4%;margin-right:11%"></div>
+    <div class="pframe kidrow"><div class="kw g"><img class="kid" src="img/kid_girl.webp" width="786" height="659" alt="신부의 어린 시절"></div><span class="doo sk" aria-hidden="true"><svg viewBox="0 0 70 80"><g fill="none" stroke="#f2bf2e" stroke-width="4.8" stroke-linejoin="round"><path d="M42 6C44 22 50 28 64 30C50 32 44 38 42 54C40 38 34 32 20 30C34 28 40 22 42 6Z"/><path d="M18 50C19 59 22 62 30 63C22 64 19 67 18 76C17 67 14 64 6 63C14 62 17 59 18 50Z"/></g></svg></span></div>
   </div>
 </section>
 
@@ -197,10 +204,13 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .love{padding:0 8px}
 .love .msg{background:#fff;padding:34px 20px 20px;font-size:23px;line-height:1.45;text-align:center}
 .love .ph{aspect-ratio:3/4}
+.yw{margin:0 0 40px}
+.yw .strips{top:2%}.yw .strips img{margin-top:2px}
+.ywnote span{background:#fff;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
 /* 수영이의 손편지: 사진 위 하얀 부분에 비스듬히, 스크롤하면 왼쪽부터 써지듯 나타나요 */
 .lv{position:relative}
 .lv .strips{position:absolute;left:0;right:0;top:4%;display:flex;flex-direction:column;pointer-events:none}
-.lv .strips img{display:block;height:auto;margin-top:-6px;filter:drop-shadow(1px 3px 4px rgba(0,0,0,.18));opacity:0;translate:0 14px;scale:.92;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.3,1.2),scale .7s cubic-bezier(.2,.8,.3,1.2)}
+.lv .strips img{display:block;height:auto;margin-top:10px;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px rgba(255,255,255,.85));opacity:0;translate:0 14px;scale:.92;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.3,1.2),scale .7s cubic-bezier(.2,.8,.3,1.2)}
 .lv .strips img.in{opacity:1;translate:0 0;scale:1}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:40px 8px 0}
 .gal button{aspect-ratio:2/3;display:block}
@@ -214,10 +224,16 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .lb .bar button{width:44px;height:44px;font-size:24px;color:#fff}
 .lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;color:#fff;font-size:28px}
 </style>
+<section class="love yw" aria-label="영우가 수영에게">
+  <div class="lv">
+    <img class="ph pic fade" src="img/p15y.jpg?v=2" width="993" height="1325" alt="꽃을 건네는 영우와 수영" loading="lazy">
+    <div class="strips" role="img" aria-label="영우가 수영에게 쓴 손편지: 수영아 부족한 점도 많지만 늘 네 이야기 먼저 듣고 아껴주는 남편이 될께. 나랑 결혼해줘서 고마워 ♡"><img src="img/ys1.webp?v=2" width="592" height="80" alt="" style="width:71.8%;margin-left:5.0%"><img src="img/ys2.webp?v=2" width="433" height="70" alt="" style="width:52.5%;margin-left:6.6%"><img src="img/ys3.webp?v=2" width="474" height="76" alt="" style="width:57.5%;margin-left:8.5%"><img src="img/ys4.webp?v=2" width="473" height="78" alt="" style="width:57.3%;margin-left:9.4%"></div>
+  </div>
+</section>
 <section class="love">
   <div class="lv">
     <img class="ph pic fade" src="img/p14.jpg" width="1126" height="1400" alt="편안한 옷차림의 두 사람과 강아지" loading="lazy" style="object-position:50% 78%">
-    <div class="strips" role="img" aria-label="수영이 영우에게 쓴 손편지: 항상 나를 먼저 생각해주는 든든하고 멋진 우리 오빠에게 ♡ 평생 나의 버팀목이 되어줄 사람이 오빠라서 너무 감사해 앞으로도 영원히 사랑하자"><img src="img/ls1.webp" width="456" height="75" alt="" style="width:74.2%;margin-left:2.0%"><img src="img/ls2.webp" width="535" height="69" alt="" style="width:87.0%;margin-left:9.6%"><img src="img/ls3.webp" width="570" height="75" alt="" style="width:92.6%;margin-left:2.0%"><img src="img/ls4.webp" width="372" height="70" alt="" style="width:60.6%;margin-left:15.0%"><img src="img/ls5.webp" width="493" height="72" alt="" style="width:80.2%;margin-left:5.0%"></div>
+    <div class="strips" role="img" aria-label="수영이 영우에게 쓴 손편지: 항상 나를 먼저 생각해주는 든든하고 멋진 우리 오빠에게 ♡ 평생 나의 버팀목이 되어줄 사람이 오빠라서 너무 감사해. 앞으로도 영원히 사랑하자"><img src="img/ls1.webp?v=3" width="598" height="68" alt="" style="width:82.6%;margin-left:2.0%"><img src="img/ls2.webp?v=3" width="616" height="62" alt="" style="width:85.0%;margin-left:13.0%"><img src="img/ls3.webp?v=3" width="660" height="60" alt="" style="width:91.1%;margin-left:5.0%"><img src="img/ls4.webp?v=3" width="432" height="55" alt="" style="width:59.6%;margin-left:16.3%"><img src="img/ls5.webp?v=3" width="523" height="62" alt="" style="width:72.2%;margin-left:9.8%"></div>
   </div>
 </section>
 <section class="gal" id="gal" aria-label="갤러리"></section>
@@ -336,19 +352,14 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .snap p{font-size:14px;color:var(--mute);line-height:1.8}
 .snap .gift{color:var(--ink);font-size:15px;margin:14px 0}
 </style>
-<section class="gb">
-  <span class="pill fade">방명록</span>
-  <p class="lead fade">두 사람에게 따뜻한 축하의 말을 남겨 주세요.<br>이름 대신 별명을 써도 괜찮아요.</p>
-  <div class="gbl" id="gbList" aria-live="polite"><p class="gbe">방명록을 불러오는 중이에요…</p></div>
-  <button class="more" id="gbMore" hidden>전체 보기</button>
-  <button class="big" id="gbWrite">메세지 남기기</button>
-  <button class="big soft" data-open="rsvp">참석 의사 전달하기</button>
-</section>
 <style>
-.hs2{padding:10px 0 40px;text-align:center}
+.hs2{padding:50px 0 40px;text-align:center}
+.hs2 .lead{font-size:14px;color:var(--mute);margin:24px 16px 6px;line-height:1.7}
 .hs2 iframe{display:block;width:100%;height:860px;border:0;background:transparent}
 </style>
 <section class="hs2" id="house" aria-label="우리 신혼집 꾸미기">
+  <span class="pill fade">영우 <span style="color:#e0607e">♥</span> 수영 신혼집 꾸미기</span>
+  <p class="lead fade">축하 한마디와 함께 가구를 놓아 주세요.<br>한 사람당 2개까지 놓을 수 있어요.</p>
   <iframe id="houseFrame" src="house.html" title="우리 신혼집 꾸미기" loading="lazy"></iframe>
 </section>
 <section class="snap">
@@ -369,7 +380,8 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .end .nm{font-size:16px;color:#444}.end .dt{font-size:13px;color:#666}
 .end .btns{margin-top:34px}
 .end .btns button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;padding:0 22px;border-radius:30px;font-size:15px;color:#222}
-.url{background:#cdf24a}
+.url{background:var(--card);box-shadow:0 0 0 1.5px var(--pill) inset,0 6px 18px rgba(90,169,106,.15);color:var(--ink)!important}
+.end .btns button.url{justify-content:center;gap:8px}
 </style>
 <section class="end">
   <p class="ty fade">Thank you</p>
@@ -456,14 +468,14 @@ const ACCOUNTS = {
   "🤵🏻 신랑 측 계좌번호": [
     {who:"김영우", bank:"국민은행", num:"96372293744"},
     {who:"아버지 김창수", bank:"농협은행", num:"837048-52-016371"},
-    {who:"강시현", bank:"농협은행", num:"889-12-226901"}],
+    {who:"어머니 강시현", bank:"농협은행", num:"889-12-226901"}],
   "👰🏻 신부 측 계좌번호": [
     {who:"박수영", bank:"국민은행", num:"839802-01-441079"},
     {who:"아버지 박기현", bank:"대구은행", num:"230-08-056804-002"},
     {who:"어머니 서헌숙", bank:"농협은행", num:"352-1644-3669-93"}]
 };
 const CONTACTS = {
-  "신랑 측": [{who:"신랑 김영우",tel:""},{who:"아버지 김창수",tel:""},{who:"어머니 김은자",tel:""}],
+  "신랑 측": [{who:"신랑 김영우",tel:""},{who:"아버지 김창수",tel:""},{who:"어머니 강시현",tel:""}],
   "신부 측": [{who:"신부 박수영",tel:""},{who:"아버지 박기현",tel:""},{who:"어머니 서헌숙",tel:""}]
 };
 /* ================================ */
@@ -478,7 +490,7 @@ const copy = async (txt, ok) => {
 };
 
 /* gallery */
-const PICS = [5,7,1,6,4,9,13,2,8,12,15,16,11].map(n => String(n).padStart(2,'0'));
+const PICS = [5,7,1,6,4,9,13,2,8,12,16,11,19,20,21].map(n => String(n).padStart(2,'0'));
 const N = PICS.length;
 $('#gal').innerHTML = Array.from({length:N}, (_, i) => `<button data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img class="pic" src="img/t${PICS[i]}.jpg" alt="웨딩 사진 ${i+1}" loading="lazy"></button>`).join('');
 $('#track').innerHTML = Array.from({length:N}, (_, i) => `<div><img src="img/p${PICS[i]}.jpg" alt="웨딩 사진 ${i+1} 크게 보기" loading="lazy"></div>`).join('');
@@ -511,9 +523,9 @@ $('#accounts').innerHTML = Object.entries(ACCOUNTS).map(([h, list]) =>
   `<h3>${esc(h)}</h3>` + list.map(a => {
     const has = a.bank && a.num;
     return `<div class="row"><div><p class="who">${esc(a.who)}</p><p>${has ? esc(a.bank) + ' · ' + esc(a.num) : '<span class="blank">은행 · 계좌번호를 입력해 주세요</span>'}</p></div>
-    <button aria-label="${esc(a.who)} 계좌번호 복사" data-acc="${has ? esc(a.bank + ' ' + a.num) : ''}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>`;
+    <button aria-label="${esc(a.who)} 계좌번호 복사" data-acc="${has ? esc(String(a.num).replace(/\D/g, '')) : ''}" data-bank="${has ? esc(a.bank) : ''}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>`;
   }).join('')).join('');
-$('#accounts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.dataset.acc ? copy(b.dataset.acc, '계좌번호를 복사했어요') : toast('계좌번호가 아직 등록되지 않았어요'); });
+$('#accounts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.dataset.acc ? copy(b.dataset.acc, `${b.dataset.bank} 계좌번호를 복사했어요`) : toast('계좌번호가 아직 등록되지 않았어요'); });
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy, '주소를 복사했어요'));
 
 /* contacts */
@@ -647,6 +659,10 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 const targets = [...document.querySelectorAll('.fade, .black .shot, .pframe, .love .pic, .gal button, .snap .pic, .end .pic')];
 targets.forEach(el => { el.classList.remove('fade', 'on'); el.classList.add('rv'); io.observe(el); });
 document.querySelectorAll('.gal button').forEach((el, i) => el.style.transitionDelay = (i % 3) * 180 + 'ms');
+/* 어머님 편지도 한 줄씩 떠올라요 */
+const pio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pio.unobserve(e.target);
+  e.target.querySelectorAll('img').forEach((im, k) => setTimeout(() => im.classList.add('in'), 500 + k * 380)); }), {threshold:.2});
+document.querySelectorAll('.pstrips').forEach(el => pio.observe(el));
 /* 어린 시절 스티커는 부모님 사진과 같이 시작하고 0.25초만 늦게 따라와요 */
 document.querySelectorAll('.pframe').forEach(f => { f.classList.remove('rv'); f.querySelectorAll('.pic, .kid, .doo').forEach(el => el.classList.add('rv')); });
 document.querySelectorAll('.doo').forEach((el, i) => el.style.transitionDelay = (500 + i % 3 * 160) + 'ms');
@@ -719,6 +735,12 @@ if (!firebaseConfig.apiKey) {
   }
 }
 </script>
-<script>addEventListener("message",e=>{const f=document.getElementById("houseFrame");if(f&&e.source===f.contentWindow&&e.data&&e.data.houseH)f.style.height=Math.ceil(e.data.houseH)+"px"});</script>
+<script>(()=>{const f=document.getElementById("houseFrame");if(!f)return;let q=0;
+const vis=()=>{q=0;if(!f.contentWindow)return;const r=f.getBoundingClientRect(),H=innerHeight;if(r.bottom<0||r.top>H)return;
+  f.contentWindow.postMessage({vis:[Math.max(0,-r.top),Math.min(r.height,H-r.top)]},"*")};
+const req=()=>{if(!q)q=requestAnimationFrame(vis)};
+addEventListener("message",e=>{if(e.source===f.contentWindow&&e.data&&e.data.houseH){f.style.height=Math.ceil(e.data.houseH)+"px";req()}});
+addEventListener("scroll",req,{passive:true});addEventListener("resize",req);f.addEventListener("load",req);
+if(window.visualViewport)visualViewport.addEventListener("resize",req)})();</script>
 </body>
 </html>
