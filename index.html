@@ -151,7 +151,7 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .pframe{position:relative}
 /* 어린 시절 스티커 + 손그림 낙서: 스티커와 낙서가 한 덩어리(kw)로 까딱까딱 흔들려요 */
 .kw{position:absolute;bottom:-90px;width:40%;z-index:2;pointer-events:none;transform-origin:50% 92%}
-.kw.b{right:-2%;transform:rotate(4deg)}
+.kw.b{right:-7%;transform:rotate(4deg);z-index:5}
 .kw.on{animation:sway 2.6s ease-in-out .6s infinite}
 .kw.g.on{animation-delay:1.2s}
 @keyframes sway{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
@@ -176,6 +176,11 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .pstrips{position:relative;z-index:3;margin:-46% -5% 0 auto;width:82%;rotate:1deg;display:flex;flex-direction:column;align-items:flex-end}
 .pstrips img{display:block;height:auto;margin-top:-6px;filter:drop-shadow(1px 3px 5px rgba(0,0,0,.18));opacity:0;translate:0 14px;scale:.92;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.3,1.2),scale .7s cubic-bezier(.2,.8,.3,1.2)}
 .pstrips img.in{opacity:1;translate:0 0;scale:1}
+.pcard .note.gstrips{margin:-43% 0 72px -1%;width:69%;min-height:0;text-align:left;rotate:-1deg}
+.gstrips img{display:block;height:auto;margin-top:5px;filter:drop-shadow(1px 3px 5px rgba(0,0,0,.18));opacity:0;translate:0 14px;scale:.92;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.3,1.2),scale .7s cubic-bezier(.2,.8,.3,1.2)}
+.gstrips img:nth-child(odd){rotate:-.6deg}.gstrips img:nth-child(even){rotate:.6deg}
+.gstrips img.in{opacity:1;translate:0 0;scale:1}
+@media (prefers-reduced-motion:reduce){.gstrips img{opacity:1;translate:none;scale:none}}
 @media (prefers-reduced-motion:reduce){.pstrips img{opacity:1;translate:none;scale:none}}
 .kidrow{margin-top:-38%;height:0;padding-bottom:30%}
 .kidrow .kw.g{bottom:auto;top:0;right:auto;left:-34%;width:64%;transform:rotate(-4deg);z-index:4}
@@ -188,7 +193,7 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
   <div class="pcard">
     <div class="pframe"><img class="ph pic" src="img/parents_groom.jpg" width="1116" height="1400" alt="신랑 부모님 김창수, 강시현" loading="lazy" style="object-position:50% 50%"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="crayon" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="c"/><feDisplacementMap in="SourceAlpha" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="a"/><feMorphology in="a" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="wb"/><feDropShadow in="wb" dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity=".18" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="c"/></feMerge></filter></svg><div class="kw b"><img class="kid" src="img/kid_boy.webp" width="590" height="900" alt="신랑의 어린 시절"><span class="doo st" aria-hidden="true"><svg viewBox="0 0 60 70"><g fill="none" stroke="#f2bf2e" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 4L42 14L53 15L45 22L48 33L38 27L29 33L31 22L23 15L34 14Z"/><path d="M27 32L30 39L37 39L32 44L34 51L27 47L20 51L22 44L17 39L24 39Z"/><path d="M14 30L4 52"/><path d="M19 44L12 58"/></g></svg></span></div></div>
     <p class="cap">김창수 &amp; 강시현의<br>막내 영우</p>
-    <p class="note hand"><span class="blank">신랑 부모님이 아들에게 쓴 손편지를</span><br><span class="blank">이 자리에 넣어 주세요.</span></p>
+    <div class="note gstrips" role="img" aria-label="신랑 부모님이 아들에게 쓴 손편지: 사랑하는 아들아, 평생을 함께할 귀한 인연을 만난 것을 진심으로 축하한다. 거창한 것보다 서로의 하루를 다정히 물어 보고 가정을 채워 가렴. 언제나 오늘의 초심을 잊지 말고 누구보다 행복하고 단단한 부부가 되길 바란다."><img src="img/gp1.webp" width="362" height="70" alt="" style="width:39.1%;margin-left:0.0%"><img src="img/gp2.webp" width="556" height="81" alt="" style="width:59.9%;margin-left:0.3%"><img src="img/gp3.webp" width="589" height="83" alt="" style="width:63.5%;margin-left:1.0%"><img src="img/gp4.webp" width="614" height="99" alt="" style="width:66.2%;margin-left:0.2%"><img src="img/gp5.webp" width="752" height="91" alt="" style="width:81.1%;margin-left:1.3%"><img src="img/gp6.webp" width="684" height="91" alt="" style="width:73.7%;margin-left:1.1%"><img src="img/gp7.webp" width="1042" height="102" alt="" style="width:96.0%;margin-left:2.2%"></div>
   </div>
   <h3 class="fade">Bride's Parents</h3>
   <div class="pcard">
@@ -382,6 +387,10 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .end .btns button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;padding:0 22px;border-radius:30px;font-size:15px;color:#222}
 .url{background:var(--card);box-shadow:0 0 0 1.5px var(--pill) inset,0 6px 18px rgba(90,169,106,.15);color:var(--ink)!important}
 .end .btns button.url{justify-content:center;gap:8px}
+.made{margin-top:46px;padding-top:22px;border-top:1px solid rgba(47,106,67,.16);display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(24,39,31,.5)}
+.made .mk{font:22px "Pinyon Script",cursive;color:#666}.made i{font-style:normal;color:#e0607e;font-family:system-ui,sans-serif;font-size:14px;vertical-align:2px}
+.made span:nth-child(2){font:12px "Pretendard";letter-spacing:.18em;text-transform:uppercase}
+.made small{font-size:10.5px;letter-spacing:.06em;margin-top:6px}
 </style>
 <section class="end">
   <p class="ty fade">Thank you</p>
@@ -391,6 +400,7 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
   <div class="btns fade">
     <button class="url" id="urlbtn">청첩장 주소 복사하기 <span>📋</span></button>
   </div>
+  <p class="made"><span class="mk">Made with <i aria-label="love">♥</i></span><span>by Sooyoung Park</span><small>© 2027 Youngwoo &amp; Sooyoung</small></p>
 </section>
 
 <!-- ===== MODALS / TOAST ===== -->
@@ -412,6 +422,29 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .clist a{font-size:13px;color:#1e6b33;min-height:32px;display:flex;align-items:center}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:70;background:rgba(20,30,24,.92);color:#fff;font-size:14px;padding:12px 20px;border-radius:22px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* 참석 의사 체크 (청첩장 안에서 바로 전달) */
+.rf{max-width:400px!important;text-align:left!important;padding:28px 20px 22px!important}
+.rf h3{margin-bottom:4px!important;font-size:24px}
+.rsub{font-size:12.5px;color:rgba(24,39,31,.6);margin-bottom:18px}
+.rq{margin-bottom:18px}
+.rl{display:block;font-size:14px;color:rgba(24,39,31,.82);margin-bottom:8px}.rl i{color:#e0465e;font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 18px;border-radius:21px;background:#fff;border:1px solid rgba(24,39,31,.14);font-size:14px;color:var(--ink);transition:.15s}
+.chips button[aria-pressed="true"]{background:#18271f;color:#fff;border-color:#18271f}
+.rf input,.rf textarea{width:100%;font:15px "Pretendard",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid rgba(24,39,31,.14);border-radius:16px;padding:12px 16px;min-height:48px}
+.rf textarea{resize:vertical;min-height:88px}
+.rf input:focus,.rf textarea:focus{outline:2px solid #2f6a43;outline-offset:1px}
+.cn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:rgba(24,39,31,.7)}
+.cn span{display:flex;align-items:center;gap:6px}
+.cn input{width:60px!important;min-height:40px!important;text-align:center;padding:6px!important}
+.cn button{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid rgba(24,39,31,.14);font-size:18px}
+.rq.off{display:none}
+.cn[hidden]{display:none}
+body:has(.mod.on) .bgm{opacity:0;pointer-events:none}
+.rerr{min-height:20px;font-size:13px;color:#c0392b;margin:-6px 0 4px}
+.rgo{max-width:none!important;margin-top:4px!important}.rgo:disabled{opacity:.6}
+.rdone{text-align:center;padding:18px 0 4px}.rheart{font-size:40px;margin-bottom:6px}.rdone .p{margin:6px 0 14px}
+
 </style>
 <div class="mod" id="rsvp" role="dialog" aria-label="참석 의사 체크">
   <div class="box">
@@ -419,37 +452,42 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
     <h3>참석 의사 체크</h3>
     <p class="p">소중한 시간을 내어 결혼식에 참석해 주시는<br>모든 분들께 감사드립니다.<br>잠시 시간을 내시어 참석 의사를<br>알려주시면 감사하겠습니다.</p>
     <div class="in"><b>신랑 김영우 · 신부 박수영</b><span>2027년 2월 14일 일요일 오후 12시 30분,<br>노비아갈라 동촌 · 2층 시그니아홀</span></div>
-    <button class="big" data-link="rsvp">참석 의사 체크</button>
+    <button class="big" id="rsvpGo">참석 의사 체크</button>
     <button class="skip" id="skip">오늘 하루 보지 않기</button>
   </div>
+</div>
+<div class="mod" id="rsvpForm" role="dialog" aria-modal="true" aria-labelledby="rfTitle">
+  <form class="box rf" id="rf" novalidate>
+    <button type="button" class="x" data-close aria-label="닫기">×</button>
+    <div id="rfBody">
+    <h3 id="rfTitle">참석 의사 체크</h3>
+    <p class="rsub">소중히 모실 수 있도록 참석 의사를 전달해주세요.</p>
+    <div class="rq"><p class="rl"><i>*</i> 어느 분의 하객이신가요?</p>
+      <div class="chips" data-k="side" role="group" aria-label="어느 분의 하객"><button type="button" data-v="신랑">신랑</button><button type="button" data-v="신부">신부</button></div></div>
+    <div class="rq"><p class="rl"><i>*</i> 참석하실 수 있나요?</p>
+      <div class="chips" data-k="attend" role="group" aria-label="참석 여부"><button type="button" data-v="참석">참석할게요</button><button type="button" data-v="불참">참석이 어려워요</button></div></div>
+    <div class="rq go"><p class="rl">식사를 하실 예정이신가요?</p>
+      <div class="chips" data-k="meal" role="group" aria-label="식사 여부"><button type="button" data-v="네">네</button><button type="button" data-v="아니요">아니요</button><button type="button" data-v="미정">미정</button></div></div>
+    <div class="rq"><label class="rl" for="rName"><i>*</i> 성함을 알려주세요.</label>
+      <input id="rName" maxlength="20" autocomplete="name" placeholder="성함 입력"></div>
+    <div class="rq go"><p class="rl">동행 인원이 있나요?</p>
+      <div class="chips" data-k="comp" role="group" aria-label="동행 인원"><button type="button" data-v="없음">없습니다</button><button type="button" data-v="있음">있습니다</button></div>
+      <div class="cn" id="rCompBox" hidden><label for="rCompN">본인을 제외한 동행 인원</label><span><button type="button" id="rMinus" aria-label="한 명 빼기">−</button><input id="rCompN" type="number" inputmode="numeric" min="1" max="20" value="1"><button type="button" id="rPlus" aria-label="한 명 더하기">＋</button>명</span></div></div>
+    <div class="rq"><label class="rl" for="rPhone">동명이인 체크를 위한 번호를 알려주세요</label>
+      <input id="rPhone" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핸드폰 번호 뒤 4자리"></div>
+    <div class="rq"><label class="rl" for="rMemo">추가로 전할 말씀이 있다면 알려주세요</label>
+      <textarea id="rMemo" rows="3" maxlength="300" placeholder="내용을 입력해주세요"></textarea></div>
+    <p class="rerr" id="rErr" role="alert"></p>
+    <button class="big rgo" type="submit" id="rSend">체크 완료하기</button>
+    </div>
+    <div id="rfDone" hidden class="rdone"><p class="rheart">💌</p><h3>전달됐어요!</h3><p class="p" id="rDoneMsg"></p><button type="button" class="big" data-close>닫기</button></div>
+  </form>
 </div>
 <div class="mod" id="call" role="dialog" aria-label="혼주에게 연락하기">
   <div class="box">
     <button class="x" data-close aria-label="닫기">×</button>
     <h3>혼주에게 연락하기</h3>
     <div class="clist" id="clist"></div>
-  </div>
-</div>
-<div class="mod" id="gbAll" role="dialog" aria-label="방명록 전체 보기">
-  <div class="box allbox">
-    <button class="x" data-close aria-label="닫기">×</button>
-    <h3>방명록</h3>
-    <div class="gbl" id="gbAllList"></div>
-  </div>
-</div>
-<div class="mod" id="gbForm" role="dialog" aria-label="방명록 남기기">
-  <div class="box">
-    <button class="x" data-close aria-label="닫기">×</button>
-    <h3>축하 메시지 남기기</h3>
-    <form class="gform" id="gbF" novalidate>
-      <label for="gbName">이름 또는 별명</label>
-      <input id="gbName" maxlength="20" autocomplete="nickname" placeholder="예) 영우 대학 동기 민수">
-      <label for="gbMsg">메시지</label>
-      <textarea id="gbMsg" maxlength="300" placeholder="두 사람에게 전하고 싶은 말을 적어 주세요"></textarea>
-      <p class="cnt"><span id="gbCnt">0</span> / 300</p>
-      <p class="err" id="gbErr" role="alert"></p>
-      <button class="big" type="submit" id="gbSend">남기기</button>
-    </form>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -460,7 +498,6 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 /* ====== 여기만 고치면 돼요 ====== */
 const CONFIG = {
   url: "https://sooyoung1009-beep.github.io/wedding/", // 청첩장 링크 (공유·복사용)
-  rsvp: "https://docs.google.com/forms/d/e/1FAIpQLSem0mb_99QgUjWzaeu6-nMh5lzQlQKbDLij1tQ6eqjKifHzdA/viewform", // 참석 의사 체크 구글폼
   snap: "https://script.google.com/macros/s/AKfycbz9SEP3n7CeI7chdrhfnUnpZZ-ogJmabUPDGFobZD0cePgxzzoh5vIvOPBg96PF-qM/exec", // 게스트 스냅 업로드 페이지 (앱스 스크립트 웹 앱)
   bgm: "audio/bgm.mp3" // 배경음악 (비워두면 버튼 숨김)
 };
@@ -538,7 +575,7 @@ document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => open(b.d
 $('#callbtn').onclick = () => open('call');
 document.querySelectorAll('.mod').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) m.classList.remove('on'); }));
 const KEY = 'rsvp-hide-' + new Date().toDateString();
-let hidden = false; try { hidden = localStorage.getItem(KEY) === '1'; } catch (e) {}
+let hidden = false; try { hidden = localStorage.getItem(KEY) === '1' || localStorage.getItem('rsvp-sent') === '1'; } catch (e) {}
 const showRsvp = () => { if (!hidden && diff >= 0) open('rsvp'); };
 
 /* ===== 소리: 연필 사각사각(직접 합성) + 배경음악 ===== */
@@ -662,77 +699,13 @@ document.querySelectorAll('.gal button').forEach((el, i) => el.style.transitionD
 /* 어머님 편지도 한 줄씩 떠올라요 */
 const pio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pio.unobserve(e.target);
   e.target.querySelectorAll('img').forEach((im, k) => setTimeout(() => im.classList.add('in'), 500 + k * 380)); }), {threshold:.2});
-document.querySelectorAll('.pstrips').forEach(el => pio.observe(el));
+document.querySelectorAll('.pstrips,.gstrips').forEach(el => pio.observe(el));
 /* 어린 시절 스티커는 부모님 사진과 같이 시작하고 0.25초만 늦게 따라와요 */
 document.querySelectorAll('.pframe').forEach(f => { f.classList.remove('rv'); f.querySelectorAll('.pic, .kid, .doo').forEach(el => el.classList.add('rv')); });
 document.querySelectorAll('.doo').forEach((el, i) => el.style.transitionDelay = (500 + i % 3 * 160) + 'ms');
 /* 스티커가 다 나타나면 낙서와 함께 까딱까딱 시작 */
 document.querySelectorAll('.kw').forEach(k => new MutationObserver((_, o) => { if (k.querySelector('.kid.in')) { k.classList.add('on'); o.disconnect(); } }).observe(k, {subtree:true, attributes:true, attributeFilter:['class']}));
 document.querySelectorAll('.kid').forEach(el => el.style.transitionDelay = '250ms');
-}
-</script>
-<script type="module">
-/* ===== 방명록 (Firebase Firestore) ===== */
-import { firebaseConfig } from './firebase-config.js';
-const V = '10.12.2';
-const $ = s => document.querySelector(s);
-let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); };
-const list = $('#gbList'), allList = $('#gbAllList'), more = $('#gbMore');
-const SHOW = 3;
-const fmt = ts => { if (!ts) return '방금'; const d = ts.toDate(); return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`; };
-const card = d => {
-  const a = document.createElement('article'); a.className = 'gbc';
-  const h = document.createElement('header'); const b = document.createElement('b'); b.textContent = d.name;
-  const t = document.createElement('time'); t.textContent = fmt(d.createdAt);
-  const p = document.createElement('p'); p.textContent = d.message;
-  h.append(b, t); a.append(h, p); return a;
-};
-const empty = msg => { const p = document.createElement('p'); p.className = 'gbe'; p.textContent = msg; return p; };
-const open = id => $('#' + id).classList.add('on');
-const close = id => $('#' + id).classList.remove('on');
-
-if (!firebaseConfig.apiKey) {
-  list.replaceChildren(empty('방명록 준비 중이에요.'));
-  $('#gbWrite').onclick = () => toast('방명록 준비 중이에요. 조금만 기다려 주세요!');
-} else {
-  try {
-    const { initializeApp, getApps, getApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-    const { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, limit, onSnapshot } =
-      await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
-    const db = getFirestore(getApps().length ? getApp() : initializeApp(firebaseConfig));
-    const col = collection(db, 'guestbook');
-
-    onSnapshot(query(col, orderBy('createdAt', 'desc'), limit(150)), snap => {
-      const rows = snap.docs.map(d => d.data({ serverTimestamps: 'estimate' }));
-      if (!rows.length) { list.replaceChildren(empty('첫 번째 축하 메시지를 남겨 주세요 💌')); more.hidden = true; return; }
-      list.replaceChildren(...rows.slice(0, SHOW).map(card));
-      allList.replaceChildren(...rows.map(card));
-      more.hidden = rows.length <= SHOW;
-      more.textContent = `전체 보기 (${rows.length})`;
-    }, () => list.replaceChildren(empty('방명록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.')));
-
-    more.onclick = () => open('gbAll');
-    $('#gbWrite').onclick = () => { open('gbForm'); setTimeout(() => $('#gbName').focus(), 50); };
-    const msg = $('#gbMsg'); msg.oninput = () => $('#gbCnt').textContent = msg.value.length;
-
-    $('#gbF').onsubmit = async e => {
-      e.preventDefault();
-      const name = $('#gbName').value.trim(), message = msg.value.trim(), err = $('#gbErr');
-      if (!name) { err.textContent = '이름 또는 별명을 적어 주세요.'; return; }
-      if (!message) { err.textContent = '메시지를 적어 주세요.'; return; }
-      let last = 0; try { last = +localStorage.getItem('gb-last') || 0; } catch (x) {}
-      if (Date.now() - last < 30000) { err.textContent = '잠시 후에 다시 남겨 주세요.'; return; }
-      err.textContent = ''; const btn = $('#gbSend'); btn.disabled = true; btn.textContent = '남기는 중…';
-      try {
-        await addDoc(col, { name: name.slice(0, 20), message: message.slice(0, 300), createdAt: serverTimestamp() });
-        try { localStorage.setItem('gb-last', String(Date.now())); } catch (x) {}
-        e.target.reset(); $('#gbCnt').textContent = '0'; close('gbForm'); toast('축하 메시지가 등록됐어요. 고마워요! 💚');
-      } catch (x) { err.textContent = '등록하지 못했어요. 잠시 후 다시 시도해 주세요.'; }
-      finally { btn.disabled = false; btn.textContent = '남기기'; }
-    };
-  } catch (x) {
-    list.replaceChildren(empty('방명록을 불러오지 못했어요.'));
-  }
 }
 </script>
 <script>(()=>{const f=document.getElementById("houseFrame");if(!f)return;let q=0;
@@ -742,5 +715,66 @@ const req=()=>{if(!q)q=requestAnimationFrame(vis)};
 addEventListener("message",e=>{if(e.source===f.contentWindow&&e.data&&e.data.houseH){f.style.height=Math.ceil(e.data.houseH)+"px";req()}});
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);f.addEventListener("load",req);
 if(window.visualViewport)visualViewport.addEventListener("resize",req)})();</script>
+<script>
+/* ===== 참석 의사 체크: 구글폼 없이 청첩장 안에서 바로 전달 ===== */
+(() => {
+  const $ = s => document.querySelector(s);
+  const form = $('#rf'); if (!form) return;
+  const val = {};
+  const sync = () => {
+    const no = val.attend === '불참';
+    form.querySelectorAll('.rq.go').forEach(q => q.classList.toggle('off', no));
+    $('#rCompBox').hidden = !(val.comp === '있음' && !no);
+  };
+  form.querySelectorAll('.chips').forEach(g => g.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); val[g.dataset.k] = b.dataset.v; $('#rErr').textContent = ''; sync(); };
+  }));
+  const n = $('#rCompN'); const clamp = v => Math.max(1, Math.min(20, parseInt(v, 10) || 1));
+  $('#rMinus').onclick = () => n.value = clamp(+n.value - 1); $('#rPlus').onclick = () => n.value = clamp(+n.value + 1);
+  n.onchange = () => n.value = clamp(n.value);
+  $('#rPhone').oninput = e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+
+  /* 저장 위치: 깃허브 사이트는 Firebase, Claude 미리보기는 내장 저장소 */
+  const save = async (id, data) => {
+    let cfg = null; try { cfg = (await import('./firebase-config.js')).firebaseConfig; } catch (e) {}
+    if (cfg && cfg.apiKey) {
+      const V = '10.12.2';
+      const { initializeApp, getApps, getApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+      const { getFirestore, doc, setDoc, serverTimestamp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+      const db = getFirestore(getApps().length ? getApp() : initializeApp(cfg));
+      return setDoc(doc(db, 'rsvp', id), { ...data, ts: serverTimestamp() });
+    }
+    if (window.claude && typeof window.claude.use === 'function') {
+      const db = await window.claude.use('db'); if (db) return db.collection('rsvp').doc(id).set({ ...data, ts: Date.now() });
+    }
+    throw new Error('no-db');
+  };
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const err = $('#rErr'), name = $('#rName').value.trim();
+    if (!val.side) { err.textContent = '어느 분의 하객이신지 골라 주세요.'; return; }
+    if (!val.attend) { err.textContent = '참석 여부를 골라 주세요.'; return; }
+    if (!name) { err.textContent = '성함을 적어 주세요.'; $('#rName').focus(); return; }
+    const go = val.attend === '참석';
+    const data = { side: val.side, attend: val.attend, meal: go ? (val.meal || '') : '', name: name.slice(0, 20),
+      comp: go ? (val.comp || '') : '', compN: go && val.comp === '있음' ? clamp(n.value) : 0,
+      phone: $('#rPhone').value.replace(/\D/g, '').slice(0, 4), memo: $('#rMemo').value.trim().slice(0, 300) };
+    const btn = $('#rSend'); btn.disabled = true; btn.textContent = '전달하는 중…'; err.textContent = '';
+    try {
+      await save('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), data);
+      try { localStorage.setItem('rsvp-sent', '1'); } catch (x) {}
+      $('#rDoneMsg').innerHTML = go ? `${data.name} 님, 참석 의사가 신랑·신부에게 전달됐어요.<br>그날 반갑게 맞이할게요!` : `${data.name} 님, 마음 전해 주셔서 고마워요.<br>멀리서도 축복해 주세요.`;
+      $('#rfBody').hidden = true; $('#rfDone').hidden = false;
+    } catch (x) { err.textContent = '전달하지 못했어요. 잠시 후 다시 시도해 주세요.'; }
+    finally { btn.disabled = false; btn.textContent = '체크 완료하기'; }
+  };
+
+  const openForm = () => { document.querySelectorAll('.mod.on').forEach(m => m.classList.remove('on')); $('#rfBody').hidden = false; $('#rfDone').hidden = true; $('#rsvpForm').classList.add('on'); };
+  const go = $('#rsvpGo'); if (go) go.onclick = openForm;
+  document.querySelectorAll('[data-open="rsvpForm"]').forEach(b => b.onclick = openForm);
+})();
+</script>
 </body>
 </html>

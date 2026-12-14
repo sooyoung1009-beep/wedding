@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// 방명록 보안 규칙
+// 방명록 + 신혼집 꾸미기 보안 규칙
 // - 누구나 읽기 가능
 // - 누구나 쓰기 가능 (이름 1~20자, 메시지 1~300자, 서버 시간만 허용)
 // - 수정은 아무도 못 함
@@ -31,6 +31,85 @@ service cloud.firestore {
 
       allow update: if false;
       allow delete: if isAdmin();
+    }
+
+    // ===== 우리 신혼집 꾸미기 =====
+    // 가구 한 칸에는 한 명만 놓을 수 있어요(이미 있으면 덮어쓰기 불가).
+    // 한 기기에서 2개까지: houseDevices 카운터를 같은 저장에서 1씩 올려야만 가구가 저장돼요.
+    match /houseItems/{itemId} {
+      allow read: if true;
+      allow create: if itemId.matches('^(lv|kt|vr|bd)[0-9]$')
+        && request.resource.data.keys().hasOnly(['name', 'msg', 'dev', 'ts'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 20
+        && request.resource.data.msg is string
+        && request.resource.data.msg.size() <= 80
+        && request.resource.data.dev is string
+        && request.resource.data.dev.matches('^[a-z0-9]{8,40}$')
+        && request.resource.data.ts == request.time
+        && getAfter(/databases/$(database)/documents/houseDevices/$(request.resource.data.dev)).data.n
+           == (exists(/databases/$(database)/documents/houseDevices/$(request.resource.data.dev))
+               ? get(/databases/$(database)/documents/houseDevices/$(request.resource.data.dev)).data.n + 1
+               : 1);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /houseDevices/{devId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.n + 1
+        && request.resource.data.n <= 999;  // 테스트 중: 끝나면 999를 2로 바꾸고 다시 게시하세요
+      allow delete: if isAdmin();
+    }
+
+    // ===== 우리 신혼집 꾸미기 (house.html) =====
+    // 누구나 볼 수 있고, 하객은 가구를 새로 놓을 수만 있어요.
+    // 놓은 지 10분 안에는 "내 가구 취소/되돌리기"로 뺄 수 있고, 그 뒤에는 관리자만 지울 수 있어요.
+    match /pieces/{pid} {
+      allow read: if true;
+      allow create: if pid.matches('^p[a-z0-9]{6,24}$')
+        && request.resource.data.keys().hasOnly(['room', 'type', 'x', 'y', 'rot', 'z', 'name', 'side', 'msg', 't', 'ts'])
+        && request.resource.data.room in ['living', 'kitchen', 'bedroom']
+        && request.resource.data.type is string && request.resource.data.type.size() <= 20
+        && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 15
+        && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 15
+        && request.resource.data.rot is number && request.resource.data.rot >= 0 && request.resource.data.rot <= 3
+        && request.resource.data.z is number && request.resource.data.z >= 0 && request.resource.data.z <= 5
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 12
+        && request.resource.data.side in ['', 'groom', 'bride']
+        && request.resource.data.msg is string && request.resource.data.msg.size() >= 1 && request.resource.data.msg.size() <= 80
+        && request.resource.data.t is number
+        && request.resource.data.ts == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() || request.time < resource.data.ts + duration.value(10, 'm');
+    }
+
+    // ===== 참석 의사 체크 =====
+    // 하객은 보내기만 할 수 있고, 응답 목록은 관리자만 볼 수 있어요.
+    match /rsvp/{rid} {
+      allow read, delete: if isAdmin();
+      allow update: if false;
+      allow create: if rid.matches('^r[a-z0-9]{8,24}$')
+        && request.resource.data.keys().hasOnly(['side', 'attend', 'meal', 'name', 'comp', 'compN', 'phone', 'memo', 'ts'])
+        && request.resource.data.side in ['신랑', '신부']
+        && request.resource.data.attend in ['참석', '불참']
+        && request.resource.data.meal in ['네', '아니요', '미정', '']
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 20
+        && request.resource.data.comp in ['없음', '있음', '']
+        && request.resource.data.compN is int
+        && request.resource.data.compN >= 0
+        && request.resource.data.compN <= 20
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[0-9]{0,4}$')
+        && request.resource.data.memo is string
+        && request.resource.data.memo.size() <= 300
+        && request.resource.data.ts == request.time;
     }
   }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>방명록 · 신혼집 관리</title>
+<title>참석 의사 · 신혼집 관리</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
 :root{--bg:#ddf4e2;--ink:#18271f;--mute:rgba(24,39,31,.62);--card:#fff}
@@ -25,19 +25,24 @@ button{font:inherit;border:0;cursor:pointer;border-radius:22px;min-height:44px;p
 .item p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px}
 .acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
 .acts span{font-size:13px;color:#b3261e}
-.msg{font-size:14px;color:var(--mute)}.err{color:#b3261e}
+.msg{font-size:14px;color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 12px}
+.sum div{background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mute)}.sum b{display:block;font-size:20px;color:var(--ink)}
+.tag{display:inline-block;font-size:12px;border-radius:10px;padding:1px 8px;margin-right:4px;background:#eef6f0}.tag.no{background:#fde8e6;color:#b3261e}.err{color:#b3261e}
 :focus-visible{outline:2px solid #1e6b33;outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-  <h1>방명록 관리</h1>
-  <p class="sub">관리자로 등록된 구글 계정으로 로그인하면 메시지를 지울 수 있어요.</p>
+  <h1>참석 의사 응답</h1>
+  <p class="sub">관리자로 등록된 구글 계정으로 로그인하면 하객들이 보낸 참석 의사를 볼 수 있어요.</p>
   <div class="bar">
     <span class="msg" id="who">로그인이 필요해요</span>
     <span><button class="pri" id="login">구글로 로그인</button><button class="ghost" id="logout" hidden>로그아웃</button></span>
   </div>
   <p class="msg" id="count"></p>
+  <div class="sum" id="sum" hidden></div>
+  <p style="margin:0 0 12px"><button class="ghost" id="csv" hidden>엑셀용 파일(CSV) 받기</button></p>
   <div id="list"></div>
   <h1 style="margin-top:36px">신혼집 가구 관리</h1>
   <p class="sub">장난으로 놓인 가구를 지우면 그 자리가 다시 비어요.</p>
@@ -80,42 +85,70 @@ else {
   onAuthStateChanged(auth, u => {
     $('#who').textContent = u ? `${u.email} 로그인됨` : '로그인이 필요해요';
     $('#login').hidden = !!u; $('#logout').hidden = !u;
-    render();
+    watch(u);
   });
 
-  let rows = [];
-  const fmt = ts => ts ? ts.toDate().toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }) : '방금';
+  let rows = [], unsub = null;
+  const fmt = ts => !ts ? '방금' : (typeof ts === 'number' ? new Date(ts) : ts.toDate()).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
+  const people = r => r.attend === '참석' ? 1 + (r.compN || 0) : 0;
+  const summary = () => {
+    const go = rows.filter(r => r.attend === '참석');
+    const cell = (k, v) => { const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = v; d.append(b, k); return d; };
+    const sum = (arr) => arr.reduce((a, r) => a + people(r), 0);
+    const g = go.filter(r => r.side === '신랑'), b = go.filter(r => r.side === '신부');
+    $('#sum').replaceChildren(
+      cell('응답', rows.length + '건'),
+      cell('참석 인원(동행 포함)', sum(go) + '명'),
+      cell('신랑 측 / 신부 측', sum(g) + ' / ' + sum(b) + '명'),
+      cell('식사 예정(동행 포함)', go.filter(r => r.meal === '네').reduce((a, r) => a + people(r), 0) + '명'),
+      cell('식사 미정', go.filter(r => r.meal === '미정' || !r.meal).reduce((a, r) => a + people(r), 0) + '명'),
+      cell('불참', rows.filter(r => r.attend === '불참').length + '명'));
+    $('#sum').hidden = false; $('#csv').hidden = false;
+  };
   const render = () => {
     const box = $('#list'); box.replaceChildren();
     rows.forEach(r => {
       const it = document.createElement('article'); it.className = 'item';
-      const h = document.createElement('header'); const b = document.createElement('b'); b.textContent = r.name;
-      const t = document.createElement('time'); t.textContent = fmt(r.createdAt); h.append(b, t);
-      const p = document.createElement('p'); p.textContent = r.message;
+      const h = document.createElement('header'); const b = document.createElement('b');
+      b.textContent = r.name + (r.phone ? ` (${r.phone})` : '');
+      const t = document.createElement('time'); t.textContent = fmt(r.ts); h.append(b, t);
+      const p = document.createElement('p');
+      const tag = (txt, no) => { const s = document.createElement('span'); s.className = 'tag' + (no ? ' no' : ''); s.textContent = txt; return s; };
+      p.append(tag(r.side + ' 측'), tag(r.attend === '참석' ? '참석' : '불참', r.attend !== '참석'));
+      if (r.attend === '참석') { p.append(tag('식사 ' + (r.meal || '미응답')), tag(r.compN ? `동행 ${r.compN}명` : '동행 없음')); }
+      if (r.memo) { p.append(document.createElement('br'), r.memo); }
       const acts = document.createElement('div'); acts.className = 'acts';
-      if (auth.currentUser) {
-        const del = document.createElement('button'); del.className = 'del'; del.textContent = '삭제';
-        del.onclick = () => {
-          const q = document.createElement('span'); q.textContent = '정말 지울까요? 되돌릴 수 없어요.';
-          const yes = document.createElement('button'); yes.className = 'yes'; yes.textContent = '지우기';
-          const no = document.createElement('button'); no.className = 'no'; no.textContent = '취소';
-          no.onclick = render;
-          yes.onclick = async () => {
-            yes.disabled = true;
-            try { await deleteDoc(doc(db, 'guestbook', r.id)); status('삭제했어요.'); }
-            catch (e) { status('삭제할 수 없어요. 관리자 이메일로 등록된 계정인지 확인해 주세요.', true); render(); }
-          };
-          acts.replaceChildren(q, yes, no);
-        };
-        acts.append(del);
-      }
+      const del = document.createElement('button'); del.className = 'del'; del.textContent = '삭제';
+      del.onclick = () => {
+        const q = document.createElement('span'); q.textContent = '이 응답을 지울까요? 되돌릴 수 없어요.';
+        const yes = document.createElement('button'); yes.className = 'yes'; yes.textContent = '지우기';
+        const no = document.createElement('button'); no.className = 'no'; no.textContent = '취소';
+        no.onclick = render;
+        yes.onclick = async () => { yes.disabled = true;
+          try { await deleteDoc(doc(db, 'rsvp', r.id)); status('삭제했어요.'); }
+          catch (e) { status('삭제할 수 없어요. 관리자 이메일로 등록된 계정인지 확인해 주세요.', true); render(); } };
+        acts.replaceChildren(q, yes, no);
+      };
+      acts.append(del);
       it.append(h, p, acts); box.append(it);
     });
   };
-  onSnapshot(query(collection(db, 'guestbook'), orderBy('createdAt', 'desc')), snap => {
-    rows = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
-    status(`메시지 ${rows.length}개`); render();
-  }, () => status('방명록을 불러오지 못했어요. 보안 규칙을 게시했는지 확인해 주세요.', true));
+  $('#csv').onclick = () => {
+    const head = ['응답 시각', '측', '참석', '식사', '성함', '번호 뒤 4자리', '동행 인원', '총 인원', '전할 말'];
+    const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const lines = [head, ...rows.map(r => [fmt(r.ts), r.side, r.attend, r.meal, r.name, r.phone, r.compN || 0, people(r), r.memo])].map(l => l.map(esc).join(','));
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '참석의사_응답.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  const watch = u => {
+    if (unsub) { unsub(); unsub = null; }
+    rows = []; render(); $('#sum').hidden = true; $('#csv').hidden = true;
+    if (!u) { status('로그인하면 응답이 보여요.'); return; }
+    unsub = onSnapshot(query(collection(db, 'rsvp'), orderBy('ts', 'desc')), snap => {
+      rows = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
+      status(rows.length ? `응답 ${rows.length}건` : '아직 들어온 응답이 없어요.'); summary(); render();
+    }, () => status('응답을 볼 수 없어요. 관리자 계정으로 로그인했는지, 새 보안 규칙을 게시했는지 확인해 주세요.', true));
+  };
 
   /* ===== 신혼집 가구 (house.html의 pieces) ===== */
   const ROOMN = { living: '거실', kitchen: '주방', bedroom: '침실' };
