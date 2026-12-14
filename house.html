@@ -34,7 +34,7 @@ html,body{overflow-x:hidden}
 (function(){var errs=[];function add(m){if(errs.length<4)errs.push(m)}
 window.addEventListener("error",function(e){add((e.message||"error")+" @"+(e.lineno||"?")+":"+(e.colno||"?"))});
 window.__houseShowErr=add;
-setTimeout(function(){var sc=document.getElementById("scene");if(sc&&sc.querySelectorAll("*").length>20)return;
+setTimeout(function(){var rm=document.getElementById("rooms"),st=document.getElementById("status");if(rm&&rm.children.length&&st&&st.textContent.indexOf("불러오는")<0)return;
   var b=document.createElement("p");b.style.cssText="margin:8px 10px;padding:8px 10px;border-radius:10px;background:#fde8e6;color:#b3261e;font:12px/1.5 system-ui,sans-serif;word-break:break-all";
   b.textContent="방을 그리지 못했어요. 이 화면을 캡처해서 보내 주세요: "+(errs.join(" / ")||"오류 기록 없음")+" | "+navigator.userAgent;
   (document.querySelector(".wrap")||document.body).prepend(b)},3000)})();
