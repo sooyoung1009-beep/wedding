@@ -13,7 +13,7 @@
    PICTURE: 비스듬히 내려다본 거실·주방·침실 디오라마, 원목과 그레이지, 따뜻한 빛, 갈색 푸들
    COLOUR and TYPE: 아이보리·원목·차콜 + 빨간 하트 포인트 / 주아(제목·버튼) + 고운돋움(메시지)
    LAYOUT: 휴대폰 한 열: 제목, 방 탭, 디오라마, 진행도, 큰 버튼 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#16130f);--bg2:light-dark(#fffaf2,#221d17);--ink:light-dark(#2a2420,#f4eee5);--soft:light-dark(#7a6f64,#b3a796);--card:light-dark(#fffdf9,#221d18);--line:light-dark(#e8dfd2,#3a322a);--main:light-dark(#2f2a26,#f4eee5);--on:light-dark(#fffaf3,#1a1612);--red:#e0313f}
+:root{color-scheme:light dark;--bg:#f6f1ea;--bg2:#fffaf2;--ink:#2a2420;--soft:#7a6f64;--card:#fffdf9;--line:#e8dfd2;--main:#2f2a26;--on:#fffaf3;--red:#e0313f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -24,15 +24,15 @@ h1,h2,button{font-family:Jua,"Gowun Dodum",system-ui,sans-serif;font-weight:400}
 .clay{border:0;border-radius:999px;cursor:pointer;color:var(--on);background:var(--main);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.2),0 8px 16px rgba(60,40,20,.18);transition:transform .12s,box-shadow .12s}
 .clay:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.2),0 3px 8px rgba(60,40,20,.16)}
 .clay:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.clay.cream{background:light-dark(#fffdf9,#2d2620);color:var(--ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.07),inset 0 0 0 1.5px light-dark(#2f2a26,#5a4f44),0 8px 16px rgba(60,40,20,.1)}
+.clay.cream{background:#fffdf9;color:var(--ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.07),inset 0 0 0 1.5px #2f2a26,0 8px 16px rgba(60,40,20,.1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html,body{overflow-x:hidden}
 </style>
 <style>/* 청첩장 안에 넣을 때 */body{background:transparent!important;min-height:0!important}.wrap{padding:6px 8px 16px!important}</style>
-<script>window.HOUSE_DB_READY=new Promise(r=>window.__houseDbResolve=r);</script>
-<script type="module">
+<script>window.HOUSE_DB_READY=new Promise(r=>{window.__houseDbResolve=r;setTimeout(()=>r(null),15000)});</script>
+<script>
 /* 청첩장 사이트(깃허브)에서는 파이어베이스에 저장해서 모든 하객이 같은 집을 봐요 */
-try{
+(async()=>{try{
   const {firebaseConfig}=await import('./firebase-config.js');
   if(!firebaseConfig||!firebaseConfig.apiKey)throw 0;
   const V='10.12.2';
@@ -45,7 +45,7 @@ try{
     doc:id=>({set:data=>setDoc(doc(db,'pieces',id),{...data,ts:serverTimestamp()}),delete:()=>deleteDoc(doc(db,'pieces',id))}),
     onSnapshot:(ok,bad)=>onSnapshot(C,s=>ok({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),bad)
   });
-}catch(e){window.__houseDbResolve(null)}
+}catch(e){window.__houseDbResolve(null)}})();
 </script>
 </head>
 <body>
@@ -58,7 +58,7 @@ try{
 .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px}
 .rooms button{min-height:50px;font-size:17px;padding:6px 4px;line-height:1.15}
 .rooms button small{display:block;font-family:"Gowun Dodum";font-size:13px;opacity:.85}
-.rooms button[aria-selected=false]{background:light-dark(#ece4d8,#2c251f);color:var(--ink)}
+.rooms button[aria-selected=false]{background:#ece4d8;color:var(--ink)}
 .rooms button.locked{color:var(--soft)!important;cursor:default}
 </style>
 <nav class="rooms" id="rooms" role="tablist" aria-label="방 선택"></nav>
@@ -156,21 +156,21 @@ try{
 .sheet h2{margin:0 0 4px;font-size:24px;text-align:center}
 .sub{text-align:center;margin:0 0 14px;color:var(--soft);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;border-radius:22px;border:0;cursor:pointer;background:light-dark(#f5efe6,#2c251f);color:var(--ink);font-size:15px;box-shadow:inset 0 -4px 0 rgba(60,40,20,.08),inset 0 2px 0 rgba(255,255,255,.6)}
+.pick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;border-radius:22px;border:0;cursor:pointer;background:#f5efe6;color:var(--ink);font-size:15px;box-shadow:inset 0 -4px 0 rgba(60,40,20,.08),inset 0 2px 0 rgba(255,255,255,.6)}
 .pick:active{transform:translateY(2px)}
 .pick svg{width:100%;height:70px}
 .pick .tag{font-size:12px;color:var(--soft);font-family:"Gowun Dodum"}
-.pick.dog{background:light-dark(#efe3d3,#352b22)}
+.pick.dog{background:#efe3d3}
 .closer{display:block;margin:14px auto 0;min-height:48px;padding:0 26px;font-size:17px}
 .center{align-items:center;padding:16px}
 .card{width:min(440px,100%);max-height:calc(100vh - var(--vt,0px) - var(--vb,0px) - 24px);overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:30px;padding:22px 18px 18px;box-shadow:0 14px 40px rgba(30,20,10,.3);animation:pop2 .25s ease-out}
 @keyframes pop2{from{transform:scale(.92);opacity:0}}
 .card h2{margin:0 0 4px;font-size:24px;text-align:center}
 label{display:block;font-family:Jua;font-size:16px;margin:12px 0 6px}
-input,textarea{width:100%;font:16px "Gowun Dodum",sans-serif;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:light-dark(#fff,#18140f);color:var(--ink)}
+input,textarea{width:100%;font:16px "Gowun Dodum",sans-serif;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:#fff;color:var(--ink)}
 textarea{min-height:92px;resize:vertical}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{min-height:44px;padding:0 16px;font-size:15px;background:light-dark(#efe8de,#2c251f);color:var(--soft)}
+.chips button{min-height:44px;padding:0 16px;font-size:15px;background:#efe8de;color:var(--soft)}
 .chips button[aria-pressed=true]{background:var(--main);color:var(--on)}
 .count{text-align:right;font-size:13px;color:var(--soft);margin-top:4px}
 .err{color:#c4433a;font-size:14px;min-height:20px;margin:6px 0 0}
@@ -733,7 +733,7 @@ setInterval(floatHeart,2200);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){["drawer","msgModal","pinModal"].forEach(i=>$(i).hidden=true);hideBubble()}});
 
 {const fi=fillIdx();cur=fi<0?2:fi}
-render();setStatus();requestAnimationFrame(tick);connect();
+try{render()}catch(e){console.error(e)}setStatus();try{requestAnimationFrame(tick)}catch(e){}connect();
 /* 청첩장 안에서 높이 맞추기 */
 /* 청첩장 안에 넣었을 때: 화면에 실제로 보이는 부분에만 창과 안내가 뜨도록 */
 if(parent!==window)addEventListener("message",e=>{if(e.source!==parent||!e.data||!e.data.vis)return;const [t,b]=e.data.vis,R=document.documentElement.style;
