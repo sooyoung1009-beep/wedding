@@ -182,8 +182,9 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .gstrips img.in{opacity:1;translate:0 0;scale:1}
 @media (prefers-reduced-motion:reduce){.gstrips img{opacity:1;translate:none;scale:none}}
 @media (prefers-reduced-motion:reduce){.pstrips img{opacity:1;translate:none;scale:none}}
-.kidrow{margin-top:-38%;height:0;padding-bottom:30%}
-.kidrow .kw.g{bottom:auto;top:0;right:auto;left:-34%;width:64%;transform:rotate(-4deg);z-index:4}
+.kidrow{margin-top:-38%;position:relative}
+.kidrow .kw.g{position:relative;display:block;top:auto;bottom:auto;right:auto;left:-34%;width:64%;height:auto;transform:rotate(-4deg);z-index:4}
+.kidrow .kid{width:100%;height:auto;aspect-ratio:786/659}
 .pstrips img:nth-child(odd){rotate:-.6deg}.pstrips img:nth-child(even){rotate:.6deg}
 .note:not(.l){margin:22px auto 0 0;width:52%;min-height:96px}
 .blank{color:rgba(24,39,31,.45)}
@@ -419,7 +420,10 @@ html.intro-on .hero .ph,html.intro-on .hero .txt{animation-play-state:paused}
 .clist{text-align:left;margin-top:8px}
 .clist h4{font:15px "Nanum Gothic";margin:16px 0 8px}
 .clist div{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14px}
-.clist a{font-size:13px;color:#1e6b33;min-height:32px;display:flex;align-items:center}
+.clist a{font-size:13px;color:#1e6b33;min-height:36px;display:flex;align-items:center;padding:0 4px}
+.clist .cact{display:flex;gap:6px;flex:none}
+.clist .ctel{display:block;font-size:12.5px;color:rgba(24,39,31,.6);letter-spacing:.02em;margin-top:1px}
+.clist div>span:first-child{min-width:0}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:70;background:rgba(20,30,24,.92);color:#fff;font-size:14px;padding:12px 20px;border-radius:22px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* 참석 의사 체크 (청첩장 안에서 바로 전달) */
@@ -512,8 +516,8 @@ const ACCOUNTS = {
     {who:"어머니 서헌숙", bank:"농협은행", num:"352-1644-3669-93"}]
 };
 const CONTACTS = {
-  "신랑 측": [{who:"신랑 김영우",tel:""},{who:"아버지 김창수",tel:""},{who:"어머니 강시현",tel:""}],
-  "신부 측": [{who:"신부 박수영",tel:""},{who:"아버지 박기현",tel:""},{who:"어머니 서헌숙",tel:""}]
+  "신랑 측": [{who:"신랑 김영우",tel:"010-8337-2937"},{who:"아버지 김창수",tel:"010-9316-2937"},{who:"어머니 강시현",tel:"010-3278-2937"}],
+  "신부 측": [{who:"신부 박수영",tel:"010-6308-0799"},{who:"아버지 박기현",tel:"010-2585-0799"},{who:"어머니 서헌숙",tel:"010-3763-0799"}]
 };
 /* ================================ */
 
@@ -567,7 +571,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.d
 
 /* contacts */
 $('#clist').innerHTML = Object.entries(CONTACTS).map(([h, list]) => `<h4>${esc(h)}</h4>` + list.map(c =>
-  `<div><span>${esc(c.who)}${c.tel ? ' · ' + esc(c.tel) : ''}</span>${c.tel ? `<a href="tel:${esc(c.tel.replace(/[^0-9+]/g,''))}">📞 전화</a>` : '<span class="blank" style="font-size:12px">번호 미등록</span>'}</div>`).join('')).join('');
+  `<div><span>${esc(c.who)}${c.tel ? '<small class="ctel">' + esc(c.tel) + '</small>' : ''}</span>${c.tel ? `<span class="cact"><a href="tel:${esc(c.tel.replace(/[^0-9+]/g,''))}" aria-label="${esc(c.who)}에게 전화">📞 전화</a><a href="sms:${esc(c.tel.replace(/[^0-9+]/g,''))}" aria-label="${esc(c.who)}에게 문자">💬 문자</a></span>` : '<span class="blank" style="font-size:12px">번호 미등록</span>'}</div>`).join('')).join('');
 
 /* modals */
 const open = id => $('#' + id).classList.add('on');
