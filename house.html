@@ -37,7 +37,7 @@ window.__houseShowErr=add;
 setTimeout(function(){var sc=document.getElementById("scene");if(sc&&sc.querySelectorAll("*").length>20)return;
   var b=document.createElement("p");b.style.cssText="margin:8px 10px;padding:8px 10px;border-radius:10px;background:#fde8e6;color:#b3261e;font:12px/1.5 system-ui,sans-serif;word-break:break-all";
   b.textContent="방을 그리지 못했어요. 이 화면을 캡처해서 보내 주세요: "+(errs.join(" / ")||"오류 기록 없음")+" | "+navigator.userAgent;
-  (document.querySelector(".wrap")||document.body).prepend(b)},5000)})();
+  (document.querySelector(".wrap")||document.body).prepend(b)},3000)})();
 </script>
 <script>window.HOUSE_DB_READY=new Promise(r=>{window.__houseDbResolve=r;setTimeout(()=>r(null),15000)});</script>
 <script>
@@ -748,7 +748,7 @@ try{render()}catch(e){console.error(e);window.__houseShowErr&&window.__houseShow
 /* 청첩장 안에 넣었을 때: 화면에 실제로 보이는 부분에만 창과 안내가 뜨도록 */
 if(parent!==window)addEventListener("message",e=>{if(e.source!==parent||!e.data||!e.data.vis)return;const [t,b]=e.data.vis,R=document.documentElement.style;
   R.setProperty("--vt",Math.max(0,t)+"px");R.setProperty("--vb",Math.max(0,innerHeight-b)+"px")});
-if(parent!==window){const post=()=>{const w=document.querySelector(".wrap");parent.postMessage({houseH:w.offsetHeight+8},"*")};new ResizeObserver(post).observe(document.body);addEventListener("load",post);post()}
+if(parent!==window){const post=()=>{const w=document.querySelector(".wrap");parent.postMessage({houseH:w.offsetHeight+8},"*")};if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);else setInterval(post,1000);addEventListener("load",post);post()}
 }
 </script>
 </body>
