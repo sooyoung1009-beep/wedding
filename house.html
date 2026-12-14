@@ -223,7 +223,8 @@ textarea{min-height:92px;resize:vertical}
 </div>
 
 <script>
-{
+/* 아이패드(iPadOS 16) 사파리 호환: 블록 대신 함수로 감싸요 */
+(function(){
 const OX=200,OY=100,S=14.4,C=S*.866,H2=S*.5,ROOM=15,WALL=6.2,MAX=10,PIN="0214";
 const $=id=>document.getElementById(id);
 const scene=$("scene"),itemsG=$("items"),fxG=$("fx"),stage=$("stage");
@@ -749,7 +750,7 @@ try{render()}catch(e){console.error(e);window.__houseShowErr&&window.__houseShow
 if(parent!==window)addEventListener("message",e=>{if(e.source!==parent||!e.data||!e.data.vis)return;const [t,b]=e.data.vis,R=document.documentElement.style;
   R.setProperty("--vt",Math.max(0,t)+"px");R.setProperty("--vb",Math.max(0,innerHeight-b)+"px")});
 if(parent!==window){const post=()=>{const w=document.querySelector(".wrap");parent.postMessage({houseH:w.offsetHeight+8},"*")};if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);else setInterval(post,1000);addEventListener("load",post);post()}
-}
+})();
 </script>
 </body>
 </html>
