@@ -29,6 +29,16 @@ h1,h2,button{font-family:Jua,"Gowun Dodum",system-ui,sans-serif;font-weight:400}
 html,body{overflow-x:hidden}
 </style>
 <style>/* 청첩장 안에 넣을 때 */body{background:transparent!important;min-height:0!important}.wrap{padding:6px 8px 16px!important}</style>
+<script>
+/* 방이 그려지지 않는 기기가 있으면 화면에 이유를 적어 줘요(원인 찾기용, 정상일 때는 안 보여요) */
+(function(){var errs=[];function add(m){if(errs.length<4)errs.push(m)}
+window.addEventListener("error",function(e){add((e.message||"error")+" @"+(e.lineno||"?")+":"+(e.colno||"?"))});
+window.__houseShowErr=add;
+setTimeout(function(){var sc=document.getElementById("scene");if(sc&&sc.querySelectorAll("*").length>20)return;
+  var b=document.createElement("p");b.style.cssText="margin:8px 10px;padding:8px 10px;border-radius:10px;background:#fde8e6;color:#b3261e;font:12px/1.5 system-ui,sans-serif;word-break:break-all";
+  b.textContent="방을 그리지 못했어요. 이 화면을 캡처해서 보내 주세요: "+(errs.join(" / ")||"오류 기록 없음")+" | "+navigator.userAgent;
+  (document.querySelector(".wrap")||document.body).prepend(b)},5000)})();
+</script>
 <script>window.HOUSE_DB_READY=new Promise(r=>{window.__houseDbResolve=r;setTimeout(()=>r(null),15000)});</script>
 <script>
 /* 청첩장 사이트(깃허브)에서는 파이어베이스에 저장해서 모든 하객이 같은 집을 봐요 */
@@ -733,7 +743,7 @@ setInterval(floatHeart,2200);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){["drawer","msgModal","pinModal"].forEach(i=>$(i).hidden=true);hideBubble()}});
 
 {const fi=fillIdx();cur=fi<0?2:fi}
-try{render()}catch(e){console.error(e)}setStatus();try{requestAnimationFrame(tick)}catch(e){}connect();
+try{render()}catch(e){console.error(e);window.__houseShowErr&&window.__houseShowErr("render: "+(e&&e.message))}setStatus();try{requestAnimationFrame(tick)}catch(e){}connect();
 /* 청첩장 안에서 높이 맞추기 */
 /* 청첩장 안에 넣었을 때: 화면에 실제로 보이는 부분에만 창과 안내가 뜨도록 */
 if(parent!==window)addEventListener("message",e=>{if(e.source!==parent||!e.data||!e.data.vis)return;const [t,b]=e.data.vis,R=document.documentElement.style;
