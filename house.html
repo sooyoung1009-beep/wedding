@@ -85,8 +85,9 @@ try{
 #dog{cursor:pointer}#dog .jump{animation:jump .5s ease-out}@keyframes jump{40%{transform:translateY(-14px)}}
 #mood{pointer-events:none}
 .bubble{position:absolute;z-index:5;width:min(250px,78%);transform:translate(-50%,calc(-100% - 14px));background:#fffdf9;color:#2a2420;border-radius:22px;padding:12px 15px 13px;box-shadow:inset 0 0 0 1.5px #2f2a26,0 10px 24px rgba(40,25,10,.2);animation:pop .25s ease-out}
-.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;background:#fffdf9;transform:translateX(-50%) rotate(45deg);border-radius:4px;box-shadow:1.5px 1.5px 0 #2f2a26}
+.bubble::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-9px;width:18px;height:18px;background:#fffdf9;transform:translateX(-50%) rotate(45deg);border-radius:4px;box-shadow:1.5px 1.5px 0 #2f2a26}
 @keyframes pop{from{transform:translate(-50%,calc(-100% - 4px)) scale(.85);opacity:0}}
+.bubble.below{transform:translate(-50%,16px)}.bubble.below::after{bottom:auto;top:-9px;box-shadow:-1.5px -1.5px 0 #2f2a26}
 .bubble .who{font-family:Jua;font-size:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .bubble .rib{font-size:13px;padding:1px 9px;border-radius:999px}
 .rib.groom{background:#2f2a26;color:#fff}.rib.bride{background:#fff;color:#2f2a26;box-shadow:inset 0 0 0 1.5px #2f2a26}
@@ -634,7 +635,14 @@ function showBubble(p){const [w,d]=dims(p);const [x,y]=brush(OX,OY,S,0,0,false).
     un.onclick=ev=>{ev.stopPropagation();if(un.dataset.sure){cancelMine(p.id);hideBubble()}else{un.dataset.sure=1;un.textContent="정말 뺄까요? 한 번 더 누르기"}};bubble.append(mn,un)}
   if(admin){const del=document.createElement("button");del.className="clay del";del.textContent="이 메시지 지우기";
     del.onclick=ev=>{ev.stopPropagation();if(del.dataset.sure){removePiece(p.id);hideBubble()}else{del.dataset.sure=1;del.textContent="정말 지울까요? 한 번 더 누르기"}};bubble.appendChild(del)}
-  const left=Math.max(130,Math.min(r.width-130,c.x-r.left));bubble.style.left=left+"px";bubble.style.top=Math.max(160,c.y-r.top)+"px";bubble.hidden=false;bubbleFor=p.id}
+  /* 말풍선 꼬리가 항상 누른 가구를 가리키도록: 상자는 화면 안에 두고, 꼬리만 가구 쪽으로 옮겨요 */
+  bubble.classList.remove("below");bubble.style.visibility="hidden";bubble.hidden=false;
+  const tx=c.x-r.left,ty=c.y-r.top,bw=bubble.offsetWidth,bh=bubble.offsetHeight,half=bw/2;
+  const left=Math.max(half+4,Math.min(r.width-half-4,tx));
+  bubble.style.left=left+"px";bubble.style.setProperty("--tx",Math.max(-half+24,Math.min(half-24,tx-left))+"px");
+  if(ty-bh-16<0){const [bx,by]=brush(OX,OY,S,0,0,false).P(p.x+w/2,p.y+d/2,effZ(p));const q=scene.createSVGPoint();q.x=bx;q.y=by;const cb=q.matrixTransform(scene.getScreenCTM());
+    bubble.classList.add("below");bubble.style.top=(cb.y-r.top)+"px"}else bubble.style.top=ty+"px";
+  bubble.style.visibility="";bubbleFor=p.id}
 const hideBubble=()=>{bubble.hidden=true;bubbleFor=null};
 itemsG.addEventListener("click",e=>{if(ghost)return;const g=e.target.closest(".it");if(!g||g.classList.contains("gh"))return;e.stopPropagation();
   const p=pieces.find(q=>q.id===g.dataset.id);if(!p)return;bubbleFor===p.id?hideBubble():showBubble(p)});
